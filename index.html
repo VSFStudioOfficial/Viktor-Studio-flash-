@@ -63,17 +63,22 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        :focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
         html, body {
             width: 100%;
             max-width: 100vw;
-            height: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
             overflow-x: hidden;
             background-color: var(--bg-color);
             color: var(--text-main);
             scroll-behavior: smooth;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
             -webkit-text-size-adjust: 100%;
             user-select: none;
             -webkit-user-select: none;
@@ -88,13 +93,17 @@
         }
 
         .main-content-wrapper {
-            flex: 1;
+            flex: 1 0 auto;
             display: flex;
             flex-direction: column;
             min-width: 0;
             width: 100%;
-            padding-top: 60px;
-            padding-bottom: 20px;
+            padding-top: 55px;
+            padding-bottom: 24px;
+        }
+
+        @media screen and (min-width: 768px) {
+            .main-content-wrapper { padding-top: 65px; }
         }
 
         #offline-banner {
@@ -117,10 +126,10 @@
         /* Simulated Download Modal Popup - Sharp Box */
         #download-modal {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
-            height: 100vh;
+            height: 100%;
+            min-height: 100dvh;
             background: rgba(0, 0, 0, 0.85);
             backdrop-filter: blur(8px);
             display: none;
@@ -130,6 +139,7 @@
             z-index: 20000;
             padding: 20px;
         }
+
         .download-modal-box {
             background: var(--card-bg);
             border: 2px solid var(--primary-color);
@@ -140,18 +150,22 @@
             text-align: center;
             box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
         }
+
         .download-modal-title {
             font-size: 1.2rem;
             font-weight: 800;
             color: var(--text-main);
             margin-bottom: 8px;
         }
+
         .download-modal-appname {
             font-size: 0.95rem;
             color: var(--text-muted);
             font-weight: 700;
             margin-bottom: 15px;
+            overflow-wrap: anywhere;
         }
+
         .download-progress-bar-wrap {
             width: 100%;
             height: 8px;
@@ -161,12 +175,14 @@
             border: 1px solid var(--border-color);
             margin-bottom: 12px;
         }
+
         .download-progress-bar-fill {
             width: 0%;
             height: 100%;
             background: var(--primary-color);
             transition: width 0.05s linear;
         }
+
         .download-percentage-text {
             font-size: 0.9rem;
             font-weight: 700;
@@ -176,10 +192,10 @@
         /* Clean & Smooth Intro Screen */
         #intro-screen {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
-            height: 100vh;
+            height: 100%;
+            min-height: 100dvh;
             background: var(--bg-color);
             display: flex;
             flex-direction: column;
@@ -194,9 +210,11 @@
         }
 
         .intro-banner {
-            width: 80%;
-            max-width: 250px;
+            width: auto;
             height: auto;
+            max-width: min(250px, 80vw);
+            max-height: 35dvh;
+            object-fit: contain;
             border-radius: 0px;
             box-shadow: 0 0 25px rgba(0, 0, 0, 0.25);
             border: 2px solid var(--primary-color);
@@ -206,7 +224,7 @@
 
         .intro-title {
             margin-top: 24px;
-            font-size: 1.5rem;
+            font-size: clamp(1.3rem, 3vw, 2rem);
             font-weight: 800;
             color: var(--text-main);
             text-transform: uppercase;
@@ -221,12 +239,13 @@
             font-size: 0.95rem;
             font-weight: 700;
             color: var(--text-muted);
+            text-align: center;
             position: relative;
             z-index: 5;
         }
 
         .loader-bar {
-            width: 220px;
+            width: min(240px, 80vw);
             height: 6px;
             background: var(--card-bg);
             margin-top: 12px;
@@ -254,6 +273,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
             border-bottom: 1px solid var(--border-color);
             position: fixed;
             top: 0;
@@ -266,26 +286,44 @@
 
         @media screen and (min-width: 768px) {
             header { padding: 10px 30px; height: 65px; }
-            .main-content-wrapper { padding-top: 70px; }
         }
 
-        .header-left { 
-            display: flex; 
-            align-items: center; 
-            gap: 10px; 
-            cursor: pointer; 
-            user-select: none; 
-            -webkit-user-select: none; 
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            min-width: 0;
         }
-        .header-banner { height: 32px; width: auto; border-radius: 0px; border: 1px solid var(--border-color); }
-        .brand-name { font-size: 1.05rem; font-weight: 800; color: var(--text-main); letter-spacing: 1px; }
+
+        .header-banner {
+            height: 32px;
+            width: auto;
+            max-width: 64px;
+            object-fit: contain;
+            flex-shrink: 0;
+            border-radius: 0px;
+            border: 1px solid var(--border-color);
+        }
+
+        .brand-name {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
 
         @media screen and (min-width: 768px) {
             .brand-name { font-size: 1.4rem; }
-            .header-banner { height: 42px; }
+            .header-banner { height: 42px; max-width: 84px; }
         }
 
-        .header-right-controls { display: flex; align-items: center; gap: 8px; position: relative; }
+        .header-right-controls { display: flex; align-items: center; gap: 8px; position: relative; flex-shrink: 0; }
         .header-refresh-btn { background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-main); width: 34px; height: 34px; border-radius: 0px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem; }
         .header-refresh-btn.spinning { animation: spinRefresh 0.8s linear infinite; }
         @keyframes spinRefresh { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
@@ -298,20 +336,35 @@
             .header-menu-btn span { width: 18px; height: 2px; }
         }
 
-        .dropdown-menu-box { position: absolute; right: 0; top: 45px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 0px; width: 260px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); display: none; flex-direction: column; overflow: hidden; z-index: 200; padding: 10px; }
+        .dropdown-menu-box {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0px;
+            width: min(260px, calc(100vw - 24px));
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 2000;
+            padding: 10px;
+        }
         .dropdown-menu-box.show { display: flex; }
         .menu-widget-box { background: var(--surface-2); border: 1px solid var(--border-color); border-radius: 0px; padding: 10px; margin-top: 4px; text-align: center; }
         .menu-widget-title { font-size: 0.75rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; text-transform: uppercase; }
         .share-link-input-group { display: flex; gap: 5px; margin-bottom: 8px; }
-        .share-link-input { width: 100%; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 0px; color: var(--text-main); padding: 6px; font-size: 0.75rem; outline: none; }
-        .copy-link-btn { background: var(--primary-color); color: var(--btn-text); border: none; border-radius: 0px; padding: 0 8px; font-weight: 700; cursor: pointer; font-size: 0.75rem; }
+        .share-link-input { width: 100%; min-width: 0; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 0px; color: var(--text-main); padding: 6px; font-size: 0.75rem; outline: none; }
+        .copy-link-btn { background: var(--primary-color); color: var(--btn-text); border: none; border-radius: 0px; padding: 0 8px; font-weight: 700; cursor: pointer; font-size: 0.75rem; flex-shrink: 0; }
         #qrcode-container { display: flex; justify-content: center; background: #ffffff; padding: 6px; border-radius: 0px; width: fit-content; margin: 0 auto; border: 1px solid #0a0a0a; }
+        #qrcode-container img, #qrcode-container canvas { display: block; max-width: 100%; height: auto !important; }
 
-        .page-section { display: none; padding: 12px 10px; max-width: 1400px; margin: 0 auto; width: 100%; }
+        .page-section { display: none; padding: 12px 10px; max-width: 1440px; margin: 0 auto; width: 100%; }
         .page-section.active-page { display: block; }
 
         @media screen and (min-width: 768px) {
-            .page-section { padding: 35px 30px; }
+            .page-section { padding: 32px 30px; }
         }
 
         /* SCROLLABLE TOP NAVIGATION BAR */
@@ -339,11 +392,12 @@
             font-size: 0.8rem; 
             font-weight: 700; 
             cursor: pointer; 
-            display: flex; 
+            display: inline-flex; 
             align-items: center; 
             justify-content: center;
             gap: 6px; 
             transition: all 0.25s ease;
+            white-space: nowrap;
         }
 
         @media screen and (min-width: 768px) {
@@ -356,44 +410,39 @@
             color: var(--text-main);
         }
 
-        .nav-btn.active { 
-            border-color: var(--primary-color); 
-            background: var(--primary-color); 
-            color: var(--btn-text); 
-        }
-
+        .nav-btn.active,
         .nav-btn.active-gold { 
             border-color: var(--primary-color); 
             background: var(--primary-color); 
             color: var(--btn-text); 
         }
         
-        .nav-logo-icon { height: 16px; width: auto; border-radius: 0px; vertical-align: middle; }
+        .nav-logo-icon {
+            height: 16px;
+            width: auto;
+            max-width: 28px;
+            object-fit: contain;
+            border-radius: 0px;
+            vertical-align: middle;
+        }
 
-        /* HERO BANNER SECTION - BIG & PROPORTIONAL ON DESKTOP / TV */
+        /* HERO BANNER SECTION - AUTO ASPECT RATIO BASED ON MEDIA SIZE */
         .hero-banner-section {
             background: var(--card-bg);
             border: 2px solid var(--primary-color);
             border-radius: 0px; 
             padding: 0;
-            margin-bottom: 18px;
+            margin-bottom: 15px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
             margin-top: 5px;
             position: relative;
             overflow: hidden;
             z-index: 1;
             width: 100%;
-            aspect-ratio: 16 / 9;
-            min-height: 210px;
-            max-height: none;
-        }
-
-        @media screen and (min-width: 768px) {
-            .hero-banner-section {
-                margin-bottom: 32px;
-                min-height: 460px;
-                max-height: 78vh;
-            }
+            height: auto;
+            min-height: 190px;
+            display: flex;
+            align-items: stretch;
         }
 
         .hero-banner-section.premium-banner {
@@ -405,37 +454,38 @@
 
         .hero-banner-section.search-banner {
             padding: 14px 15px;
-            aspect-ratio: auto;
-            min-height: auto;
-            max-height: none;
+            min-height: 0;
+            display: block;
         }
 
         .hero-media-bg {
             position: relative;
             width: 100%;
-            height: 100%;
+            height: auto;
+            min-height: 190px;
             z-index: 0;
             pointer-events: none;
-            background: #000000;
+            background: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .hero-media-bg img.dskp-img {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center center;
+            height: auto;
+            min-height: 190px;
+            object-fit: contain;
             display: block;
             opacity: 1;
         }
 
         .hero-media-bg video.dskp-video {
-            position: absolute;
-            top: 0;
-            left: 0;
+            position: relative;
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center center;
+            height: auto;
+            min-height: 190px;
+            object-fit: contain;
             display: none;
             opacity: 1;
             z-index: 2;
@@ -444,23 +494,34 @@
             backface-visibility: hidden;
         }
 
-        .hero-foreground {
+        .hero-media-bg.has-video img.dskp-img {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
+            object-fit: contain;
+            z-index: 1;
+        }
+
+        .hero-foreground {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            min-height: 100%;
+            height: auto;
             z-index: 3;
             padding: 14px 15px;
             display: flex;
             flex-direction: column;
-            justify-content: flex-end;
+            justify-content: center;
+            gap: 6px;
+            overflow-y: visible;
             pointer-events: none;
-            background: linear-gradient(0deg, var(--overlay-bg) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.1) 100%);
+            background: linear-gradient(90deg, var(--overlay-bg) 0%, rgba(0, 0, 0, 0.25) 100%);
         }
 
         body.white-mode .hero-foreground {
-            background: linear-gradient(0deg, var(--overlay-bg) 0%, rgba(255, 255, 255, 0.35) 55%, rgba(255, 255, 255, 0.1) 100%);
+            background: linear-gradient(90deg, var(--overlay-bg) 0%, rgba(255, 255, 255, 0.35) 100%);
         }
 
         .hero-foreground .category-filter-pills,
@@ -471,45 +532,63 @@
         }
 
         @media screen and (min-width: 768px) {
-            .hero-banner-section.search-banner { padding: 25px 30px; }
-            .hero-foreground {
-                padding: 36px 42px;
-                justify-content: center;
-                background: linear-gradient(90deg, var(--overlay-bg) 0%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0.05) 100%);
-            }
-            body.white-mode .hero-foreground {
-                background: linear-gradient(90deg, var(--overlay-bg) 0%, rgba(255, 255, 255, 0.4) 60%, rgba(255, 255, 255, 0.08) 100%);
-            }
+            .hero-banner-section { margin-bottom: 30px; min-height: 230px; }
+            .hero-media-bg, .hero-media-bg img.dskp-img, .hero-media-bg video.dskp-video { min-height: 230px; }
+            .hero-banner-section.search-banner { padding: 25px 30px; min-height: 0; }
+            .hero-foreground { padding: 25px 30px; gap: 10px; }
         }
 
-        .hero-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; color: var(--text-main); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        @media screen and (min-width: 768px) { .hero-title { font-size: 2.3rem; margin-bottom: 10px; } }
+        .hero-title {
+            font-size: clamp(1.1rem, 2.4vw, 1.85rem);
+            font-weight: 800;
+            margin-bottom: 2px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+        }
+
         .hero-title span, .hero-title span.gold-text { color: var(--text-main); text-decoration: underline; text-underline-offset: 4px; }
-        .hero-title img.hero-logo-icon { height: 24px; width: auto; border-radius: 0px; vertical-align: middle; border: 1px solid var(--primary-color); }
-        @media screen and (min-width: 768px) { .hero-title img.hero-logo-icon { height: 36px; } }
-        .hero-desc { font-size: 0.8rem; color: var(--text-main); margin-bottom: 10px; opacity: 0.92; }
-        @media screen and (min-width: 768px) { .hero-desc { font-size: 1.15rem; margin-bottom: 22px; max-width: 680px; } }
+        .hero-title img.hero-logo-icon { height: 24px; width: auto; max-width: 44px; object-fit: contain; border-radius: 0px; vertical-align: middle; border: 1px solid var(--primary-color); }
+        @media screen and (min-width: 768px) { .hero-title img.hero-logo-icon { height: 32px; max-width: 60px; } }
+
+        .hero-desc {
+            font-size: clamp(0.78rem, 1.3vw, 1rem);
+            color: var(--text-main);
+            margin-bottom: 6px;
+            opacity: 0.92;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+        }
+        @media screen and (min-width: 768px) { .hero-desc { margin-bottom: 12px; } }
 
         .category-filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-        .filter-pill { background: var(--card-bg); border: 1px solid var(--primary-color); color: var(--text-main); padding: 5px 10px; border-radius: 0px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-        @media screen and (min-width: 768px) { .filter-pill { padding: 10px 20px; font-size: 0.95rem; gap: 8px; } }
+        .filter-pill { background: var(--card-bg); border: 1px solid var(--primary-color); color: var(--text-main); padding: 5px 10px; border-radius: 0px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+        @media screen and (min-width: 768px) { .filter-pill { padding: 8px 18px; font-size: 0.9rem; gap: 8px; } }
         .filter-pill.active, .filter-pill.active-gold { background: var(--primary-color); color: var(--btn-text); border-color: var(--primary-color); font-weight: 800; }
 
-        /* GRID LAYOUT */
+        /* GRID LAYOUT - MOBILE, TABLET, DESKTOP & TV */
         .apk-grid { 
             display: grid; 
-            grid-template-columns: repeat(2, 1fr); 
+            grid-template-columns: repeat(2, minmax(0, 1fr)); 
             gap: 12px; 
-            width: 100%; 
+            width: 100%;
+            align-items: start;
         }
         @media screen and (min-width: 640px) { 
-            .apk-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } 
+            .apk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } 
         }
         @media screen and (min-width: 1024px) { 
-            .apk-grid { grid-template-columns: repeat(3, 1fr); gap: 25px; } 
+            .apk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; } 
         }
         @media screen and (min-width: 1280px) { 
-            .apk-grid { grid-template-columns: repeat(4, 1fr); gap: 25px; } 
+            .apk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 25px; } 
+        }
+        @media screen and (min-width: 1920px) {
+            .apk-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px; }
         }
 
         /* MONOCHROME CARDS */
@@ -521,7 +600,8 @@
             display: flex;
             flex-direction: column;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-            height: 100%;
+            height: auto;
+            min-width: 0;
             position: relative;
             transition: all 0.25s ease;
             z-index: 1;
@@ -536,14 +616,13 @@
         .apk-card.highlighted-card {
             border: 2px solid var(--primary-color);
             box-shadow: 0 0 25px rgba(0, 0, 0, 0.45);
-            transform: scale(1.02);
         }
 
-        /* MEDIA CONTAINER - SHARP RECTANGLE */
+        /* MEDIA CONTAINER - AUTO ASPECT RATIO BASED ON VIDEO / IMAGE SIZE */
         .media-container-wrapper {
             position: relative;
             width: 100%;
-            aspect-ratio: 16 / 9;
+            height: auto;
             background: #000000;
             border-radius: 0px; 
             overflow: hidden;
@@ -552,7 +631,7 @@
 
         .media-poster-box {
             width: 100%;
-            height: 100%;
+            height: auto;
             position: relative;
             display: flex;
             align-items: center;
@@ -564,7 +643,7 @@
 
         .media-poster-box img {
             width: 100%;
-            height: 100%;
+            height: auto;
             object-fit: contain;
             object-position: center center;
             transform-origin: center center;
@@ -601,34 +680,41 @@
             transform: translate(-50%, -50%) scale(1.1);
         }
 
-        /* VIDEO PLAYER CONTAINER */
+        /* VIDEO PLAYER CONTAINER - AUTO ADAPTS TO VIDEO DIMENSIONS */
         .card-video-player-box {
-            position: absolute;
-            top: 0;
-            left: 0;
+            position: relative;
             width: 100%;
-            height: 100%;
+            height: auto;
             background: #000000;
             display: none;
             z-index: 6;
         }
 
+        .media-container-wrapper.video-active .media-poster-box,
+        .media-container-wrapper.video-active .card-play-overlay-btn {
+            display: none;
+        }
+
+        .media-container-wrapper.video-active .card-video-player-box {
+            display: block;
+        }
+
         .card-preview-video-tag {
             width: 100%;
-            height: 100%;
+            height: auto;
             object-fit: contain;
             background: #000000;
             display: block;
             outline: none;
         }
 
-        .card-content-area { padding: 12px; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; z-index: 2; position: relative; }
+        .card-content-area { padding: 12px; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; min-width: 0; z-index: 2; position: relative; }
         @media screen and (min-width: 768px) { .card-content-area { padding: 16px; } }
         
         .card-top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 4px; position: relative; }
-        .card-category-badge { background: var(--surface-2); color: var(--text-main); font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 0px; text-transform: uppercase; border: 1px solid var(--border-color); display: inline-flex; align-items: center; gap: 3px; }
+        .card-category-badge { background: var(--surface-2); color: var(--text-main); font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 0px; text-transform: uppercase; border: 1px solid var(--border-color); display: inline-flex; align-items: center; gap: 3px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .card-category-badge.gold-badge { background: var(--primary-color); color: var(--btn-text); border: 1px solid var(--primary-color); }
-        .badge-logo-img { height: 10px; width: auto; border-radius: 0px; }
+        .badge-logo-img { height: 10px; width: auto; max-width: 20px; object-fit: contain; border-radius: 0px; }
 
         .card-menu-dots {
             background: transparent;
@@ -641,6 +727,7 @@
             padding: 4px;
             user-select: none;
             outline: none;
+            flex-shrink: 0;
         }
         .admin-unlocked .card-menu-dots {
             display: flex;
@@ -667,7 +754,7 @@
             display: none;
             z-index: 50;
             min-width: 145px;
-            max-width: 100%;
+            max-width: calc(100vw - 24px);
             overflow: hidden;
         }
         .card-popup-menu.show { display: block; }
@@ -689,16 +776,33 @@
         .card-delete-option { color: var(--text-main); }
         .card-delete-option:hover { background: var(--primary-color); color: var(--btn-text); }
 
-        .app-name { font-size: 0.95rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px; line-height: 1.2; }
-        @media screen and (min-width: 768px) { .app-name { font-size: 1.2rem; margin-bottom: 6px; } }
+        .app-name {
+            font-size: clamp(0.92rem, 1.5vw, 1.22rem);
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+        }
+        @media screen and (min-width: 768px) { .app-name { margin-bottom: 6px; } }
         
-        .app-desc { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 10px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        @media screen and (min-width: 768px) { .app-desc { font-size: 0.85rem; margin-bottom: 14px; -webkit-line-clamp: unset; } }
+        .app-desc {
+            font-size: clamp(0.74rem, 1.1vw, 0.88rem);
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            line-height: 1.35;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+        }
+        @media screen and (min-width: 768px) { .app-desc { margin-bottom: 14px; -webkit-line-clamp: 3; } }
 
-        .card-links-group { display: flex; gap: 6px; width: 100%; }
-        .download-btn { flex: 1; text-align: center; font-weight: 700; padding: 7px 5px; border-radius: 0px; text-decoration: none; font-size: 0.75rem; cursor: pointer; background: var(--primary-color); color: var(--btn-text); border: 1px solid var(--primary-color); }
+        .card-links-group { display: flex; gap: 6px; width: 100%; margin-top: auto; }
+        .download-btn { flex: 1; min-width: 0; text-align: center; font-weight: 700; padding: 7px 5px; border-radius: 0px; text-decoration: none; font-size: 0.75rem; cursor: pointer; background: var(--primary-color); color: var(--btn-text); border: 1px solid var(--primary-color); white-space: nowrap; }
         .download-btn.gold-btn { background: var(--primary-color); color: var(--btn-text); border: 1px solid var(--primary-color); }
-        .video-btn { flex: 1; text-align: center; font-weight: 700; padding: 7px 5px; border-radius: 0px; text-decoration: none; font-size: 0.75rem; cursor: pointer; background: transparent; color: var(--text-main); border: 1px solid var(--primary-color); }
+        .video-btn { flex: 1; min-width: 0; text-align: center; font-weight: 700; padding: 7px 5px; border-radius: 0px; text-decoration: none; font-size: 0.75rem; cursor: pointer; background: transparent; color: var(--text-main); border: 1px solid var(--primary-color); white-space: nowrap; }
 
         @media screen and (min-width: 768px) {
             .card-links-group { gap: 10px; }
@@ -714,7 +818,7 @@
         .admin-panel-title.gold-title { color: var(--text-main); }
         @media screen and (min-width: 768px) { .admin-panel-title { font-size: 2rem; } }
 
-        .target-mode-indicator { background: var(--surface-2); border: 1px solid var(--primary-color); color: var(--text-main); padding: 8px 12px; border-radius: 0px; font-weight: 700; font-size: 0.85rem; margin-bottom: 15px; display: inline-flex; align-items: center; gap: 6px; }
+        .target-mode-indicator { background: var(--surface-2); border: 1px solid var(--primary-color); color: var(--text-main); padding: 8px 12px; border-radius: 0px; font-weight: 700; font-size: 0.85rem; margin-bottom: 15px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .target-mode-indicator.gold-mode { background: var(--surface-2); border-color: var(--primary-color); color: var(--text-main); }
 
         .form-group { margin-bottom: 14px; }
@@ -723,7 +827,8 @@
 
         .banner-preview-box {
             width: 100%;
-            aspect-ratio: 16 / 9;
+            height: auto;
+            min-height: 160px;
             background: #000000;
             border: 2px dashed var(--border-color);
             border-radius: 0px;
@@ -737,10 +842,8 @@
         }
 
         .banner-preview-box img {
-            width: auto;
+            width: 100%;
             height: auto;
-            max-width: 100%;
-            max-height: 100%;
             object-fit: contain;
             object-position: center center;
             transform-origin: center center;
@@ -751,7 +854,7 @@
 
         .banner-preview-box video {
             width: 100%;
-            height: 100%;
+            height: auto;
             object-fit: contain;
             display: none;
             border-radius: 0px;
@@ -776,7 +879,7 @@
     <div id="offline-banner">⚠️ No Internet Connection! You are currently offline.</div>
 
     <!-- Simulated Direct Download Modal -->
-    <div id="download-modal">
+    <div id="download-modal" role="dialog" aria-modal="true" aria-labelledby="modalAppName">
         <div class="download-modal-box">
             <div class="download-modal-title">📥 Preparing Direct Download</div>
             <div class="download-modal-appname" id="modalAppName">App Name</div>
@@ -804,15 +907,15 @@
             <span class="brand-name">VSF Studio</span>
         </div>
         <div class="header-right-controls">
-            <button class="header-refresh-btn" id="themeToggleBtn" title="Switch White / Black Mode" onclick="toggleWhiteBlackMode()">☀️</button>
-            <button class="header-refresh-btn" id="refreshServerBtn" title="Refresh Live Data" onclick="refreshFromServer()">🔄</button>
-            <button class="header-menu-btn" id="menuToggleBtn" onclick="toggleDropdownMenu(event)"><span></span><span></span><span></span></button>
+            <button type="button" class="header-refresh-btn" id="themeToggleBtn" title="Switch White / Black Mode" onclick="toggleWhiteBlackMode()">☀️</button>
+            <button type="button" class="header-refresh-btn" id="refreshServerBtn" title="Refresh Live Data" onclick="refreshFromServer()">🔄</button>
+            <button type="button" class="header-menu-btn" id="menuToggleBtn" aria-label="Toggle Menu" onclick="toggleDropdownMenu(event)"><span></span><span></span><span></span></button>
             <div class="dropdown-menu-box" id="dropdownMenu" onclick="event.stopPropagation()">
                 <div class="menu-widget-box">
                     <div class="menu-widget-title">🔗 Share App Hub Link</div>
                     <div class="share-link-input-group">
                         <input type="text" id="shareLinkInput" class="share-link-input" readonly>
-                        <button class="copy-link-btn" onclick="copyShareLink()">Copy</button>
+                        <button type="button" class="copy-link-btn" onclick="copyShareLink()">Copy</button>
                     </div>
                 </div>
                 <div class="menu-widget-box">
@@ -825,11 +928,11 @@
 
     <div class="main-content-wrapper">
         <!-- SCROLLABLE TOP NAVIGATION BAR -->
-        <div class="top-nav-bar">
-            <button class="nav-btn active" id="navHomeBtn" onclick="switchSection('home')"><span class="nav-icon">🏠</span> Home</button>
-            <button class="nav-btn" id="navPremiumBtn" onclick="switchSection('premium')"><img src="aass.jpg" alt="Logo" class="nav-logo-icon"> Premium</button>
-            <button class="nav-btn" id="navSearchBtn" onclick="switchSection('search')"><span class="nav-icon">🔍</span> Search</button>
-        </div>
+        <nav class="top-nav-bar" aria-label="Primary Navigation">
+            <button type="button" class="nav-btn active" id="navHomeBtn" onclick="switchSection('home')"><span class="nav-icon">🏠</span> Home</button>
+            <button type="button" class="nav-btn" id="navPremiumBtn" onclick="switchSection('premium')"><img src="aass.jpg" alt="Logo" class="nav-logo-icon"> Premium</button>
+            <button type="button" class="nav-btn" id="navSearchBtn" onclick="switchSection('search')"><span class="nav-icon">🔍</span> Search</button>
+        </nav>
 
         <!-- SECTION 1: HOME -->
         <div id="section-home" class="page-section active-page">
@@ -846,10 +949,10 @@
                     <h1 class="hero-title">Welcome to <span>VSF Studio</span></h1>
                     <p class="hero-desc">Welcome to the VSF Studio and find unexpected files</p>
                     <div class="category-filter-pills" id="home-pills-container">
-                        <button class="filter-pill active" onclick="filterCategory('all', this, 'card-container', false)">All Files</button>
-                        <button class="filter-pill" onclick="filterCategory('music', this, 'card-container', false)">Music Production</button>
-                        <button class="filter-pill" onclick="filterCategory('dev', this, 'card-container', false)">Development</button>
-                        <button class="filter-pill" onclick="filterCategory('tools', this, 'card-container', false)">Utilities</button>
+                        <button type="button" class="filter-pill active" onclick="filterCategory('all', this, 'card-container', false)">All Files</button>
+                        <button type="button" class="filter-pill" onclick="filterCategory('music', this, 'card-container', false)">Music Production</button>
+                        <button type="button" class="filter-pill" onclick="filterCategory('dev', this, 'card-container', false)">Development</button>
+                        <button type="button" class="filter-pill" onclick="filterCategory('tools', this, 'card-container', false)">Utilities</button>
                     </div>
                 </div>
             </div>
@@ -871,10 +974,10 @@
                     <h1 class="hero-title"><img src="aass.jpg" alt="VSF Logo" class="hero-logo-icon"> <span class="gold-text">VSF Premium Zone</span></h1>
                     <p class="hero-desc">Welcome to the VSF Studio and find unexpected premium files</p>
                     <div class="category-filter-pills" id="premium-pills-container">
-                        <button class="filter-pill active-gold" onclick="filterCategory('all', this, 'premium-card-container', true)">All Premium</button>
-                        <button class="filter-pill" onclick="filterCategory('music', this, 'premium-card-container', true)">Pro Music</button>
-                        <button class="filter-pill" onclick="filterCategory('dev', this, 'premium-card-container', true)">VIP Dev</button>
-                        <button class="filter-pill" onclick="filterCategory('tools', this, 'premium-card-container', true)">Pro Tools</button>
+                        <button type="button" class="filter-pill active-gold" onclick="filterCategory('all', this, 'premium-card-container', true)">All Premium</button>
+                        <button type="button" class="filter-pill" onclick="filterCategory('music', this, 'premium-card-container', true)">Pro Music</button>
+                        <button type="button" class="filter-pill" onclick="filterCategory('dev', this, 'premium-card-container', true)">VIP Dev</button>
+                        <button type="button" class="filter-pill" onclick="filterCategory('tools', this, 'premium-card-container', true)">Pro Tools</button>
                     </div>
                 </div>
             </div>
@@ -981,93 +1084,11 @@
         let editingAppId = null;
         let activeDownloadInterval = null;
         let currentActiveSectionContext = 'home';
+        let activeHomeCategory = 'all';
+        let activePremiumCategory = 'all';
 
-        function getGitHubHeaders(token = "") {
-            const headers = {
-                "Accept": "application/vnd.github+json",
-                "X-GitHub-Api-Version": "2022-11-28"
-            };
-            if (token) {
-                headers["Authorization"] = `Bearer ${token}`;
-            }
-            return headers;
-        }
-
-        async function getLatestRemoteFileMeta(token = "") {
-            const res = await fetch(`${GITHUB_API_URL}?t=${Date.now()}`, {
-                cache: "no-store",
-                headers: getGitHubHeaders(token)
-            });
-            if (res.status === 404) {
-                return { sha: "", apps: null };
-            }
-            if (!res.ok) {
-                throw new Error(`GitHub read failed (${res.status})`);
-            }
-            const data = await res.json();
-            const sha = data.sha || "";
-            if (sha) currentFileSHA = sha;
-            const decoded = unpackUnicodeBase64(data.content || "");
-            const parsed = JSON.parse(decoded);
-            const apps = Array.isArray(parsed) ? parsed : (parsed.apps || []);
-            return { sha, apps };
-        }
-
-        async function pushAppsJSONWithRetry(appsArray, token, commitMessage) {
-            const packedJSONString = JSON.stringify({ apps: appsArray }, null, 2);
-            if (packedJSONString.length > 950000) {
-                alert("⚠️ Warning: Total data size is large (> 950 KB). GitHub API may reject large inline media files.");
-            }
-
-            const encodedContent = packUnicodeBase64(packedJSONString);
-            let shaToUse = currentFileSHA;
-
-            if (!shaToUse) {
-                const meta = await getLatestRemoteFileMeta(token);
-                shaToUse = meta.sha;
-            }
-
-            const buildPayload = (shaVal) => {
-                const body = {
-                    message: commitMessage,
-                    content: encodedContent,
-                    branch: "main"
-                };
-                if (shaVal) body.sha = shaVal;
-                return JSON.stringify(body);
-            };
-
-            let putRes = await fetch(GITHUB_API_URL, {
-                method: "PUT",
-                headers: {
-                    ...getGitHubHeaders(token),
-                    "Content-Type": "application/json"
-                },
-                body: buildPayload(shaToUse)
-            });
-
-            if (putRes.status === 409 || putRes.status === 422) {
-                const freshMeta = await getLatestRemoteFileMeta(token);
-                shaToUse = freshMeta.sha;
-                putRes = await fetch(GITHUB_API_URL, {
-                    method: "PUT",
-                    headers: {
-                        ...getGitHubHeaders(token),
-                        "Content-Type": "application/json"
-                    },
-                    body: buildPayload(shaToUse)
-                });
-            }
-
-            const resData = await putRes.json().catch(() => ({}));
-            if (!putRes.ok) {
-                throw new Error(resData.message || `GitHub sync failed (${putRes.status})`);
-            }
-
-            if (resData.content && resData.content.sha) {
-                currentFileSHA = resData.content.sha;
-            }
-            return resData;
+        function isPremiumApp(app) {
+            return Boolean(app && app.isPremium === true);
         }
 
         function applySavedTheme() {
@@ -1122,17 +1143,42 @@
             return "#";
         }
 
+        function pauseAllCardVideos(exceptId = null) {
+            document.querySelectorAll('.card-preview-video-tag').forEach(vid => {
+                if (!exceptId || vid.id !== `video-elem-${exceptId}`) {
+                    if (!vid.paused) vid.pause();
+                }
+            });
+        }
+
+        function syncVideoAspectRatio(videoElem) {
+            if (!videoElem) return;
+            const applyRatio = () => {
+                if (videoElem.videoWidth > 0 && videoElem.videoHeight > 0) {
+                    videoElem.style.aspectRatio = `${videoElem.videoWidth} / ${videoElem.videoHeight}`;
+                }
+            };
+            if (videoElem.readyState >= 1) {
+                applyRatio();
+            } else {
+                videoElem.addEventListener('loadedmetadata', applyRatio, { once: true });
+            }
+        }
+
         function updateActiveSectionHeroPlayback() {
             const activeSection = document.querySelector('.page-section.active-page');
             const allBanners = document.querySelectorAll('.hero-banner-section');
 
             allBanners.forEach(banner => {
+                const mediaBg = banner.querySelector('.hero-media-bg');
                 const vid = banner.querySelector('.dskp-video');
                 const isInsideActive = activeSection && activeSection.contains(banner);
 
                 if (!vid) return;
 
                 if (isInsideActive && vid.dataset.dskpAvailable === '1') {
+                    syncVideoAspectRatio(vid);
+                    if (mediaBg) mediaBg.classList.add('has-video');
                     if (vid.style.display !== 'block') {
                         vid.style.display = 'block';
                     }
@@ -1142,6 +1188,7 @@
                     }
                 } else {
                     if (!vid.paused) vid.pause();
+                    if (mediaBg) mediaBg.classList.remove('has-video');
                     if (vid.style.display !== 'none') {
                         vid.style.display = 'none';
                     }
@@ -1164,6 +1211,7 @@
                 const markAvailable = () => {
                     if (vid.videoWidth > 0 && vid.videoHeight > 0 && vid.dataset.dskpAvailable !== '1') {
                         vid.dataset.dskpAvailable = '1';
+                        syncVideoAspectRatio(vid);
                         updateActiveSectionHeroPlayback();
                     }
                 };
@@ -1214,6 +1262,22 @@
                 event.preventDefault();
             }
         }, { passive: false });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const menu = document.getElementById('dropdownMenu');
+                if (menu) menu.classList.remove('show');
+                document.querySelectorAll('.card-popup-menu').forEach(m => m.classList.remove('show'));
+                const modal = document.getElementById('download-modal');
+                if (modal && modal.style.display === 'flex') {
+                    if (activeDownloadInterval) {
+                        clearInterval(activeDownloadInterval);
+                        activeDownloadInterval = null;
+                    }
+                    modal.style.display = 'none';
+                }
+            }
+        });
 
         function runSmoothIntroLoader(onComplete) {
             let progress = 0;
@@ -1290,7 +1354,7 @@
                     const targetElem = document.getElementById(targetCardId);
                     if (targetElem) {
                         const targetApp = allAppsData.find(a => `app-${a.id}` === targetCardId);
-                        if(targetApp && targetApp.isPremium) {
+                        if(targetApp && isPremiumApp(targetApp)) {
                             switchSection('premium');
                         } else {
                             switchSection('home');
@@ -1360,6 +1424,7 @@
             if (imgTag.style.display === 'block') {
                 const scaleVal = s2 / 100;
                 imgTag.style.objectPosition = 'center center';
+                imgTag.style.transformOrigin = 'center center';
                 imgTag.style.transform = `scale(${scaleVal})`;
             }
         }
@@ -1369,53 +1434,32 @@
             refreshBtn.classList.add('spinning');
             fetchAppsFromGitHub(() => {
                 refreshBtn.classList.remove('spinning');
-            }, true);
+            });
         }
 
         function renderAllSections() {
-            const homeApps = allAppsData.filter(app => !app.isPremium);
-            const premiumApps = allAppsData.filter(app => app.isPremium);
+            const homeApps = allAppsData.filter(app => !isPremiumApp(app));
+            const premiumApps = allAppsData.filter(app => isPremiumApp(app));
 
-            renderCards(homeApps, 'card-container', false);
-            renderCards(premiumApps, 'premium-card-container', true);
+            const filteredHome = activeHomeCategory === 'all'
+                ? homeApps
+                : homeApps.filter(app => app.category === activeHomeCategory);
+
+            const filteredPremium = activePremiumCategory === 'all'
+                ? premiumApps
+                : premiumApps.filter(app => app.category === activePremiumCategory);
+
+            renderCards(filteredHome, 'card-container', false);
+            renderCards(filteredPremium, 'premium-card-container', true);
 
             const searchInput = document.getElementById('dedicated-search-input');
-            if(searchInput) searchAppsLocally(searchInput.value);
+            if(searchInput && searchInput.value.trim() !== '') {
+                searchAppsLocally(searchInput.value);
+            }
         }
 
-        function fetchAppsFromGitHub(callback, preferAPI = false) {
-            const savedToken = (localStorage.getItem('VSF_GITHUB_TOKEN') || '').trim();
-
-            const loadViaAPI = () => {
-                getLatestRemoteFileMeta(savedToken)
-                .then(meta => {
-                    if (Array.isArray(meta.apps)) {
-                        allAppsData = meta.apps;
-                        saveAppsToCache(allAppsData);
-                        renderAllSections();
-                    }
-                    isDataFetched = true;
-                    if(callback) callback();
-                })
-                .catch(() => {
-                    const cachedData = localStorage.getItem(CACHE_STORAGE_KEY);
-                    if (cachedData) {
-                        try { allAppsData = JSON.parse(cachedData); } catch(e) { allAppsData = []; }
-                    } else {
-                        allAppsData = [];
-                    }
-                    renderAllSections();
-                    isDataFetched = true;
-                    if(callback) callback();
-                });
-            };
-
-            if (preferAPI) {
-                loadViaAPI();
-                return;
-            }
-
-            fetch(`${GITHUB_JSON_URL}?t=${Date.now()}`, { cache: "no-store" })
+        function fetchAppsFromGitHub(callback) {
+            fetch(GITHUB_JSON_URL + "?t=" + Date.now())
             .then(res => {
                 if (!res.ok) throw new Error("Raw fetch failed");
                 return res.json();
@@ -1430,16 +1474,38 @@
                 fetchGitHubSHA();
             })
             .catch(() => {
-                loadViaAPI();
+                fetch(GITHUB_API_URL + "?t=" + Date.now())
+                .then(res => {
+                    if (!res.ok) throw new Error("API fetch failed");
+                    return res.json();
+                })
+                .then(data => {
+                    if(data.sha) currentFileSHA = data.sha;
+                    const content = unpackUnicodeBase64(data.content);
+                    const jsonParsed = JSON.parse(content);
+                    allAppsData = Array.isArray(jsonParsed) ? jsonParsed : (jsonParsed.apps || []);
+                    saveAppsToCache(allAppsData);
+                    renderAllSections();
+
+                    isDataFetched = true;
+                    if(callback) callback();
+                })
+                .catch(() => { 
+                    const cachedData = localStorage.getItem(CACHE_STORAGE_KEY);
+                    if (cachedData) {
+                        try { allAppsData = JSON.parse(cachedData); } catch(e) { allAppsData = []; }
+                    } else {
+                        allAppsData = [];
+                    }
+                    renderAllSections();
+                    isDataFetched = true;
+                    if(callback) callback(); 
+                });
             });
         }
 
         function fetchGitHubSHA() {
-            const savedToken = (localStorage.getItem('VSF_GITHUB_TOKEN') || '').trim();
-            fetch(`${GITHUB_API_URL}?t=${Date.now()}`, {
-                cache: "no-store",
-                headers: getGitHubHeaders(savedToken)
-            })
+            fetch(GITHUB_API_URL + "?t=" + Date.now())
             .then(res => res.ok ? res.json() : null)
             .then(data => { if(data && data.sha) currentFileSHA = data.sha; })
             .catch(e => {});
@@ -1459,7 +1525,6 @@
 
             const btn = document.getElementById('btnSyncGithub');
             const progressLine = document.getElementById('btnProgressLine');
-            const previousAppsData = [...allAppsData];
             
             btn.innerText = "⏳ Packing media & fast-syncing to GitHub...";
             progressLine.style.width = "30%";
@@ -1470,9 +1535,8 @@
 
             await new Promise(resolve => setTimeout(resolve, 50));
 
-            let updatedAppsData;
             if (editingAppId !== null) {
-                updatedAppsData = allAppsData.map(app => {
+                allAppsData = allAppsData.map(app => {
                     if (String(app.id) === String(editingAppId)) {
                         return {
                             ...app,
@@ -1487,55 +1551,89 @@
                     return app;
                 });
             } else {
-                updatedAppsData = [{
+                allAppsData.unshift({
                     id: Date.now(), category, name, desc,
                     banner: tempImageBase64 || "aass.jpg",
                     previewVideo: tempVideoBase64 || "",
                     pos: "center center", zoom: zoomVal,
                     link, videoLink: videoLink || "#",
                     isPremium: isPremiumFlag
-                }, ...allAppsData];
+                });
             }
+
+            saveAppsToCache(allAppsData);
 
             progressLine.style.width = "60%";
+            const packedJSONString = JSON.stringify({ apps: allAppsData }, null, 2);
 
-            try {
-                progressLine.style.width = "85%";
-                const targetName = isPremiumFlag ? "Premium Zone" : "Home Section";
-                const commitMsg = editingAppId !== null
-                    ? `Update app (${targetName}): ${name}`
-                    : `Add app (${targetName}): ${name}`;
-
-                await pushAppsJSONWithRetry(updatedAppsData, token, commitMsg);
-
-                allAppsData = updatedAppsData;
-                saveAppsToCache(allAppsData);
-                progressLine.style.width = "100%";
-                alert(`🎉 Success! Synced directly to GitHub (${targetName})!`);
-                
-                document.getElementById('appNameInput').value = "";
-                document.getElementById('appDescInput').value = "";
-                document.getElementById('gdriveLinkInput').value = "";
-                document.getElementById('videoLinkInput').value = "";
-                document.getElementById('bannerImgTag').style.display = 'none';
-                document.getElementById('bannerImgTag').removeAttribute('src');
-                document.getElementById('bannerVideoTag').style.display = 'none';
-                document.getElementById('bannerVideoTag').removeAttribute('src');
-                document.getElementById('videoPlaceholderText').style.display = 'block';
-                document.getElementById('adminPanelTitleText').innerText = "Cloud Admin Console";
-                tempImageBase64 = ""; tempVideoBase64 = "";
-                editingAppId = null;
-
-                switchSection(isPremiumFlag ? 'premium' : 'home');
-                renderAllSections();
-            } catch (err) {
-                allAppsData = previousAppsData;
-                alert("❌ Sync Failed: " + (err && err.message ? err.message : "Check Token Permission or Network"));
-            } finally {
-                btn.innerText = "⚡ Pack Data & Direct Sync To GitHub Live";
-                progressLine.style.width = "0%";
-                btn.disabled = false;
+            if (packedJSONString.length > 950000) {
+                alert("⚠️ Warning: Total data size is large (> 950 KB). GitHub API may reject large inline media files.");
             }
+            
+            setTimeout(async () => {
+                try {
+                    const encodedContent = packUnicodeBase64(packedJSONString);
+                    progressLine.style.width = "85%";
+
+                    let fileSHA = currentFileSHA;
+                    if (!fileSHA) {
+                        const getFileRes = await fetch(GITHUB_API_URL, { headers: { 'Authorization': `Bearer ${token}` } });
+                        if(getFileRes.ok) {
+                            const getFileData = await getFileRes.json();
+                            if(getFileData.sha) fileSHA = getFileData.sha;
+                        }
+                    }
+
+                    const targetName = isPremiumFlag ? "Premium Zone" : "Home Section";
+                    const putBody = { 
+                        message: editingAppId !== null ? `Update app (${targetName}): ${name}` : `Add app (${targetName}): ${name}`, 
+                        content: encodedContent 
+                    };
+                    if(fileSHA) putBody.sha = fileSHA;
+
+                    const putRes = await fetch(GITHUB_API_URL, {
+                        method: 'PUT',
+                        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                        body: JSON.stringify(putBody)
+                    });
+
+                    if (putRes.ok) {
+                        const resData = await putRes.json();
+                        if(resData.content && resData.content.sha) {
+                            currentFileSHA = resData.content.sha;
+                        }
+                        
+                        progressLine.style.width = "100%";
+                        alert(`🎉 Success! Synced directly to GitHub (${targetName})!`);
+                        
+                        document.getElementById('appNameInput').value = "";
+                        document.getElementById('appDescInput').value = "";
+                        document.getElementById('gdriveLinkInput').value = "";
+                        document.getElementById('videoLinkInput').value = "";
+                        document.getElementById('bannerImgTag').style.display = 'none';
+                        document.getElementById('bannerImgTag').style.transform = 'scale(1)';
+                        document.getElementById('bannerVideoTag').style.display = 'none';
+                        document.getElementById('videoPlaceholderText').style.display = 'block';
+                        document.getElementById('photoSlider2').value = 100;
+                        document.getElementById('valSlider2').innerText = '100%';
+                        document.getElementById('adminPanelTitleText').innerText = "Cloud Admin Console";
+                        tempImageBase64 = ""; tempVideoBase64 = "";
+                        editingAppId = null;
+
+                        switchSection(isPremiumFlag ? 'premium' : 'home');
+                        renderAllSections();
+                    } else {
+                        const err = await putRes.json();
+                        alert("❌ Sync Failed: " + (err.message || "Check Token Permission"));
+                    }
+                } catch (err) { 
+                    alert("❌ Network Error during sync!"); 
+                } finally {
+                    btn.innerText = "⚡ Pack Data & Direct Sync To GitHub Live";
+                    progressLine.style.width = "0%";
+                    btn.disabled = false;
+                }
+            }, 100);
         }
 
         function editApp(appId) {
@@ -1545,7 +1643,7 @@
                 if (!appToEdit) { alert("App not found!"); return; }
 
                 editingAppId = appToEdit.id;
-                currentActiveSectionContext = appToEdit.isPremium ? 'premium' : 'home';
+                currentActiveSectionContext = isPremiumApp(appToEdit) ? 'premium' : 'home';
 
                 document.getElementById('appVariantSelect').value = appToEdit.category || 'music';
                 document.getElementById('appNameInput').value = appToEdit.name || '';
@@ -1559,11 +1657,9 @@
                     img.src = tempImageBase64;
                     img.style.display = 'block';
                     
-                    if (appToEdit.zoom) {
-                        const zVal = Math.round(appToEdit.zoom * 100);
-                        document.getElementById('photoSlider2').value = zVal;
-                        document.getElementById('valSlider2').innerText = zVal + '%';
-                    }
+                    const zVal = appToEdit.zoom ? Math.min(250, Math.max(50, Math.round(appToEdit.zoom * 100))) : 100;
+                    document.getElementById('photoSlider2').value = zVal;
+                    document.getElementById('valSlider2').innerText = zVal + '%';
                     applyImageTransform();
                 }
 
@@ -1572,6 +1668,7 @@
                     const vid = document.getElementById('bannerVideoTag');
                     vid.src = tempVideoBase64;
                     vid.style.display = 'block';
+                    syncVideoAspectRatio(vid);
                     document.getElementById('videoPlaceholderText').style.display = 'none';
                 }
 
@@ -1587,17 +1684,37 @@
                 const token = document.getElementById('githubTokenInput').value.trim();
                 if(!token) { alert("⚠️ Enter your GitHub Token in Admin Panel first!"); return; }
 
-                const filteredApps = allAppsData.filter(app => String(app.id) !== String(appId));
+                allAppsData = allAppsData.filter(app => String(app.id) !== String(appId));
+                saveAppsToCache(allAppsData);
+
+                const packedJSONString = JSON.stringify({ apps: allAppsData }, null, 2);
+                const encodedContent = packUnicodeBase64(packedJSONString);
 
                 try {
-                    await pushAppsJSONWithRetry(filteredApps, token, `Delete app ID: ${appId}`);
-                    allAppsData = filteredApps;
-                    saveAppsToCache(allAppsData);
-                    renderAllSections();
-                    alert("App deleted and synced live on GitHub!");
-                } catch(e) {
-                    alert("Delete Sync Failed: " + (e && e.message ? e.message : "Network error"));
-                }
+                    let fileSHA = currentFileSHA;
+                    if (!fileSHA) {
+                        const getFileRes = await fetch(GITHUB_API_URL + "?t=" + Date.now(), { headers: { 'Authorization': `Bearer ${token}` } });
+                        if(getFileRes.ok) {
+                            const getFileData = await getFileRes.json();
+                            fileSHA = getFileData.sha;
+                        }
+                    }
+
+                    const putRes = await fetch(GITHUB_API_URL, {
+                        method: 'PUT',
+                        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: `Delete app ID: ${appId}`, content: encodedContent, sha: fileSHA })
+                    });
+
+                    if(putRes.ok) {
+                        renderAllSections();
+                        alert("App deleted and synced live on GitHub!");
+                        fetchAppsFromGitHub();
+                    } else { 
+                        const errData = await putRes.json();
+                        alert("Delete Sync Failed: " + (errData.message || "Unknown error")); 
+                    }
+                } catch(e) { alert("Network Error during deletion: " + e.message); }
             } else if (pwd !== null) { alert("Incorrect Password!"); }
         }
 
@@ -1623,6 +1740,13 @@
             document.execCommand("copy");
             document.body.removeChild(tempInput);
             alert("🔗 Direct Live App Link Copied!\n\n" + text);
+        }
+
+        function handleCardWhatsAppClick(btnElem) {
+            if (!btnElem) return;
+            const appId = btnElem.getAttribute('data-app-id') || '';
+            const appName = btnElem.getAttribute('data-app-name') || '';
+            shareCardToWhatsApp(appId, appName);
         }
 
         function shareCardToWhatsApp(appId, appName) {
@@ -1675,6 +1799,7 @@
                     
                     if (editingAppId === null) {
                         img.style.objectPosition = 'center center';
+                        img.style.transformOrigin = 'center center';
                         img.style.transform = 'scale(1)';
                     } else {
                         applyImageTransform();
@@ -1697,6 +1822,7 @@
                     const vid = document.getElementById('bannerVideoTag');
                     vid.src = tempVideoBase64; 
                     vid.style.display = 'block';
+                    syncVideoAspectRatio(vid);
                     document.getElementById('videoPlaceholderText').style.display = 'none';
                 };
                 reader.readAsDataURL(file);
@@ -1704,12 +1830,32 @@
         }
 
         function playCardVideo(appId) {
+            pauseAllCardVideos(appId);
             const playerBox = document.getElementById(`video-player-${appId}`);
             const videoTag = document.getElementById(`video-elem-${appId}`);
+            const wrapper = playerBox ? playerBox.closest('.media-container-wrapper') : null;
             if (playerBox && videoTag) {
+                syncVideoAspectRatio(videoTag);
+                if (wrapper) wrapper.classList.add('video-active');
                 playerBox.style.display = 'block';
                 const p = videoTag.play();
                 if (p && typeof p.catch === 'function') p.catch(() => {});
+            }
+        }
+
+        function handleCardDownloadClick(btnElem) {
+            if (!btnElem) return;
+            const appId = btnElem.getAttribute('data-app-id') || '';
+            const appName = btnElem.getAttribute('data-app-name') || '';
+            const gdriveLink = btnElem.getAttribute('data-app-link') || '#';
+            triggerSimulatedDownload(appId, appName, gdriveLink);
+        }
+
+        function openExternalDownloadLink(safeTargetUrl) {
+            if (!safeTargetUrl || safeTargetUrl === "#") return;
+            const opened = window.open(safeTargetUrl, '_blank', 'noopener,noreferrer');
+            if (!opened) {
+                window.location.assign(safeTargetUrl);
             }
         }
 
@@ -1734,7 +1880,7 @@
             const safeTargetUrl = sanitizeUrl(gdriveLink);
 
             activeDownloadInterval = setInterval(() => {
-                progress += Math.floor(Math.random() * 15) + 10;
+                progress += 25;
                 if (progress > 100) progress = 100;
 
                 modalProgressFill.style.width = progress + '%';
@@ -1745,25 +1891,21 @@
                     activeDownloadInterval = null;
                     setTimeout(() => {
                         modal.style.display = 'none';
-                        if (safeTargetUrl !== "#") {
-                            const opened = window.open(safeTargetUrl, '_blank', 'noopener,noreferrer');
-                            if (!opened) {
-                                window.location.assign(safeTargetUrl);
-                            }
-                        }
-                    }, 300);
+                        openExternalDownloadLink(safeTargetUrl);
+                    }, 120);
                 }
-            }, 80);
+            }, 50);
         }
 
         function buildCardHTML(app, isPremiumCard = false) {
             const imgPos = 'center center';
-            const imgZoom = Number(app.zoom) || 1;
+            const rawZoom = Number(app.zoom);
+            const imgZoom = Number.isFinite(rawZoom) && rawZoom >= 0.5 && rawZoom <= 2.5 ? rawZoom : 1;
             const safeId = escapeAttr(app.id);
             const safeAppName = escapeAttr(app.name || "");
             const safeDesc = escapeAttr(app.desc || "");
             const safeCategory = escapeAttr(app.category || "");
-            const safeBanner = escapeAttr(app.banner || "aass.jpg");
+            const safeBanner = escapeAttr(sanitizeUrl(app.banner) !== "#" || String(app.banner || "").startsWith("data:image/") ? app.banner : "aass.jpg");
             const safePreviewVideo = escapeAttr(app.previewVideo || "");
             const safeLink = escapeAttr(sanitizeUrl(app.link));
             const smartVideoLink = sanitizeUrl(app.videoLink);
@@ -1774,7 +1916,7 @@
 
             if (hasVideo) {
                 videoOverlayHTML = `
-                    <div class="card-play-overlay-btn" onclick="playCardVideo('${safeId}')" title="Play Video Preview">▶</div>
+                    <button type="button" class="card-play-overlay-btn" onclick="playCardVideo('${safeId}')" title="Play Video Preview" aria-label="Play Video Preview">▶</button>
                     <div class="card-video-player-box" id="video-player-${safeId}">
                         <video id="video-elem-${safeId}" class="card-preview-video-tag" src="${safePreviewVideo}" controls playsinline preload="metadata"></video>
                     </div>
@@ -1788,7 +1930,7 @@
             return `
                 <div class="media-container-wrapper">
                     <div class="media-poster-box">
-                        <img src="${safeBanner}" alt="${safeAppName}" style="object-position: ${imgPos}; transform: scale(${imgZoom});">
+                        <img src="${safeBanner}" alt="${safeAppName}" style="object-position: ${imgPos}; transform-origin: center center; transform: scale(${imgZoom});">
                     </div>
                     ${videoOverlayHTML}
                 </div>
@@ -1798,7 +1940,7 @@
                             <span class="${badgeClass}">
                                 ${isPremiumCard ? '<img src="aass.jpg" class="badge-logo-img" alt="PRO"> PRO ' + safeCategory : safeCategory}
                             </span>
-                            <button class="card-menu-dots" 
+                            <button type="button" class="card-menu-dots" 
                                     onmousedown="startCardHoldTimer(event, '${safeId}')" 
                                     onmouseup="cancelCardHoldTimer()" 
                                     onmouseleave="cancelCardHoldTimer()" 
@@ -1807,14 +1949,15 @@
                                     ontouchcancel="cancelCardHoldTimer()" 
                                     ontouchmove="cancelCardHoldTimer()"
                                     onclick="event.stopPropagation()"
+                                    aria-label="Card Options"
                                     title="Hold for 3 seconds to open Options">
                                 <span></span><span></span><span></span>
                             </button>
                             <div class="card-popup-menu" id="menu-${safeId}" onclick="event.stopPropagation()">
-                                <button class="card-popup-option" onclick="copyDirectCardLink('${safeId}')">🔗 Copy Direct Link</button>
-                                <button class="card-popup-option" onclick="shareCardToWhatsApp('${safeId}', '${safeAppName}')">💬 Share on WhatsApp</button>
-                                <button class="card-popup-option" onclick="editApp('${safeId}')">✏️ Edit App</button>
-                                <button class="card-popup-option card-delete-option" onclick="deleteApp('${safeId}')">🗑️ Delete</button>
+                                <button type="button" class="card-popup-option" onclick="copyDirectCardLink('${safeId}')">🔗 Copy Direct Link</button>
+                                <button type="button" class="card-popup-option" data-app-id="${safeId}" data-app-name="${safeAppName}" onclick="handleCardWhatsAppClick(this)">💬 Share on WhatsApp</button>
+                                <button type="button" class="card-popup-option" onclick="editApp('${safeId}')">✏️ Edit App</button>
+                                <button type="button" class="card-popup-option card-delete-option" onclick="deleteApp('${safeId}')">🗑️ Delete</button>
                             </div>
                         </div>
 
@@ -1822,7 +1965,7 @@
                         <p class="app-desc">${safeDesc}</p>
                     </div>
                     <div class="card-links-group">
-                        <button type="button" class="${downloadBtnClass}" onclick="triggerSimulatedDownload('${safeId}', '${safeAppName}', '${safeLink}')">Download</button>
+                        <button type="button" class="${downloadBtnClass}" data-app-id="${safeId}" data-app-name="${safeAppName}" data-app-link="${safeLink}" onclick="handleCardDownloadClick(this)">Download</button>
                         <a href="${safeWatchHref}" target="_blank" rel="noopener noreferrer" class="video-btn" style="${watchBtnStyle}">▶ Watch</a>
                     </div>
                 </div>
@@ -1838,7 +1981,7 @@
                 return;
             }
             apps.forEach(app => {
-                const cardIsPremium = Boolean(app.isPremium || isPremium);
+                const cardIsPremium = Boolean(isPremiumApp(app) || isPremium);
                 const card = document.createElement('div');
                 card.className = cardIsPremium ? 'apk-card premium-card' : 'apk-card';
                 card.id = `app-${app.id}`;
@@ -1849,11 +1992,17 @@
         }
 
         function filterCategory(cat, btn, containerId, isPremium = false) {
+            if (isPremium) {
+                activePremiumCategory = cat;
+            } else {
+                activeHomeCategory = cat;
+            }
+
             const pillsContainerId = isPremium ? 'premium-pills-container' : 'home-pills-container';
             document.querySelectorAll(`#${pillsContainerId} .filter-pill`).forEach(p => p.classList.remove('active', 'active-gold'));
             if(btn) btn.classList.add(isPremium ? 'active-gold' : 'active');
             
-            const targetData = allAppsData.filter(app => isPremium ? app.isPremium : !app.isPremium);
+            const targetData = allAppsData.filter(app => isPremium ? isPremiumApp(app) : !isPremiumApp(app));
             renderCards(cat === 'all' ? targetData : targetData.filter(app => app.category === cat), containerId, isPremium);
         }
 
@@ -1914,6 +2063,7 @@
                     document.getElementById('gdriveLinkInput').value = "";
                     document.getElementById('videoLinkInput').value = "";
                     document.getElementById('bannerImgTag').style.display = 'none';
+                    document.getElementById('bannerImgTag').style.transform = 'scale(1)';
                     document.getElementById('bannerVideoTag').style.display = 'none';
                     document.getElementById('videoPlaceholderText').style.display = 'block';
                     tempImageBase64 = ""; tempVideoBase64 = "";
@@ -1948,6 +2098,8 @@
         brandLogoTrigger.addEventListener('touchcancel', clearLogoHoldTimers);
 
         function switchSection(target) {
+            pauseAllCardVideos();
+
             if (target !== 'admin') {
                 currentActiveSectionContext = target;
             }
@@ -1982,7 +2134,7 @@
                 const syncBtn = document.getElementById('btnSyncGithub');
 
                 if (currentActiveSectionContext === 'premium') {
-                    indicator.innerHTML = '📍 Target Upload: <img src="aass.jpg" style="height:16px; border-radius:0px;" alt="VSF"> VSF PREMIUM ZONE';
+                    indicator.innerHTML = '📍 Target Upload: <img src="aass.jpg" style="height:16px; width:auto; object-fit:contain; border-radius:0px;" alt="VSF"> VSF PREMIUM ZONE';
                     indicator.className = "target-mode-indicator gold-mode";
                     adminTitle.className = "admin-panel-title gold-title";
                     adminBox.className = "page-section active-page premium-target";
