@@ -370,13 +370,13 @@
         
         .nav-logo-icon { height: 16px; width: auto; border-radius: 0px; vertical-align: middle; }
 
-        /* HERO BANNER SECTION - SHARP RECTANGULAR CORNERS */
+        /* HERO BANNER SECTION - BIG & PROPORTIONAL ON DESKTOP / TV */
         .hero-banner-section {
             background: var(--card-bg);
             border: 2px solid var(--primary-color);
             border-radius: 0px; 
             padding: 0;
-            margin-bottom: 15px;
+            margin-bottom: 18px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
             margin-top: 5px;
             position: relative;
@@ -384,7 +384,16 @@
             z-index: 1;
             width: 100%;
             aspect-ratio: 16 / 9;
-            max-height: 460px;
+            min-height: 210px;
+            max-height: none;
+        }
+
+        @media screen and (min-width: 768px) {
+            .hero-banner-section {
+                margin-bottom: 32px;
+                min-height: 460px;
+                max-height: 78vh;
+            }
         }
 
         .hero-banner-section.premium-banner {
@@ -397,6 +406,7 @@
         .hero-banner-section.search-banner {
             padding: 14px 15px;
             aspect-ratio: auto;
+            min-height: auto;
             max-height: none;
         }
 
@@ -406,13 +416,14 @@
             height: 100%;
             z-index: 0;
             pointer-events: none;
-            background: var(--bg-color);
+            background: #000000;
         }
 
         .hero-media-bg img.dskp-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center center;
             display: block;
             opacity: 1;
         }
@@ -424,6 +435,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center center;
             display: none;
             opacity: 1;
             z-index: 2;
@@ -442,13 +454,13 @@
             padding: 14px 15px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-end;
             pointer-events: none;
-            background: linear-gradient(90deg, var(--overlay-bg) 0%, rgba(0, 0, 0, 0.25) 100%);
+            background: linear-gradient(0deg, var(--overlay-bg) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.1) 100%);
         }
 
         body.white-mode .hero-foreground {
-            background: linear-gradient(90deg, var(--overlay-bg) 0%, rgba(255, 255, 255, 0.35) 100%);
+            background: linear-gradient(0deg, var(--overlay-bg) 0%, rgba(255, 255, 255, 0.35) 55%, rgba(255, 255, 255, 0.1) 100%);
         }
 
         .hero-foreground .category-filter-pills,
@@ -459,21 +471,28 @@
         }
 
         @media screen and (min-width: 768px) {
-            .hero-banner-section { margin-bottom: 30px; }
             .hero-banner-section.search-banner { padding: 25px 30px; }
-            .hero-foreground { padding: 25px 30px; }
+            .hero-foreground {
+                padding: 36px 42px;
+                justify-content: center;
+                background: linear-gradient(90deg, var(--overlay-bg) 0%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0.05) 100%);
+            }
+            body.white-mode .hero-foreground {
+                background: linear-gradient(90deg, var(--overlay-bg) 0%, rgba(255, 255, 255, 0.4) 60%, rgba(255, 255, 255, 0.08) 100%);
+            }
         }
 
         .hero-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; color: var(--text-main); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        @media screen and (min-width: 768px) { .hero-title { font-size: 1.8rem; } }
+        @media screen and (min-width: 768px) { .hero-title { font-size: 2.3rem; margin-bottom: 10px; } }
         .hero-title span, .hero-title span.gold-text { color: var(--text-main); text-decoration: underline; text-underline-offset: 4px; }
         .hero-title img.hero-logo-icon { height: 24px; width: auto; border-radius: 0px; vertical-align: middle; border: 1px solid var(--primary-color); }
+        @media screen and (min-width: 768px) { .hero-title img.hero-logo-icon { height: 36px; } }
         .hero-desc { font-size: 0.8rem; color: var(--text-main); margin-bottom: 10px; opacity: 0.92; }
-        @media screen and (min-width: 768px) { .hero-desc { font-size: 1rem; margin-bottom: 18px; } }
+        @media screen and (min-width: 768px) { .hero-desc { font-size: 1.15rem; margin-bottom: 22px; max-width: 680px; } }
 
         .category-filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
         .filter-pill { background: var(--card-bg); border: 1px solid var(--primary-color); color: var(--text-main); padding: 5px 10px; border-radius: 0px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-        @media screen and (min-width: 768px) { .filter-pill { padding: 8px 18px; font-size: 0.9rem; gap: 8px; } }
+        @media screen and (min-width: 768px) { .filter-pill { padding: 10px 20px; font-size: 0.95rem; gap: 8px; } }
         .filter-pill.active, .filter-pill.active-gold { background: var(--primary-color); color: var(--btn-text); border-color: var(--primary-color); font-weight: 800; }
 
         /* GRID LAYOUT */
@@ -963,6 +982,94 @@
         let activeDownloadInterval = null;
         let currentActiveSectionContext = 'home';
 
+        function getGitHubHeaders(token = "") {
+            const headers = {
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28"
+            };
+            if (token) {
+                headers["Authorization"] = `Bearer ${token}`;
+            }
+            return headers;
+        }
+
+        async function getLatestRemoteFileMeta(token = "") {
+            const res = await fetch(`${GITHUB_API_URL}?t=${Date.now()}`, {
+                cache: "no-store",
+                headers: getGitHubHeaders(token)
+            });
+            if (res.status === 404) {
+                return { sha: "", apps: null };
+            }
+            if (!res.ok) {
+                throw new Error(`GitHub read failed (${res.status})`);
+            }
+            const data = await res.json();
+            const sha = data.sha || "";
+            if (sha) currentFileSHA = sha;
+            const decoded = unpackUnicodeBase64(data.content || "");
+            const parsed = JSON.parse(decoded);
+            const apps = Array.isArray(parsed) ? parsed : (parsed.apps || []);
+            return { sha, apps };
+        }
+
+        async function pushAppsJSONWithRetry(appsArray, token, commitMessage) {
+            const packedJSONString = JSON.stringify({ apps: appsArray }, null, 2);
+            if (packedJSONString.length > 950000) {
+                alert("⚠️ Warning: Total data size is large (> 950 KB). GitHub API may reject large inline media files.");
+            }
+
+            const encodedContent = packUnicodeBase64(packedJSONString);
+            let shaToUse = currentFileSHA;
+
+            if (!shaToUse) {
+                const meta = await getLatestRemoteFileMeta(token);
+                shaToUse = meta.sha;
+            }
+
+            const buildPayload = (shaVal) => {
+                const body = {
+                    message: commitMessage,
+                    content: encodedContent,
+                    branch: "main"
+                };
+                if (shaVal) body.sha = shaVal;
+                return JSON.stringify(body);
+            };
+
+            let putRes = await fetch(GITHUB_API_URL, {
+                method: "PUT",
+                headers: {
+                    ...getGitHubHeaders(token),
+                    "Content-Type": "application/json"
+                },
+                body: buildPayload(shaToUse)
+            });
+
+            if (putRes.status === 409 || putRes.status === 422) {
+                const freshMeta = await getLatestRemoteFileMeta(token);
+                shaToUse = freshMeta.sha;
+                putRes = await fetch(GITHUB_API_URL, {
+                    method: "PUT",
+                    headers: {
+                        ...getGitHubHeaders(token),
+                        "Content-Type": "application/json"
+                    },
+                    body: buildPayload(shaToUse)
+                });
+            }
+
+            const resData = await putRes.json().catch(() => ({}));
+            if (!putRes.ok) {
+                throw new Error(resData.message || `GitHub sync failed (${putRes.status})`);
+            }
+
+            if (resData.content && resData.content.sha) {
+                currentFileSHA = resData.content.sha;
+            }
+            return resData;
+        }
+
         function applySavedTheme() {
             const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
             const btn = document.getElementById('themeToggleBtn');
@@ -1262,7 +1369,7 @@
             refreshBtn.classList.add('spinning');
             fetchAppsFromGitHub(() => {
                 refreshBtn.classList.remove('spinning');
-            });
+            }, true);
         }
 
         function renderAllSections() {
@@ -1276,8 +1383,39 @@
             if(searchInput) searchAppsLocally(searchInput.value);
         }
 
-        function fetchAppsFromGitHub(callback) {
-            fetch(GITHUB_JSON_URL + "?t=" + Date.now())
+        function fetchAppsFromGitHub(callback, preferAPI = false) {
+            const savedToken = (localStorage.getItem('VSF_GITHUB_TOKEN') || '').trim();
+
+            const loadViaAPI = () => {
+                getLatestRemoteFileMeta(savedToken)
+                .then(meta => {
+                    if (Array.isArray(meta.apps)) {
+                        allAppsData = meta.apps;
+                        saveAppsToCache(allAppsData);
+                        renderAllSections();
+                    }
+                    isDataFetched = true;
+                    if(callback) callback();
+                })
+                .catch(() => {
+                    const cachedData = localStorage.getItem(CACHE_STORAGE_KEY);
+                    if (cachedData) {
+                        try { allAppsData = JSON.parse(cachedData); } catch(e) { allAppsData = []; }
+                    } else {
+                        allAppsData = [];
+                    }
+                    renderAllSections();
+                    isDataFetched = true;
+                    if(callback) callback();
+                });
+            };
+
+            if (preferAPI) {
+                loadViaAPI();
+                return;
+            }
+
+            fetch(`${GITHUB_JSON_URL}?t=${Date.now()}`, { cache: "no-store" })
             .then(res => {
                 if (!res.ok) throw new Error("Raw fetch failed");
                 return res.json();
@@ -1292,38 +1430,16 @@
                 fetchGitHubSHA();
             })
             .catch(() => {
-                fetch(GITHUB_API_URL + "?t=" + Date.now())
-                .then(res => {
-                    if (!res.ok) throw new Error("API fetch failed");
-                    return res.json();
-                })
-                .then(data => {
-                    if(data.sha) currentFileSHA = data.sha;
-                    const content = unpackUnicodeBase64(data.content);
-                    const jsonParsed = JSON.parse(content);
-                    allAppsData = Array.isArray(jsonParsed) ? jsonParsed : (jsonParsed.apps || []);
-                    saveAppsToCache(allAppsData);
-                    renderAllSections();
-
-                    isDataFetched = true;
-                    if(callback) callback();
-                })
-                .catch(() => { 
-                    const cachedData = localStorage.getItem(CACHE_STORAGE_KEY);
-                    if (cachedData) {
-                        try { allAppsData = JSON.parse(cachedData); } catch(e) { allAppsData = []; }
-                    } else {
-                        allAppsData = [];
-                    }
-                    renderAllSections();
-                    isDataFetched = true;
-                    if(callback) callback(); 
-                });
+                loadViaAPI();
             });
         }
 
         function fetchGitHubSHA() {
-            fetch(GITHUB_API_URL + "?t=" + Date.now())
+            const savedToken = (localStorage.getItem('VSF_GITHUB_TOKEN') || '').trim();
+            fetch(`${GITHUB_API_URL}?t=${Date.now()}`, {
+                cache: "no-store",
+                headers: getGitHubHeaders(savedToken)
+            })
             .then(res => res.ok ? res.json() : null)
             .then(data => { if(data && data.sha) currentFileSHA = data.sha; })
             .catch(e => {});
@@ -1343,6 +1459,7 @@
 
             const btn = document.getElementById('btnSyncGithub');
             const progressLine = document.getElementById('btnProgressLine');
+            const previousAppsData = [...allAppsData];
             
             btn.innerText = "⏳ Packing media & fast-syncing to GitHub...";
             progressLine.style.width = "30%";
@@ -1353,8 +1470,9 @@
 
             await new Promise(resolve => setTimeout(resolve, 50));
 
+            let updatedAppsData;
             if (editingAppId !== null) {
-                allAppsData = allAppsData.map(app => {
+                updatedAppsData = allAppsData.map(app => {
                     if (String(app.id) === String(editingAppId)) {
                         return {
                             ...app,
@@ -1369,86 +1487,55 @@
                     return app;
                 });
             } else {
-                allAppsData.unshift({
+                updatedAppsData = [{
                     id: Date.now(), category, name, desc,
                     banner: tempImageBase64 || "aass.jpg",
                     previewVideo: tempVideoBase64 || "",
                     pos: "center center", zoom: zoomVal,
                     link, videoLink: videoLink || "#",
                     isPremium: isPremiumFlag
-                });
+                }, ...allAppsData];
             }
-
-            saveAppsToCache(allAppsData);
 
             progressLine.style.width = "60%";
-            const packedJSONString = JSON.stringify({ apps: allAppsData }, null, 2);
 
-            if (packedJSONString.length > 950000) {
-                alert("⚠️ Warning: Total data size is large (> 950 KB). GitHub API may reject large inline media files.");
+            try {
+                progressLine.style.width = "85%";
+                const targetName = isPremiumFlag ? "Premium Zone" : "Home Section";
+                const commitMsg = editingAppId !== null
+                    ? `Update app (${targetName}): ${name}`
+                    : `Add app (${targetName}): ${name}`;
+
+                await pushAppsJSONWithRetry(updatedAppsData, token, commitMsg);
+
+                allAppsData = updatedAppsData;
+                saveAppsToCache(allAppsData);
+                progressLine.style.width = "100%";
+                alert(`🎉 Success! Synced directly to GitHub (${targetName})!`);
+                
+                document.getElementById('appNameInput').value = "";
+                document.getElementById('appDescInput').value = "";
+                document.getElementById('gdriveLinkInput').value = "";
+                document.getElementById('videoLinkInput').value = "";
+                document.getElementById('bannerImgTag').style.display = 'none';
+                document.getElementById('bannerImgTag').removeAttribute('src');
+                document.getElementById('bannerVideoTag').style.display = 'none';
+                document.getElementById('bannerVideoTag').removeAttribute('src');
+                document.getElementById('videoPlaceholderText').style.display = 'block';
+                document.getElementById('adminPanelTitleText').innerText = "Cloud Admin Console";
+                tempImageBase64 = ""; tempVideoBase64 = "";
+                editingAppId = null;
+
+                switchSection(isPremiumFlag ? 'premium' : 'home');
+                renderAllSections();
+            } catch (err) {
+                allAppsData = previousAppsData;
+                alert("❌ Sync Failed: " + (err && err.message ? err.message : "Check Token Permission or Network"));
+            } finally {
+                btn.innerText = "⚡ Pack Data & Direct Sync To GitHub Live";
+                progressLine.style.width = "0%";
+                btn.disabled = false;
             }
-            
-            setTimeout(async () => {
-                try {
-                    const encodedContent = packUnicodeBase64(packedJSONString);
-                    progressLine.style.width = "85%";
-
-                    let fileSHA = currentFileSHA;
-                    if (!fileSHA) {
-                        const getFileRes = await fetch(GITHUB_API_URL, { headers: { 'Authorization': `Bearer ${token}` } });
-                        if(getFileRes.ok) {
-                            const getFileData = await getFileRes.json();
-                            if(getFileData.sha) fileSHA = getFileData.sha;
-                        }
-                    }
-
-                    const targetName = isPremiumFlag ? "Premium Zone" : "Home Section";
-                    const putBody = { 
-                        message: editingAppId !== null ? `Update app (${targetName}): ${name}` : `Add app (${targetName}): ${name}`, 
-                        content: encodedContent 
-                    };
-                    if(fileSHA) putBody.sha = fileSHA;
-
-                    const putRes = await fetch(GITHUB_API_URL, {
-                        method: 'PUT',
-                        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-                        body: JSON.stringify(putBody)
-                    });
-
-                    if (putRes.ok) {
-                        const resData = await putRes.json();
-                        if(resData.content && resData.content.sha) {
-                            currentFileSHA = resData.content.sha;
-                        }
-                        
-                        progressLine.style.width = "100%";
-                        alert(`🎉 Success! Synced directly to GitHub (${targetName})!`);
-                        
-                        document.getElementById('appNameInput').value = "";
-                        document.getElementById('appDescInput').value = "";
-                        document.getElementById('gdriveLinkInput').value = "";
-                        document.getElementById('videoLinkInput').value = "";
-                        document.getElementById('bannerImgTag').style.display = 'none';
-                        document.getElementById('bannerVideoTag').style.display = 'none';
-                        document.getElementById('videoPlaceholderText').style.display = 'block';
-                        document.getElementById('adminPanelTitleText').innerText = "Cloud Admin Console";
-                        tempImageBase64 = ""; tempVideoBase64 = "";
-                        editingAppId = null;
-
-                        switchSection(isPremiumFlag ? 'premium' : 'home');
-                        renderAllSections();
-                    } else {
-                        const err = await putRes.json();
-                        alert("❌ Sync Failed: " + (err.message || "Check Token Permission"));
-                    }
-                } catch (err) { 
-                    alert("❌ Network Error during sync!"); 
-                } finally {
-                    btn.innerText = "⚡ Pack Data & Direct Sync To GitHub Live";
-                    progressLine.style.width = "0%";
-                    btn.disabled = false;
-                }
-            }, 100);
         }
 
         function editApp(appId) {
@@ -1477,6 +1564,7 @@
                         document.getElementById('photoSlider2').value = zVal;
                         document.getElementById('valSlider2').innerText = zVal + '%';
                     }
+                    applyImageTransform();
                 }
 
                 if (appToEdit.previewVideo) {
@@ -1499,37 +1587,17 @@
                 const token = document.getElementById('githubTokenInput').value.trim();
                 if(!token) { alert("⚠️ Enter your GitHub Token in Admin Panel first!"); return; }
 
-                allAppsData = allAppsData.filter(app => String(app.id) !== String(appId));
-                saveAppsToCache(allAppsData);
-
-                const packedJSONString = JSON.stringify({ apps: allAppsData }, null, 2);
-                const encodedContent = packUnicodeBase64(packedJSONString);
+                const filteredApps = allAppsData.filter(app => String(app.id) !== String(appId));
 
                 try {
-                    let fileSHA = currentFileSHA;
-                    if (!fileSHA) {
-                        const getFileRes = await fetch(GITHUB_API_URL + "?t=" + Date.now(), { headers: { 'Authorization': `Bearer ${token}` } });
-                        if(getFileRes.ok) {
-                            const getFileData = await getFileRes.json();
-                            fileSHA = getFileData.sha;
-                        }
-                    }
-
-                    const putRes = await fetch(GITHUB_API_URL, {
-                        method: 'PUT',
-                        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ message: `Delete app ID: ${appId}`, content: encodedContent, sha: fileSHA })
-                    });
-
-                    if(putRes.ok) {
-                        renderAllSections();
-                        alert("App deleted and synced live on GitHub!");
-                        fetchAppsFromGitHub();
-                    } else { 
-                        const errData = await putRes.json();
-                        alert("Delete Sync Failed: " + (errData.message || "Unknown error")); 
-                    }
-                } catch(e) { alert("Network Error during deletion: " + e.message); }
+                    await pushAppsJSONWithRetry(filteredApps, token, `Delete app ID: ${appId}`);
+                    allAppsData = filteredApps;
+                    saveAppsToCache(allAppsData);
+                    renderAllSections();
+                    alert("App deleted and synced live on GitHub!");
+                } catch(e) {
+                    alert("Delete Sync Failed: " + (e && e.message ? e.message : "Network error"));
+                }
             } else if (pwd !== null) { alert("Incorrect Password!"); }
         }
 
