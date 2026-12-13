@@ -73,21 +73,28 @@
 
         html, body {
             width: 100%;
-            max-width: 100vw;
+            max-width: 100%;
             min-height: 100vh;
-            overflow-x: hidden;
+            overflow-x: clip;
             background-color: var(--bg-color);
             color: var(--text-main);
             display: flex;
             flex-direction: column;
+            align-items: center;
             position: relative;
+        }
+
+        body.is-loading {
+            overflow: hidden;
+            height: 100vh;
+            height: 100dvh;
         }
 
         .ambient-orange-smoke {
             position: fixed;
-            inset: -18%;
-            width: 136%;
-            height: 136%;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
             z-index: 0;
             background:
@@ -98,17 +105,19 @@
         }
 
         @keyframes smokeDrift {
-            0% { transform: translate3d(-3%, -2%, 0) scale(1); }
-            50% { transform: translate3d(3%, 2%, 0) scale(1.06); }
-            100% { transform: translate3d(-2%, 2.5%, 0) scale(1.03); }
+            0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+            50% { transform: translate3d(2%, 2%, 0) scale(1.04); }
+            100% { transform: translate3d(-1.5%, 2%, 0) scale(1.02); }
         }
 
         .main-content-wrapper {
             flex: 1 0 auto;
             display: flex;
             flex-direction: column;
+            align-items: center;
             min-width: 0;
             width: 100%;
+            margin-inline: auto;
             padding-top: 60px;
             padding-bottom: 32px;
             position: relative;
@@ -156,13 +165,18 @@
             transition: width 0.08s linear;
         }
 
-        /* Intro / Loading Screen */
+        /* Intro / Loading Screen - DARK + ORANGE SMOKE LIKE HOME */
         #intro-screen {
             position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
-            background: var(--bg-color);
+            height: 100dvh;
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 22% 28%, var(--smoke-1) 0%, transparent 52%),
+                radial-gradient(circle at 76% 68%, var(--smoke-2) 0%, transparent 56%);
+            color: var(--text-main);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -170,6 +184,7 @@
             z-index: 9999;
             opacity: 1;
             overflow: hidden;
+            overscroll-behavior: none;
             padding: 20px;
         }
 
@@ -180,6 +195,7 @@
             max-height: 220px;
             object-fit: contain;
             border: 1px solid var(--border-color);
+            background: var(--card-bg);
         }
 
         .intro-title {
@@ -443,9 +459,10 @@
         .page-section {
             display: none;
             padding: 10px 8px;
-            max-width: 100%;
-            margin: 0 auto;
             width: 100%;
+            max-width: 100%;
+            margin-inline: auto;
+            min-width: 0;
         }
 
         @media screen and (min-width: 768px) {
@@ -463,6 +480,7 @@
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             margin-bottom: 14px;
+            margin-inline: auto;
             position: relative;
             overflow: hidden;
             z-index: 1;
@@ -609,12 +627,13 @@
             font-weight: 700;
         }
 
-        /* RESPONSIVE CARD GRID - FULL EDGE COVERAGE & BALANCED PROPORTIONS */
+        /* RESPONSIVE CARD GRID - CENTERED & FULL EDGE COVERAGE */
         .apk-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 8px;
             width: 100%;
+            margin-inline: auto;
             align-items: stretch;
         }
 
@@ -824,6 +843,7 @@
             line-height: 1.28;
             overflow-wrap: anywhere;
             display: -webkit-box;
+            line-clamp: 2;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
@@ -836,6 +856,7 @@
             line-height: 1.42;
             overflow-wrap: anywhere;
             display: -webkit-box;
+            line-clamp: 3;
             -webkit-line-clamp: 3;
             -webkit-box-orient: vertical;
             overflow: hidden;
@@ -893,7 +914,7 @@
         }
     </style>
 </head>
-<body id="mainBody">
+<body id="mainBody" class="is-loading">
 
     <div class="ambient-orange-smoke" aria-hidden="true"></div>
     <div id="offline-banner">No Internet Connection. You are currently offline.</div>
@@ -1302,13 +1323,13 @@
 
             function step(now) {
                 const elapsed = now - startTime;
-                const forceReady = elapsed > 3000;
+                const forceReady = elapsed > 3200;
                 const readyFlag = isDataFetched || forceReady;
-                const targetCap = readyFlag ? 100 : Math.min(92, 25 + (elapsed / 8));
+                const targetCap = readyFlag ? 100 : Math.min(92, 28 + (elapsed / 8));
 
                 if (progress < targetCap) {
-                    const speed = readyFlag ? 0.35 : 0.15;
-                    progress += (targetCap - progress) * speed + 0.5;
+                    const speed = readyFlag ? 0.36 : 0.16;
+                    progress += (targetCap - progress) * speed + 0.65;
                     if (progress > targetCap) progress = targetCap;
                 }
 
@@ -1328,6 +1349,7 @@
                     if (introScreen) {
                         introScreen.style.display = 'none';
                     }
+                    document.body.classList.remove('is-loading');
                     updateActiveSectionHeroPlayback();
                     if (typeof onComplete === 'function') onComplete();
                     return;
@@ -1479,7 +1501,7 @@
                 if (typeof callback === 'function') callback();
             };
 
-            fetch(`${GITHUB_JSON_URL}?t=${Date.now()}`)
+            fetch(`${GITHUB_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' })
                 .then(res => {
                     if (!res.ok) throw new Error("Failed to fetch apps.json");
                     return res.json();
