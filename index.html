@@ -1024,11 +1024,7 @@
         <div id="section-home" class="page-section active-page">
             <div class="hero-banner-section" aria-label="Hero Video">
                 <div class="hero-media-bg">
-                    <video class="dskp-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture>
-                        <source src="DSKP.mp4" type="video/mp4">
-                        <source src="DSKP.webm" type="video/webm">
-                        <source src="DSKP.ogg" type="video/ogg">
-                    </video>
+                    <video class="dskp-video" src="DSKP.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture></video>
                 </div>
             </div>
             <div class="category-filter-bar" id="home-pills-container">
@@ -1044,11 +1040,7 @@
         <div id="section-premium" class="page-section">
             <div class="hero-banner-section premium-banner" aria-label="Premium Hero Video">
                 <div class="hero-media-bg">
-                    <video class="dskp-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture>
-                        <source src="DSKP.mp4" type="video/mp4">
-                        <source src="DSKP.webm" type="video/webm">
-                        <source src="DSKP.ogg" type="video/ogg">
-                    </video>
+                    <video class="dskp-video" src="DSKP.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture></video>
                 </div>
             </div>
             <div class="category-filter-bar" id="premium-pills-container">
@@ -1075,6 +1067,8 @@
         const REPO_OWNER = "vsfstudioofficial";
         const REPO_NAME = "Viktor-Studio-flash-";
         const FILE_PATH = "apps.json";
+        const HERO_VIDEO_FILE = "DSKP.mp4";
+        const HERO_VIDEO_FALLBACK_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${HERO_VIDEO_FILE}`;
         const GITHUB_JSON_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${FILE_PATH}`;
         const LIVE_DOMAIN_URL = "https://vsfstudioofficial.github.io/Viktor-Studio-flash-/";
         const CACHE_STORAGE_KEY = "VSF_CACHED_APPS";
@@ -1293,6 +1287,12 @@
                 vid.addEventListener('canplay', onVideoReady, { passive: true });
                 vid.addEventListener('resize', onVideoReady, { passive: true });
                 vid.addEventListener('error', () => {
+                    if (!vid.dataset.fallbackTried) {
+                        vid.dataset.fallbackTried = '1';
+                        vid.src = HERO_VIDEO_FALLBACK_URL;
+                        try { vid.load(); } catch (e) {}
+                        return;
+                    }
                     banner.style.aspectRatio = '16 / 9';
                 }, { passive: true });
 
