@@ -34,8 +34,6 @@
             --text-muted: #9ca3af;
             --btn-bg: #fb923c;
             --btn-text: #141416;
-            --smoke-1: rgba(251, 146, 60, 0.24);
-            --smoke-2: rgba(249, 115, 22, 0.16);
             --header-height: clamp(54px, 7vh, 64px);
             --cube-size: 44px;
             --cube-half: 22px;
@@ -52,8 +50,6 @@
             --text-muted: #52525b;
             --btn-bg: #fb923c;
             --btn-text: #18181b;
-            --smoke-1: rgba(251, 146, 60, 0.2);
-            --smoke-2: rgba(249, 115, 22, 0.12);
         }
 
         *, *::before, *::after {
@@ -96,6 +92,7 @@
             height: 100dvh;
         }
 
+        /* Glitch-free ambient glow layer (no heavy blur/hue-rotate compositing tiles) */
         .ambient-orange-smoke {
             position: fixed;
             inset: 0;
@@ -104,16 +101,30 @@
             pointer-events: none;
             z-index: 0;
             background:
-                radial-gradient(circle at 20% 25%, var(--smoke-1) 0%, transparent 52%),
-                radial-gradient(circle at 78% 65%, var(--smoke-2) 0%, transparent 56%);
-            filter: blur(48px);
-            animation: smokeDrift 16s ease-in-out infinite alternate;
+                radial-gradient(ellipse 65% 48% at 22% 24%, rgba(251, 146, 60, 0.14) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 50% at 78% 72%, rgba(56, 189, 248, 0.10) 0%, transparent 72%);
+            will-change: transform, opacity;
+            animation: smoothSmokePulse 10s ease-in-out infinite;
         }
 
-        @keyframes smokeDrift {
-            0% { transform: translate3d(-2%, -2%, 0) scale(1); }
-            50% { transform: translate3d(2%, 2%, 0) scale(1.04); }
-            100% { transform: translate3d(-1.5%, 2%, 0) scale(1.02); }
+        @keyframes smoothSmokePulse {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(1);
+                opacity: 0.85;
+            }
+            50% {
+                transform: translate3d(0, -10px, 0) scale(1.02);
+                opacity: 1;
+            }
+        }
+
+        @keyframes barGlowCycle {
+            0%, 100% {
+                opacity: 0.9;
+            }
+            50% {
+                opacity: 1;
+            }
         }
 
         .main-content-wrapper {
@@ -167,12 +178,11 @@
         .header-download-fill {
             height: 100%;
             width: 0%;
-            background: var(--btn-bg);
-            box-shadow: 0 0 8px var(--primary-color);
-            transition: width 0.08s linear;
+            background: linear-gradient(90deg, #fb923c, #38bdf8);
+            will-change: width;
         }
 
-        /* Intro / Loading Screen with Glowing Blurred 3D Orange Boxes */
+        /* Intro / Loading Screen */
         #intro-screen {
             position: fixed;
             inset: 0;
@@ -180,9 +190,6 @@
             height: 100%;
             height: 100dvh;
             background-color: var(--bg-color);
-            background-image:
-                radial-gradient(circle at 22% 28%, var(--smoke-1) 0%, transparent 52%),
-                radial-gradient(circle at 76% 68%, var(--smoke-2) 0%, transparent 56%);
             color: var(--text-main);
             display: flex;
             flex-direction: column;
@@ -198,13 +205,11 @@
         #intro-screen::before {
             content: "";
             position: absolute;
-            inset: -15%;
+            inset: 0;
             background:
-                radial-gradient(circle at 25% 30%, var(--smoke-1) 0%, transparent 50%),
-                radial-gradient(circle at 75% 70%, var(--smoke-2) 0%, transparent 54%);
-            filter: blur(42px);
+                radial-gradient(ellipse 60% 45% at 30% 30%, rgba(251, 146, 60, 0.16) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 45% at 70% 70%, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
             pointer-events: none;
-            animation: smokeDrift 6s ease-in-out infinite alternate;
         }
 
         .intro-3d-stage {
@@ -220,30 +225,12 @@
             margin-bottom: 14px;
         }
 
-        .intro-3d-stage::before {
-            content: "";
-            position: absolute;
-            inset: -12px 6px;
-            border-radius: 26px;
-            background:
-                radial-gradient(circle at 30% 50%, rgba(251, 146, 60, 0.44), transparent 62%),
-                radial-gradient(circle at 70% 50%, rgba(249, 115, 22, 0.38), transparent 62%);
-            filter: blur(18px);
-            opacity: 0.88;
-            pointer-events: none;
-            animation: softLightPulse 2.4s ease-in-out infinite alternate;
-        }
-
-        @keyframes softLightPulse {
-            0% { opacity: 0.65; transform: scale(0.96); }
-            100% { opacity: 1; transform: scale(1.06); }
-        }
-
         .cube-3d-wrap {
             position: relative;
             width: var(--cube-size);
             height: var(--cube-size);
             transform-style: preserve-3d;
+            will-change: transform;
         }
 
         .cube-3d-wrap.cube-left {
@@ -259,20 +246,19 @@
             height: 100%;
             position: relative;
             transform-style: preserve-3d;
-            filter: blur(1.4px) drop-shadow(0 0 12px rgba(251, 146, 60, 0.78));
-            animation: cubeSpin3D 3s linear infinite;
+            will-change: transform;
+            animation: cubeSpin 8s linear infinite;
         }
 
         .cube-3d-wrap.cube-right .cube-3d {
-            animation: cubeSpin3DReverse 3s linear infinite;
+            animation: cubeSpinReverse 8s linear infinite;
         }
 
         .cube-face {
             position: absolute;
             inset: 0;
-            border: 1px solid rgba(253, 186, 116, 0.75);
-            background: linear-gradient(135deg, rgba(251, 146, 60, 0.64), rgba(234, 88, 12, 0.35));
-            box-shadow: inset 0 0 12px rgba(255, 237, 213, 0.38), 0 0 14px rgba(251, 146, 60, 0.45);
+            border: 1px solid rgba(253, 186, 116, 0.78);
+            background: linear-gradient(135deg, rgba(251, 146, 60, 0.66), rgba(56, 189, 248, 0.32));
             backface-visibility: visible;
         }
 
@@ -283,13 +269,13 @@
         .cube-face.top    { transform: rotateX(90deg) translateZ(var(--cube-half)); }
         .cube-face.bottom { transform: rotateX(-90deg) translateZ(var(--cube-half)); }
 
-        @keyframes cubeSpin3D {
+        @keyframes cubeSpin {
             0%   { transform: rotateX(-24deg) rotateY(0deg) rotateZ(0deg); }
             50%  { transform: rotateX(28deg) rotateY(180deg) rotateZ(12deg); }
             100% { transform: rotateX(-24deg) rotateY(360deg) rotateZ(0deg); }
         }
 
-        @keyframes cubeSpin3DReverse {
+        @keyframes cubeSpinReverse {
             0%   { transform: rotateX(22deg) rotateY(360deg) rotateZ(0deg); }
             50%  { transform: rotateX(-26deg) rotateY(180deg) rotateZ(-12deg); }
             100% { transform: rotateX(22deg) rotateY(0deg) rotateZ(0deg); }
@@ -343,7 +329,8 @@
             height: 100%;
             transform: scaleX(0);
             transform-origin: left center;
-            background: var(--btn-bg);
+            background: linear-gradient(90deg, #fb923c, #38bdf8);
+            will-change: transform;
         }
 
         /* FIXED HEADER */
@@ -517,8 +504,8 @@
         /* SECTION NAVIGATION BAR */
         .top-nav-bar {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 6px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
             padding: clamp(7px, 1.4vw, 11px) clamp(8px, 2vw, 18px);
             background: var(--card-bg);
             border-bottom: 1px solid var(--border-color);
@@ -531,7 +518,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                gap: 10px;
+                gap: 12px;
                 flex-wrap: wrap;
             }
         }
@@ -540,8 +527,8 @@
             background: var(--surface-2);
             border: 1px solid var(--border-color);
             color: var(--text-muted);
-            padding: 7px clamp(8px, 2vw, 18px);
-            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            padding: 7px clamp(10px, 2.2vw, 20px);
+            font-size: clamp(0.76rem, 2vw, 0.9rem);
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
@@ -583,7 +570,7 @@
 
         .page-section.active-page { display: block; }
 
-        /* CLEAN HERO BANNER (NO BACKGROUND IMAGE) */
+        /* HERO BANNER */
         .hero-banner-section {
             background: #0b0b0c;
             border: 1px solid var(--border-color);
@@ -598,7 +585,7 @@
             min-height: clamp(220px, 36vw, 380px);
             display: flex;
             flex-direction: column;
-            justify-content: flex-end;
+            justify-content: space-between;
         }
 
         .hero-banner-section.premium-banner {
@@ -615,6 +602,69 @@
             display: block;
         }
 
+        /* Full-Width Glowing Search Bar at Top of Hero Banner (Left-to-Right Touch) */
+        .hero-top-bar {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            padding: clamp(8px, 1.6vw, 14px) clamp(10px, 2vw, 18px) 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-search-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(14, 14, 17, 0.92);
+            border: 1px solid rgba(251, 146, 60, 0.92);
+            border-radius: 6px;
+            padding: 7px clamp(10px, 2vw, 14px);
+            min-height: clamp(36px, 5vw, 42px);
+            box-shadow: 0 0 12px rgba(251, 146, 60, 0.42);
+            will-change: box-shadow, border-color;
+            animation: heroSearchGlowCycle 8s ease-in-out infinite;
+        }
+
+        .hero-search-bar:focus-within {
+            border-color: #38bdf8;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.65);
+        }
+
+        .hero-search-icon {
+            width: 16px;
+            height: 16px;
+            stroke: #fdba74;
+            flex-shrink: 0;
+        }
+
+        .hero-search-input {
+            width: 100%;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-size: clamp(0.78rem, 2vw, 0.9rem);
+            font-weight: 600;
+        }
+
+        .hero-search-input::placeholder {
+            color: rgba(255, 255, 255, 0.78);
+        }
+
+        @keyframes heroSearchGlowCycle {
+            0%, 100% {
+                border-color: rgba(251, 146, 60, 0.92);
+                box-shadow: 0 0 12px rgba(251, 146, 60, 0.42);
+            }
+            50% {
+                border-color: rgba(56, 189, 248, 0.92);
+                box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
+            }
+        }
+
         .hero-media-bg {
             position: absolute;
             inset: 0;
@@ -629,6 +679,25 @@
             justify-content: center;
         }
 
+        .hero-fallback-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            display: none;
+            z-index: 1;
+        }
+
+        .hero-media-bg.use-fallback .hero-fallback-img {
+            display: block;
+        }
+
+        .hero-media-bg.use-fallback video.dskp-video {
+            display: none;
+        }
+
         .hero-media-bg video.dskp-video {
             width: 100%;
             height: 100%;
@@ -636,27 +705,29 @@
             object-position: center center;
             display: block;
             background: #0b0b0c;
-            transform: translateZ(0);
+            position: relative;
+            z-index: 2;
         }
 
         .hero-media-bg::after {
             content: "";
             position: absolute;
             inset: 0;
+            z-index: 3;
             background: linear-gradient(
                 to top,
-                rgba(11, 11, 12, 0.92) 0%,
-                rgba(11, 11, 12, 0.45) 55%,
-                rgba(11, 11, 12, 0.14) 100%
+                rgba(11, 11, 12, 0.9) 0%,
+                rgba(11, 11, 12, 0.35) 55%,
+                rgba(11, 11, 12, 0.18) 100%
             );
             pointer-events: none;
         }
 
         .hero-overlay-content {
             position: relative;
-            z-index: 2;
+            z-index: 4;
             width: 100%;
-            padding: clamp(14px, 2.5vw, 26px);
+            padding: clamp(12px, 2.5vw, 26px);
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -709,9 +780,7 @@
         }
 
         .filter-pill {
-            background: rgba(20, 20, 22, 0.84);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+            background: rgba(20, 20, 22, 0.9);
             border: 1px solid rgba(255, 255, 255, 0.24);
             color: #f4f4f5;
             padding: 6px clamp(9px, 1.8vw, 14px);
@@ -1027,6 +1096,19 @@
             font-size: clamp(0.86rem, 2.4vw, 0.96rem);
             outline: none;
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-orange-smoke,
+            #intro-screen::before,
+            .loader-fill,
+            .header-download-fill,
+            .hero-search-bar,
+            .cube-3d,
+            .cube-3d-wrap {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
     </style>
 </head>
 <body id="mainBody" class="is-loading">
@@ -1100,7 +1182,6 @@
         <nav class="top-nav-bar" id="topNavBar" aria-label="Primary Navigation">
             <button type="button" class="nav-btn active" id="navHomeBtn" onclick="switchSection('home')">Home</button>
             <button type="button" class="nav-btn" id="navPremiumBtn" onclick="switchSection('premium')"><img src="aass.jpg" alt="" class="nav-logo-icon" onerror="this.style.display='none';"> Premium</button>
-            <button type="button" class="nav-btn" id="navSearchBtn" onclick="switchSection('search')">Search</button>
         </nav>
 
         <!-- SECTION 1: HOME -->
@@ -1109,8 +1190,17 @@
                 <div class="hero-media-bg">
                     <video class="dskp-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture>
                         <source src="DSKP.mp4" type="video/mp4">
-                        <source src="https://raw.githubusercontent.com/vsfstudioofficial/Viktor-Studio-flash-/refs/heads/main/DSKP.mp4" type="video/mp4">
                     </video>
+                    <img src="FFQW" alt="" class="hero-fallback-img" onerror="this.style.display='none';">
+                </div>
+                <div class="hero-top-bar">
+                    <div class="hero-search-bar" role="search">
+                        <svg class="hero-search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" class="hero-search-input" id="heroSearchHomeInput" placeholder="Search files by name, category..." aria-label="Search files" oninput="openSearchFromHero(this.value)">
+                    </div>
                 </div>
                 <div class="hero-overlay-content">
                     <div class="hero-title-row">
@@ -1135,8 +1225,17 @@
                 <div class="hero-media-bg">
                     <video class="dskp-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture>
                         <source src="DSKP.mp4" type="video/mp4">
-                        <source src="https://raw.githubusercontent.com/vsfstudioofficial/Viktor-Studio-flash-/refs/heads/main/DSKP.mp4" type="video/mp4">
                     </video>
+                    <img src="FFQW" alt="" class="hero-fallback-img" onerror="this.style.display='none';">
+                </div>
+                <div class="hero-top-bar">
+                    <div class="hero-search-bar" role="search">
+                        <svg class="hero-search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" class="hero-search-input" id="heroSearchPremiumInput" placeholder="Search premium files..." aria-label="Search premium files" oninput="openSearchFromHero(this.value)">
+                    </div>
                 </div>
                 <div class="hero-overlay-content">
                     <div class="hero-title-row">
@@ -1171,7 +1270,7 @@
         const REPO_NAME = "Viktor-Studio-flash-";
         const FILE_PATH = "apps.json";
         const HERO_VIDEO_FILE = "DSKP.mp4";
-        const HERO_VIDEO_RAW_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${HERO_VIDEO_FILE}`;
+        const HERO_FALLBACK_IMAGE = "FFQW";
         const GITHUB_JSON_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${FILE_PATH}`;
         const LIVE_DOMAIN_URL = "https://vsfstudioofficial.github.io/Viktor-Studio-flash-/";
         const CACHE_STORAGE_KEY = "VSF_CACHED_APPS";
@@ -1315,14 +1414,38 @@
 
         function syncHeroBannerRatio(banner) {
             if (!banner || banner.classList.contains('search-banner')) return;
+            const mediaBox = banner.querySelector('.hero-media-bg');
+            if (mediaBox && mediaBox.classList.contains('use-fallback')) {
+                const img = mediaBox.querySelector('.hero-fallback-img');
+                if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+                    fitBannerToVideoRatio(banner, img.naturalWidth, img.naturalHeight);
+                }
+                return;
+            }
             const vid = banner.querySelector('.dskp-video');
             if (vid && vid.videoWidth > 0 && vid.videoHeight > 0) {
                 fitBannerToVideoRatio(banner, vid.videoWidth, vid.videoHeight);
             }
         }
 
+        function activateHeroFallbackImage(banner) {
+            if (!banner) return;
+            const mediaBox = banner.querySelector('.hero-media-bg');
+            if (mediaBox) {
+                mediaBox.classList.add('use-fallback');
+            }
+            syncHeroBannerRatio(banner);
+        }
+
         function tryPlayHeroVideo(vid) {
             if (!vid) return;
+            const banner = vid.closest('.hero-banner-section');
+            const mediaBox = vid.closest('.hero-media-bg');
+            if (mediaBox && mediaBox.classList.contains('use-fallback')) {
+                syncHeroBannerRatio(banner);
+                return;
+            }
+
             vid.muted = true;
             vid.defaultMuted = true;
             vid.playsInline = true;
@@ -1330,20 +1453,19 @@
             vid.setAttribute('playsinline', '');
             vid.setAttribute('webkit-playsinline', '');
 
-            const banner = vid.closest('.hero-banner-section');
             try {
                 const p = vid.play();
                 if (p && typeof p.then === 'function') {
                     p.then(() => {
                         if (banner) syncHeroBannerRatio(banner);
                     }).catch(() => {
-                        if (banner) syncHeroBannerRatio(banner);
+                        activateHeroFallbackImage(banner);
                     });
                 } else if (banner) {
                     syncHeroBannerRatio(banner);
                 }
             } catch (e) {
-                if (banner) syncHeroBannerRatio(banner);
+                activateHeroFallbackImage(banner);
             }
         }
 
@@ -1370,6 +1492,19 @@
             banners.forEach(banner => {
                 if (banner.classList.contains('search-banner')) return;
                 const vid = banner.querySelector('.dskp-video');
+                const srcTag = vid ? vid.querySelector('source') : null;
+                const fallbackImg = banner.querySelector('.hero-fallback-img');
+
+                if (fallbackImg && !fallbackImg.dataset.fbBound) {
+                    fallbackImg.dataset.fbBound = '1';
+                    fallbackImg.addEventListener('load', () => {
+                        const mediaBox = banner.querySelector('.hero-media-bg');
+                        if (mediaBox && mediaBox.classList.contains('use-fallback')) {
+                            syncHeroBannerRatio(banner);
+                        }
+                    }, { passive: true });
+                }
+
                 if (!vid || vid.dataset.heroBound === '1') return;
                 vid.dataset.heroBound = '1';
 
@@ -1382,6 +1517,8 @@
                 vid.setAttribute('webkit-playsinline', '');
 
                 const onVideoReady = () => {
+                    const mediaBox = vid.closest('.hero-media-bg');
+                    if (mediaBox) mediaBox.classList.remove('use-fallback');
                     syncHeroBannerRatio(banner);
                     updateActiveSectionHeroPlayback();
                 };
@@ -1391,16 +1528,24 @@
                 vid.addEventListener('canplay', onVideoReady, { passive: true });
                 vid.addEventListener('resize', onVideoReady, { passive: true });
                 vid.addEventListener('error', () => {
-                    if (!vid.dataset.fallbackTried) {
-                        vid.dataset.fallbackTried = '1';
-                        vid.src = HERO_VIDEO_RAW_URL;
-                        try { vid.load(); } catch (e) {}
-                        return;
-                    }
-                    banner.style.aspectRatio = '16 / 9';
+                    activateHeroFallbackImage(banner);
                 }, { passive: true });
 
-                try { vid.load(); } catch (e) {}
+                if (srcTag) {
+                    srcTag.addEventListener('error', () => {
+                        activateHeroFallbackImage(banner);
+                    }, { passive: true });
+                }
+
+                setTimeout(() => {
+                    if (vid.readyState === 0 || (vid.videoWidth === 0 && vid.videoHeight === 0)) {
+                        activateHeroFallbackImage(banner);
+                    }
+                }, 2500);
+
+                try { vid.load(); } catch (e) {
+                    activateHeroFallbackImage(banner);
+                }
             });
 
             if (!document.body.dataset.heroGlobalBound) {
@@ -1607,8 +1752,9 @@
 
         function renderAllSections() {
             pauseAllCardVideos();
-            const homeApps = allAppsData.filter(app => !isPremiumApp(app));
-            const premiumApps = allAppsData.filter(app => isPremiumApp(app));
+            const safeList = Array.isArray(allAppsData) ? allAppsData : [];
+            const homeApps = safeList.filter(app => !isPremiumApp(app));
+            const premiumApps = safeList.filter(app => isPremiumApp(app));
 
             const filteredHome = activeHomeCategory === 'all'
                 ? homeApps
@@ -1653,6 +1799,7 @@
                 activeFetchController = controller;
                 timeoutId = setTimeout(() => {
                     try { controller.abort(); } catch (e) {}
+                    finish();
                 }, 9000);
             }
 
@@ -1992,13 +2139,39 @@
             renderCards(filtered, 'search-results-container');
         }
 
+        function openSearchFromHero(val) {
+            const dedicated = document.getElementById('dedicated-search-input');
+            const homeInput = document.getElementById('heroSearchHomeInput');
+            const premInput = document.getElementById('heroSearchPremiumInput');
+            const text = typeof val === 'string' ? val : '';
+
+            if (dedicated && dedicated.value !== text) {
+                dedicated.value = text;
+            }
+            if (homeInput && homeInput.value !== text) {
+                homeInput.value = text;
+            }
+            if (premInput && premInput.value !== text) {
+                premInput.value = text;
+            }
+
+            const searchSec = document.getElementById('section-search');
+            const alreadyInSearch = searchSec && searchSec.classList.contains('active-page');
+
+            if (!alreadyInSearch) {
+                switchSection('search', { focusInput: false });
+            }
+            searchAppsLocally(text);
+        }
+
         function copyShareLink(btnElem = null) {
             const input = document.getElementById('shareLinkInput');
             if (!input) return;
             copyTextToClipboard(input.value, btnElem, false);
         }
 
-        function switchSection(target) {
+        function switchSection(target, opts = {}) {
+            const shouldFocus = opts.focusInput !== false;
             closeAllCardPopupMenus();
             pauseAllCardVideos();
 
@@ -2012,20 +2185,22 @@
 
             const homeBtn = document.getElementById('navHomeBtn');
             const premBtn = document.getElementById('navPremiumBtn');
-            const searchBtn = document.getElementById('navSearchBtn');
 
             if (homeBtn) homeBtn.classList.remove('active', 'active-gold');
             if (premBtn) premBtn.classList.remove('active', 'active-gold');
-            if (searchBtn) searchBtn.classList.remove('active', 'active-gold');
 
             if (target === 'premium') {
                 if (premSec) premSec.classList.add('active-page');
                 if (premBtn) premBtn.classList.add('active-gold');
             } else if (target === 'search') {
                 if (searchSec) searchSec.classList.add('active-page');
-                if (searchBtn) searchBtn.classList.add('active');
                 const searchInput = document.getElementById('dedicated-search-input');
                 searchAppsLocally(searchInput ? searchInput.value : "");
+                if (searchInput && shouldFocus) {
+                    setTimeout(() => {
+                        try { searchInput.focus(); } catch (e) {}
+                    }, 40);
+                }
             } else {
                 if (homeSec) homeSec.classList.add('active-page');
                 if (homeBtn) homeBtn.classList.add('active');
