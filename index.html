@@ -195,8 +195,21 @@
             padding: clamp(16px, 4vw, 32px);
         }
 
+        #intro-screen::before {
+            content: "";
+            position: absolute;
+            inset: -15%;
+            background:
+                radial-gradient(circle at 25% 30%, var(--smoke-1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 70%, var(--smoke-2) 0%, transparent 54%);
+            filter: blur(42px);
+            pointer-events: none;
+            animation: smokeDrift 6s ease-in-out infinite alternate;
+        }
+
         .intro-3d-stage {
             position: relative;
+            z-index: 1;
             width: min(250px, 68vw);
             height: clamp(86px, 16vw, 112px);
             display: flex;
@@ -234,11 +247,11 @@
         }
 
         .cube-3d-wrap.cube-left {
-            animation: cubeOrbitLeft 3.6s ease-in-out infinite;
+            animation: cubeOrbitLeft 3s ease-in-out infinite;
         }
 
         .cube-3d-wrap.cube-right {
-            animation: cubeOrbitRight 3.6s ease-in-out infinite;
+            animation: cubeOrbitRight 3s ease-in-out infinite;
         }
 
         .cube-3d {
@@ -247,11 +260,11 @@
             position: relative;
             transform-style: preserve-3d;
             filter: blur(1.4px) drop-shadow(0 0 12px rgba(251, 146, 60, 0.78));
-            animation: cubeSpin3D 4.4s linear infinite;
+            animation: cubeSpin3D 3s linear infinite;
         }
 
         .cube-3d-wrap.cube-right .cube-3d {
-            animation: cubeSpin3DReverse 4.8s linear infinite;
+            animation: cubeSpin3DReverse 3s linear infinite;
         }
 
         .cube-face {
@@ -293,6 +306,8 @@
         }
 
         .intro-title {
+            position: relative;
+            z-index: 1;
             margin-top: 6px;
             font-size: clamp(1.1rem, 3.8vw, 1.55rem);
             font-weight: 700;
@@ -303,6 +318,8 @@
         }
 
         .loading-percentage {
+            position: relative;
+            z-index: 1;
             margin-top: 10px;
             font-size: clamp(0.8rem, 2.6vw, 0.92rem);
             font-weight: 600;
@@ -311,6 +328,8 @@
         }
 
         .loader-bar {
+            position: relative;
+            z-index: 1;
             width: min(240px, 76vw);
             height: 5px;
             background: var(--card-bg);
@@ -1183,6 +1202,7 @@
         const LIVE_DOMAIN_URL = "https://vsfstudioofficial.github.io/Viktor-Studio-flash-/";
         const CACHE_STORAGE_KEY = "VSF_CACHED_APPS";
         const THEME_STORAGE_KEY = "VSF_THEME_MODE";
+        const INTRO_DURATION_MS = 3000;
 
         let allAppsData = [];
         let activeDownloadInterval = null;
@@ -1498,24 +1518,19 @@
             if (introStarted) return;
             introStarted = true;
 
-            let progress = 0;
             let lastShownPercent = -1;
             let rafId = null;
             const startTime = performance.now();
 
             function step(now) {
                 const elapsed = now - startTime;
-                const forceReady = elapsed > 3200;
-                const readyFlag = isDataFetched || forceReady;
-                const targetCap = readyFlag ? 100 : Math.min(92, 25 + (elapsed / 8));
+                const minTimeElapsed = elapsed >= INTRO_DURATION_MS;
+                const canFinish = minTimeElapsed && isDataFetched;
 
-                if (progress < targetCap) {
-                    const speed = readyFlag ? 0.38 : 0.16;
-                    progress += (targetCap - progress) * speed + 0.65;
-                    if (progress > targetCap) progress = targetCap;
-                }
-
+                const rawRatio = Math.min(1, elapsed / INTRO_DURATION_MS);
+                const progress = canFinish ? 100 : Math.min(99, Math.round(rawRatio * 100));
                 const rounded = Math.min(100, Math.floor(progress));
+
                 if (loaderFillBar) loaderFillBar.style.transform = `scaleX(${progress / 100})`;
 
                 if (rounded !== lastShownPercent) {
@@ -1523,7 +1538,7 @@
                     if (loadingPercentText) loadingPercentText.innerText = `Loading VSF Studio: ${rounded}%`;
                 }
 
-                if (progress >= 99.9 && readyFlag) {
+                if (canFinish) {
                     if (loaderFillBar) loaderFillBar.style.transform = 'scaleX(1)';
                     if (loadingPercentText) loadingPercentText.innerText = 'Loading VSF Studio: 100%';
                     if (rafId) cancelAnimationFrame(rafId);
