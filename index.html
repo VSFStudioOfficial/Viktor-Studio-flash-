@@ -583,9 +583,9 @@
 
         .page-section.active-page { display: block; }
 
-        /* FULL UNCROPPED, UNSTRETCHED HERO BANNER WITH OVERLAY TEXT & BUTTONS INSIDE */
+        /* CLEAN HERO BANNER (NO BACKGROUND IMAGE) */
         .hero-banner-section {
-            background: #141416 url("aass.jpg") center / cover no-repeat;
+            background: #0b0b0c;
             border: 1px solid var(--border-color);
             margin-bottom: clamp(10px, 2vw, 18px);
             margin-inline: auto;
@@ -622,7 +622,7 @@
             height: 100%;
             z-index: 1;
             pointer-events: none;
-            background: transparent;
+            background: #0b0b0c;
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -635,7 +635,7 @@
             object-fit: contain;
             object-position: center center;
             display: block;
-            background: transparent;
+            background: #0b0b0c;
             transform: translateZ(0);
         }
 
@@ -646,8 +646,8 @@
             background: linear-gradient(
                 to top,
                 rgba(11, 11, 12, 0.92) 0%,
-                rgba(11, 11, 12, 0.48) 55%,
-                rgba(11, 11, 12, 0.18) 100%
+                rgba(11, 11, 12, 0.45) 55%,
+                rgba(11, 11, 12, 0.14) 100%
             );
             pointer-events: none;
         }
@@ -664,15 +664,6 @@
         }
 
         .hero-title-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-            width: 100%;
-        }
-
-        .hero-title-left {
             display: flex;
             align-items: center;
             gap: 8px;
@@ -697,16 +688,6 @@
             padding: 3px 8px;
             text-transform: uppercase;
             letter-spacing: 0.6px;
-        }
-
-        .hero-play-retry-btn {
-            background: rgba(20, 20, 22, 0.85);
-            color: var(--secondary-color);
-            border: 1px solid var(--primary-color);
-            font-size: clamp(0.68rem, 1.7vw, 0.78rem);
-            font-weight: 700;
-            padding: 4px 10px;
-            cursor: pointer;
         }
 
         .hero-overlay-subtitle {
@@ -1126,18 +1107,15 @@
         <div id="section-home" class="page-section active-page">
             <div class="hero-banner-section" aria-label="Hero Banner">
                 <div class="hero-media-bg">
-                    <video class="dskp-video" poster="aass.jpg" autoplay muted loop playsinline webkit-playsinline preload="metadata" disablePictureInPicture>
+                    <video class="dskp-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture>
                         <source src="DSKP.mp4" type="video/mp4">
                         <source src="https://raw.githubusercontent.com/vsfstudioofficial/Viktor-Studio-flash-/refs/heads/main/DSKP.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="hero-overlay-content">
                     <div class="hero-title-row">
-                        <div class="hero-title-left">
-                            <h1 class="hero-overlay-title">VSF Studio</h1>
-                            <span class="hero-overlay-badge">App Hub</span>
-                        </div>
-                        <button type="button" class="hero-play-retry-btn" onclick="retryHeroVideoFromButton(this)">Play / Reload Video</button>
+                        <h1 class="hero-overlay-title">VSF Studio</h1>
+                        <span class="hero-overlay-badge">App Hub</span>
                     </div>
                     <p class="hero-overlay-subtitle">Welcome to the VSF Studio and find unexpected files</p>
                     <div class="category-filter-bar" id="home-pills-container">
@@ -1155,18 +1133,15 @@
         <div id="section-premium" class="page-section">
             <div class="hero-banner-section premium-banner" aria-label="Premium Hero Banner">
                 <div class="hero-media-bg">
-                    <video class="dskp-video" poster="aass.jpg" autoplay muted loop playsinline webkit-playsinline preload="metadata" disablePictureInPicture>
+                    <video class="dskp-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture>
                         <source src="DSKP.mp4" type="video/mp4">
                         <source src="https://raw.githubusercontent.com/vsfstudioofficial/Viktor-Studio-flash-/refs/heads/main/DSKP.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="hero-overlay-content">
                     <div class="hero-title-row">
-                        <div class="hero-title-left">
-                            <h2 class="hero-overlay-title">VSF Studio Premium</h2>
-                            <span class="hero-overlay-badge">PRO VIP</span>
-                        </div>
-                        <button type="button" class="hero-play-retry-btn" onclick="retryHeroVideoFromButton(this)">Play / Reload Video</button>
+                        <h2 class="hero-overlay-title">VSF Studio Premium</h2>
+                        <span class="hero-overlay-badge">PRO VIP</span>
                     </div>
                     <p class="hero-overlay-subtitle">Exclusive high-grade tools, pro audio packs, and VIP releases</p>
                     <div class="category-filter-bar" id="premium-pills-container">
@@ -1197,7 +1172,6 @@
         const FILE_PATH = "apps.json";
         const HERO_VIDEO_FILE = "DSKP.mp4";
         const HERO_VIDEO_RAW_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${HERO_VIDEO_FILE}`;
-        const HERO_VIDEO_MEDIA_URL = `https://media.githubusercontent.com/media/${REPO_OWNER}/${REPO_NAME}/main/${HERO_VIDEO_FILE}`;
         const GITHUB_JSON_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${FILE_PATH}`;
         const LIVE_DOMAIN_URL = "https://vsfstudioofficial.github.io/Viktor-Studio-flash-/";
         const CACHE_STORAGE_KEY = "VSF_CACHED_APPS";
@@ -1373,25 +1347,6 @@
             }
         }
 
-        function retryHeroVideoFromButton(btn) {
-            const banner = btn ? btn.closest('.hero-banner-section') : null;
-            const vid = banner ? banner.querySelector('.dskp-video') : null;
-            if (!vid) return;
-            vid.dataset.fallbackStep = String((Number(vid.dataset.fallbackStep || '0') + 1) % 3);
-            const step = Number(vid.dataset.fallbackStep);
-            if (step === 1) {
-                vid.src = HERO_VIDEO_RAW_URL;
-            } else if (step === 2) {
-                vid.src = HERO_VIDEO_MEDIA_URL;
-            } else {
-                vid.src = HERO_VIDEO_FILE;
-            }
-            try {
-                vid.load();
-            } catch (e) {}
-            tryPlayHeroVideo(vid);
-        }
-
         function updateActiveSectionHeroPlayback() {
             const activeSection = document.querySelector('.page-section.active-page');
             const allBanners = document.querySelectorAll('.hero-banner-section');
@@ -1417,7 +1372,6 @@
                 const vid = banner.querySelector('.dskp-video');
                 if (!vid || vid.dataset.heroBound === '1') return;
                 vid.dataset.heroBound = '1';
-                vid.dataset.fallbackStep = '0';
 
                 vid.muted = true;
                 vid.defaultMuted = true;
@@ -1437,16 +1391,9 @@
                 vid.addEventListener('canplay', onVideoReady, { passive: true });
                 vid.addEventListener('resize', onVideoReady, { passive: true });
                 vid.addEventListener('error', () => {
-                    const step = Number(vid.dataset.fallbackStep || '0');
-                    if (step === 0) {
-                        vid.dataset.fallbackStep = '1';
+                    if (!vid.dataset.fallbackTried) {
+                        vid.dataset.fallbackTried = '1';
                         vid.src = HERO_VIDEO_RAW_URL;
-                        try { vid.load(); } catch (e) {}
-                        return;
-                    }
-                    if (step === 1) {
-                        vid.dataset.fallbackStep = '2';
-                        vid.src = HERO_VIDEO_MEDIA_URL;
                         try { vid.load(); } catch (e) {}
                         return;
                     }
