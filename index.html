@@ -24,6 +24,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" referrerpolicy="no-referrer"></script>
     <style>
         :root {
+            color-scheme: light dark;
             --primary-color: #fb923c;
             --secondary-color: #fdba74;
             --bg-color: #0b0b0c;
@@ -35,11 +36,40 @@
             --btn-bg: #fb923c;
             --btn-text: #141416;
             --header-height: clamp(54px, 7vh, 64px);
-            --cube-size: 44px;
-            --cube-half: 22px;
+        }
+
+        /* Automatic Light/White Mode based on Device/OS Screen Theme */
+        @media (prefers-color-scheme: light) {
+            :root {
+                --primary-color: #f97316;
+                --secondary-color: #fb923c;
+                --bg-color: #f4f4f5;
+                --card-bg: #ffffff;
+                --surface-2: #ececef;
+                --border-color: #d4d4d8;
+                --text-main: #18181b;
+                --text-muted: #52525b;
+                --btn-bg: #fb923c;
+                --btn-text: #18181b;
+            }
+        }
+
+        body.black-mode {
+            color-scheme: dark;
+            --primary-color: #fb923c;
+            --secondary-color: #fdba74;
+            --bg-color: #0b0b0c;
+            --card-bg: #141416;
+            --surface-2: #1c1c1f;
+            --border-color: #27272a;
+            --text-main: #e4e4e7;
+            --text-muted: #9ca3af;
+            --btn-bg: #fb923c;
+            --btn-text: #141416;
         }
 
         body.white-mode {
+            color-scheme: light;
             --primary-color: #f97316;
             --secondary-color: #fb923c;
             --bg-color: #f4f4f5;
@@ -92,7 +122,7 @@
             height: 100dvh;
         }
 
-        /* Glitch-free ambient glow layer (no heavy blur/hue-rotate compositing tiles) */
+        /* Glitch-free ambient glow layer */
         .ambient-orange-smoke {
             position: fixed;
             inset: 0;
@@ -114,15 +144,6 @@
             }
             50% {
                 transform: translate3d(0, -10px, 0) scale(1.02);
-                opacity: 1;
-            }
-        }
-
-        @keyframes barGlowCycle {
-            0%, 100% {
-                opacity: 0.9;
-            }
-            50% {
                 opacity: 1;
             }
         }
@@ -178,7 +199,7 @@
         .header-download-fill {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #fb923c, #38bdf8);
+            background: linear-gradient(90deg, #111114, #2563eb, #38bdf8);
             will-change: width;
         }
 
@@ -207,94 +228,88 @@
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(ellipse 60% 45% at 30% 30%, rgba(251, 146, 60, 0.16) 0%, transparent 70%),
-                radial-gradient(ellipse 60% 45% at 70% 70%, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+                radial-gradient(ellipse 60% 45% at 28% 28%, rgba(37, 99, 235, 0.14) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 45% at 72% 72%, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
             pointer-events: none;
         }
 
-        .intro-3d-stage {
+        /* 6 Black Boxes + 6 Blue Boxes Sliding Loader */
+        .boxes-track-loader {
             position: relative;
             z-index: 1;
-            width: min(250px, 68vw);
-            height: clamp(86px, 16vw, 112px);
+            width: min(290px, 84vw);
+            height: 58px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .boxes-row {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: clamp(22px, 6vw, 36px);
-            perspective: 720px;
-            margin-bottom: 14px;
+            gap: 8px;
         }
 
-        .cube-3d-wrap {
-            position: relative;
-            width: var(--cube-size);
-            height: var(--cube-size);
-            transform-style: preserve-3d;
+        .loader-box {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            display: block;
             will-change: transform;
         }
 
-        .cube-3d-wrap.cube-left {
-            animation: cubeOrbitLeft 3s ease-in-out infinite;
+        .loader-box.black-box {
+            background-color: #111114;
+            border: 1px solid rgba(113, 113, 122, 0.55);
+            animation: slideBlackBox 1.6s ease-in-out infinite;
         }
 
-        .cube-3d-wrap.cube-right {
-            animation: cubeOrbitRight 3s ease-in-out infinite;
+        .loader-box.blue-box {
+            background-color: #2563eb;
+            border: 1px solid #60a5fa;
+            animation: slideBlueBox 1.6s ease-in-out infinite;
         }
 
-        .cube-3d {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            will-change: transform;
-            animation: cubeSpin 8s linear infinite;
+        .boxes-row.black-row .loader-box:nth-child(1) { animation-delay: 0s; }
+        .boxes-row.black-row .loader-box:nth-child(2) { animation-delay: 0.1s; }
+        .boxes-row.black-row .loader-box:nth-child(3) { animation-delay: 0.2s; }
+        .boxes-row.black-row .loader-box:nth-child(4) { animation-delay: 0.3s; }
+        .boxes-row.black-row .loader-box:nth-child(5) { animation-delay: 0.4s; }
+        .boxes-row.black-row .loader-box:nth-child(6) { animation-delay: 0.5s; }
+
+        .boxes-row.blue-row .loader-box:nth-child(1) { animation-delay: 0.08s; }
+        .boxes-row.blue-row .loader-box:nth-child(2) { animation-delay: 0.18s; }
+        .boxes-row.blue-row .loader-box:nth-child(3) { animation-delay: 0.28s; }
+        .boxes-row.blue-row .loader-box:nth-child(4) { animation-delay: 0.38s; }
+        .boxes-row.blue-row .loader-box:nth-child(5) { animation-delay: 0.48s; }
+        .boxes-row.blue-row .loader-box:nth-child(6) { animation-delay: 0.58s; }
+
+        @keyframes slideBlackBox {
+            0%, 100% {
+                transform: translate3d(-28px, 0, 0) scale(0.9);
+            }
+            50% {
+                transform: translate3d(28px, 0, 0) scale(1.12);
+            }
         }
 
-        .cube-3d-wrap.cube-right .cube-3d {
-            animation: cubeSpinReverse 8s linear infinite;
-        }
-
-        .cube-face {
-            position: absolute;
-            inset: 0;
-            border: 1px solid rgba(253, 186, 116, 0.78);
-            background: linear-gradient(135deg, rgba(251, 146, 60, 0.66), rgba(56, 189, 248, 0.32));
-            backface-visibility: visible;
-        }
-
-        .cube-face.front  { transform: translateZ(var(--cube-half)); }
-        .cube-face.back   { transform: rotateY(180deg) translateZ(var(--cube-half)); }
-        .cube-face.right  { transform: rotateY(90deg) translateZ(var(--cube-half)); }
-        .cube-face.left   { transform: rotateY(-90deg) translateZ(var(--cube-half)); }
-        .cube-face.top    { transform: rotateX(90deg) translateZ(var(--cube-half)); }
-        .cube-face.bottom { transform: rotateX(-90deg) translateZ(var(--cube-half)); }
-
-        @keyframes cubeSpin {
-            0%   { transform: rotateX(-24deg) rotateY(0deg) rotateZ(0deg); }
-            50%  { transform: rotateX(28deg) rotateY(180deg) rotateZ(12deg); }
-            100% { transform: rotateX(-24deg) rotateY(360deg) rotateZ(0deg); }
-        }
-
-        @keyframes cubeSpinReverse {
-            0%   { transform: rotateX(22deg) rotateY(360deg) rotateZ(0deg); }
-            50%  { transform: rotateX(-26deg) rotateY(180deg) rotateZ(-12deg); }
-            100% { transform: rotateX(22deg) rotateY(0deg) rotateZ(0deg); }
-        }
-
-        @keyframes cubeOrbitLeft {
-            0%, 100% { transform: translate3d(-10px, -6px, 0) scale(0.96); }
-            50%      { transform: translate3d(14px, 7px, 16px) scale(1.06); }
-        }
-
-        @keyframes cubeOrbitRight {
-            0%, 100% { transform: translate3d(10px, 6px, 0) scale(1.04); }
-            50%      { transform: translate3d(-14px, -7px, -12px) scale(0.95); }
+        @keyframes slideBlueBox {
+            0%, 100% {
+                transform: translate3d(28px, 0, 0) scale(1.12);
+            }
+            50% {
+                transform: translate3d(-28px, 0, 0) scale(0.9);
+            }
         }
 
         .intro-title {
             position: relative;
             z-index: 1;
-            margin-top: 6px;
+            margin-top: 4px;
             font-size: clamp(1.1rem, 3.8vw, 1.55rem);
             font-weight: 700;
             color: var(--text-main);
@@ -322,6 +337,7 @@
             margin-top: 10px;
             overflow: hidden;
             border: 1px solid var(--border-color);
+            border-radius: 999px;
         }
 
         .loader-fill {
@@ -329,7 +345,7 @@
             height: 100%;
             transform: scaleX(0);
             transform-origin: left center;
-            background: linear-gradient(90deg, #fb923c, #38bdf8);
+            background: linear-gradient(90deg, #111114, #2563eb, #38bdf8);
             will-change: transform;
         }
 
@@ -572,7 +588,7 @@
 
         /* HERO BANNER */
         .hero-banner-section {
-            background: #0b0b0c;
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
             margin-bottom: clamp(10px, 2vw, 18px);
             margin-inline: auto;
@@ -602,7 +618,7 @@
             display: block;
         }
 
-        /* Full-Width Glowing Search Bar at Top of Hero Banner (Left-to-Right Touch) */
+        /* Full-Width Glowing Search Bar at Top of Hero Banner */
         .hero-top-bar {
             position: relative;
             z-index: 4;
@@ -1103,8 +1119,7 @@
             .loader-fill,
             .header-download-fill,
             .hero-search-bar,
-            .cube-3d,
-            .cube-3d-wrap {
+            .loader-box {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
             }
@@ -1116,28 +1131,24 @@
     <div class="ambient-orange-smoke" aria-hidden="true"></div>
     <div id="offline-banner">No Internet Connection. You are currently offline.</div>
 
-    <!-- Intro / Loading Screen -->
+    <!-- Intro / Loading Screen (6 Black Boxes + 6 Blue Boxes) -->
     <div id="intro-screen">
-        <div class="intro-3d-stage" aria-hidden="true">
-            <div class="cube-3d-wrap cube-left">
-                <div class="cube-3d">
-                    <div class="cube-face front"></div>
-                    <div class="cube-face back"></div>
-                    <div class="cube-face right"></div>
-                    <div class="cube-face left"></div>
-                    <div class="cube-face top"></div>
-                    <div class="cube-face bottom"></div>
-                </div>
+        <div class="boxes-track-loader" aria-hidden="true">
+            <div class="boxes-row black-row">
+                <span class="loader-box black-box"></span>
+                <span class="loader-box black-box"></span>
+                <span class="loader-box black-box"></span>
+                <span class="loader-box black-box"></span>
+                <span class="loader-box black-box"></span>
+                <span class="loader-box black-box"></span>
             </div>
-            <div class="cube-3d-wrap cube-right">
-                <div class="cube-3d">
-                    <div class="cube-face front"></div>
-                    <div class="cube-face back"></div>
-                    <div class="cube-face right"></div>
-                    <div class="cube-face left"></div>
-                    <div class="cube-face top"></div>
-                    <div class="cube-face bottom"></div>
-                </div>
+            <div class="boxes-row blue-row">
+                <span class="loader-box blue-box"></span>
+                <span class="loader-box blue-box"></span>
+                <span class="loader-box blue-box"></span>
+                <span class="loader-box blue-box"></span>
+                <span class="loader-box blue-box"></span>
+                <span class="loader-box blue-box"></span>
             </div>
         </div>
         <div class="intro-title">VSF Studio</div>
@@ -1154,7 +1165,7 @@
             <span class="brand-name">VSF Studio</span>
         </div>
         <div class="header-right-controls" id="headerRightControls">
-            <button type="button" class="header-refresh-btn" id="themeToggleBtn" title="Switch Light / Dark Mode" onclick="toggleWhiteBlackMode()">Light</button>
+            <button type="button" class="header-refresh-btn" id="themeToggleBtn" title="Auto System Theme / Toggle Light-Dark" onclick="toggleWhiteBlackMode()">Auto</button>
             <button type="button" class="header-refresh-btn" id="refreshServerBtn" title="Refresh Data" onclick="refreshFromServer()">Sync</button>
             <button type="button" class="header-menu-btn" id="menuToggleBtn" aria-label="Toggle Menu" onclick="toggleDropdownMenu(event)"><span></span><span></span><span></span></button>
             <div class="dropdown-menu-box" id="dropdownMenu" onclick="event.stopPropagation()">
@@ -1274,7 +1285,6 @@
         const GITHUB_JSON_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${FILE_PATH}`;
         const LIVE_DOMAIN_URL = "https://vsfstudioofficial.github.io/Viktor-Studio-flash-/";
         const CACHE_STORAGE_KEY = "VSF_CACHED_APPS";
-        const THEME_STORAGE_KEY = "VSF_THEME_MODE";
         const INTRO_DURATION_MS = 3000;
 
         let allAppsData = [];
@@ -1285,30 +1295,75 @@
         let isDataFetched = false;
         let introStarted = false;
         let activeFetchController = null;
+        let manualThemeOverride = null;
 
         function isPremiumApp(app) {
             return Boolean(app && app.isPremium === true);
         }
 
-        function applySavedTheme() {
-            let savedTheme = null;
-            try { savedTheme = localStorage.getItem(THEME_STORAGE_KEY); } catch (e) {}
+        function detectDeviceLightMode() {
+            try {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        function syncSystemTheme() {
             const btn = document.getElementById('themeToggleBtn');
-            if (savedTheme === 'white') {
+            const isLight = manualThemeOverride !== null
+                ? manualThemeOverride === 'white'
+                : detectDeviceLightMode();
+
+            document.body.classList.remove('white-mode', 'black-mode');
+            if (isLight) {
                 document.body.classList.add('white-mode');
-                if (btn) btn.innerText = 'Dark';
             } else {
-                document.body.classList.remove('white-mode');
-                if (btn) btn.innerText = 'Light';
+                document.body.classList.add('black-mode');
+            }
+
+            if (btn) {
+                if (manualThemeOverride === null) {
+                    btn.innerText = 'Auto';
+                } else {
+                    btn.innerText = isLight ? 'Light' : 'Dark';
+                }
             }
         }
 
         function toggleWhiteBlackMode() {
-            const isWhite = document.body.classList.toggle('white-mode');
-            try { localStorage.setItem(THEME_STORAGE_KEY, isWhite ? 'white' : 'black'); } catch (e) {}
-            const btn = document.getElementById('themeToggleBtn');
-            if (btn) btn.innerText = isWhite ? 'Dark' : 'Light';
+            if (manualThemeOverride === null) {
+                manualThemeOverride = detectDeviceLightMode() ? 'black' : 'white';
+            } else if (manualThemeOverride === 'white') {
+                manualThemeOverride = 'black';
+            } else {
+                manualThemeOverride = null;
+            }
+            syncSystemTheme();
         }
+
+        try { localStorage.removeItem("VSF_THEME_MODE"); } catch (e) {}
+        syncSystemTheme();
+
+        if (window.matchMedia) {
+            const mqLight = window.matchMedia('(prefers-color-scheme: light)');
+            const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+            const handleOsThemeChange = () => {
+                manualThemeOverride = null;
+                syncSystemTheme();
+            };
+            if (typeof mqLight.addEventListener === 'function') {
+                mqLight.addEventListener('change', handleOsThemeChange);
+                mqDark.addEventListener('change', handleOsThemeChange);
+            } else if (typeof mqLight.addListener === 'function') {
+                mqLight.addListener(handleOsThemeChange);
+            }
+        }
+
+        window.addEventListener('focus', () => {
+            if (manualThemeOverride === null) syncSystemTheme();
+        });
 
         function saveAppsToCache(dataArray) {
             try {
@@ -1556,7 +1611,10 @@
                 document.addEventListener('touchstart', unlockHeroOnGesture, { once: true, passive: true });
                 document.addEventListener('click', unlockHeroOnGesture, { once: true, passive: true });
                 document.addEventListener('visibilitychange', () => {
-                    if (!document.hidden) updateActiveSectionHeroPlayback();
+                    if (!document.hidden) {
+                        if (manualThemeOverride === null) syncSystemTheme();
+                        updateActiveSectionHeroPlayback();
+                    }
                 });
             }
         }
@@ -1697,7 +1755,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            applySavedTheme();
+            syncSystemTheme();
             initZeroLatencyHeroMedia();
             updateOnlineStatus();
 
