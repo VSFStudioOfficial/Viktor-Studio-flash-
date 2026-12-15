@@ -3,24 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
-    <!-- SEO & Google Search Meta Tags -->
     <title>VSF Studio - App Hub</title>
     <meta name="description" content="Welcome to the VSF Studio and find unexpected files">
     <meta name="keywords" content="VSF Studio, Viktor Studio, Cloud Hub, VPS Studio, Games, Software">
     <meta name="author" content="VSF Studio">
-
-    <!-- Logo (Favicon) for Browser & Search Engines -->
     <link rel="icon" type="image/jpeg" href="aass.jpg">
     <link rel="apple-touch-icon" href="aass.jpg">
-
-    <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="VSF Studio - App Hub">
     <meta property="og:description" content="Welcome to the VSF Studio and find unexpected files">
     <meta property="og:image" content="aass.jpg">
     <meta property="og:url" content="https://vsfstudioofficial.github.io/Viktor-Studio-flash-/">
-
-    <!-- QR Code Generator Library (non-blocking) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" referrerpolicy="no-referrer"></script>
     <style>
         :root {
@@ -175,7 +167,7 @@
             background: linear-gradient(90deg, #111114, #2563eb, #38bdf8);
         }
 
-        /* Clean Intro / Loading Screen (no blurry boxes or layered rectangles) */
+        /* Loading Screen: Sharp Black Boxes Collapsing Inside Themselves + Side Shapes */
         #intro-screen {
             position: fixed;
             inset: 0;
@@ -195,87 +187,130 @@
             padding: clamp(16px, 4vw, 32px);
         }
 
-        /* 6 Black Boxes + 6 Blue Boxes Sliding Loader */
-        .boxes-track-loader {
-            width: min(290px, 84vw);
-            height: 58px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 10px;
-            overflow: hidden;
-            background: transparent;
-        }
-
-        .boxes-row {
+        .sharp-loader-stage {
+            position: relative;
+            width: min(300px, 88vw);
+            height: 92px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            background: transparent;
+            gap: 28px;
+            margin-bottom: 12px;
         }
 
-        .loader-box {
-            width: 12px;
-            height: 12px;
-            border-radius: 3px;
-            display: block;
-        }
-
-        .loader-box.black-box {
+        .sharp-black-box {
+            width: 66px;
+            height: 66px;
             background-color: #111114;
-            border: 1px solid rgba(113, 113, 122, 0.55);
-            animation: slideBlackBox 1.6s ease-in-out infinite;
+            border: 2px solid #52525b;
+            border-radius: 0;
+            transform-origin: center center;
+            will-change: transform;
         }
 
-        .loader-box.blue-box {
-            background-color: #2563eb;
-            border: 1px solid #60a5fa;
-            animation: slideBlueBox 1.6s ease-in-out infinite;
+        .sharp-black-box.left-box {
+            animation: selfCollapseA 1.5s ease-in-out infinite;
         }
 
-        .boxes-row.black-row .loader-box:nth-child(1) { animation-delay: 0s; }
-        .boxes-row.black-row .loader-box:nth-child(2) { animation-delay: 0.1s; }
-        .boxes-row.black-row .loader-box:nth-child(3) { animation-delay: 0.2s; }
-        .boxes-row.black-row .loader-box:nth-child(4) { animation-delay: 0.3s; }
-        .boxes-row.black-row .loader-box:nth-child(5) { animation-delay: 0.4s; }
-        .boxes-row.black-row .loader-box:nth-child(6) { animation-delay: 0.5s; }
+        .sharp-black-box.right-box {
+            animation: selfCollapseB 1.5s ease-in-out infinite;
+        }
 
-        .boxes-row.blue-row .loader-box:nth-child(1) { animation-delay: 0.08s; }
-        .boxes-row.blue-row .loader-box:nth-child(2) { animation-delay: 0.18s; }
-        .boxes-row.blue-row .loader-box:nth-child(3) { animation-delay: 0.28s; }
-        .boxes-row.blue-row .loader-box:nth-child(4) { animation-delay: 0.38s; }
-        .boxes-row.blue-row .loader-box:nth-child(5) { animation-delay: 0.48s; }
-        .boxes-row.blue-row .loader-box:nth-child(6) { animation-delay: 0.58s; }
-
-        @keyframes slideBlackBox {
+        @keyframes selfCollapseA {
             0%, 100% {
-                transform: translateX(-28px) scale(0.9);
+                transform: scale(1);
             }
             50% {
-                transform: translateX(28px) scale(1.12);
+                transform: scaleX(0.35) scaleY(0.35);
             }
         }
 
-        @keyframes slideBlueBox {
+        @keyframes selfCollapseB {
             0%, 100% {
-                transform: translateX(28px) scale(1.12);
+                transform: scale(0.35);
             }
             50% {
-                transform: translateX(-28px) scale(0.9);
+                transform: scaleX(1) scaleY(1);
+            }
+        }
+
+        .side-tri-left {
+            position: absolute;
+            left: 8px;
+            top: 14px;
+            width: 0;
+            height: 0;
+            border-top: 7px solid transparent;
+            border-bottom: 7px solid transparent;
+            border-left: 12px solid #71717a;
+            animation: sideShapePulse 1.4s ease-in-out infinite;
+        }
+
+        .side-rect-left {
+            position: absolute;
+            left: 6px;
+            bottom: 16px;
+            width: 14px;
+            height: 6px;
+            background-color: #52525b;
+            border-radius: 0;
+            animation: sideShapeShift 1.4s ease-in-out infinite;
+        }
+
+        .side-tri-right {
+            position: absolute;
+            right: 8px;
+            top: 14px;
+            width: 0;
+            height: 0;
+            border-top: 7px solid transparent;
+            border-bottom: 7px solid transparent;
+            border-right: 12px solid #71717a;
+            animation: sideShapePulse 1.4s ease-in-out infinite reverse;
+        }
+
+        .side-rect-right {
+            position: absolute;
+            right: 6px;
+            bottom: 16px;
+            width: 14px;
+            height: 6px;
+            background-color: #52525b;
+            border-radius: 0;
+            animation: sideShapeShift 1.4s ease-in-out infinite reverse;
+        }
+
+        @keyframes sideShapePulse {
+            0%, 100% {
+                opacity: 0.45;
+                transform: scale(0.85);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes sideShapeShift {
+            0%, 100% {
+                transform: scaleX(0.6);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scaleX(1.15);
+                opacity: 1;
             }
         }
 
         .intro-title {
-            margin-top: 4px;
-            font-size: clamp(1.1rem, 3.8vw, 1.55rem);
+            font-size: clamp(1.15rem, 3.8vw, 1.55rem);
             font-weight: 700;
             color: var(--text-main);
             text-transform: uppercase;
             letter-spacing: 1.5px;
             text-align: center;
             background: transparent;
+            border: none;
         }
 
         .loading-percentage {
@@ -285,16 +320,16 @@
             color: var(--text-muted);
             text-align: center;
             background: transparent;
+            border: none;
         }
 
         .loader-bar {
             width: min(240px, 76vw);
-            height: 5px;
+            height: 4px;
             background: transparent;
             margin-top: 10px;
             overflow: hidden;
-            border: 1px solid var(--border-color);
-            border-radius: 999px;
+            border: none;
         }
 
         .loader-fill {
@@ -302,7 +337,7 @@
             height: 100%;
             transform: scaleX(0);
             transform-origin: left center;
-            background: linear-gradient(90deg, #111114, #2563eb, #38bdf8);
+            background: linear-gradient(90deg, #2563eb, #38bdf8);
         }
 
         /* FIXED HEADER */
@@ -342,6 +377,7 @@
             border: 1px solid var(--border-color);
         }
 
+        /* Quad-Color Brand Glow Animation (Orange, Blue, Pink, Yellow) */
         .brand-name {
             font-size: clamp(0.88rem, 2.6vw, 1.2rem);
             font-weight: 800;
@@ -350,26 +386,27 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            text-shadow: 0 0 10px rgba(251, 146, 60, 0.75);
+            text-shadow: 0 0 8px rgba(251, 146, 60, 0.8), 0 0 16px rgba(251, 146, 60, 0.35);
             animation: brandQuadGlow 6s ease-in-out infinite;
+            will-change: color, text-shadow;
         }
 
         @keyframes brandQuadGlow {
             0%, 100% {
                 color: #fb923c;
-                text-shadow: 0 0 8px rgba(251, 146, 60, 0.8), 0 0 18px rgba(251, 146, 60, 0.45);
+                text-shadow: 0 0 8px rgba(251, 146, 60, 0.8), 0 0 16px rgba(251, 146, 60, 0.35);
             }
             25% {
                 color: #38bdf8;
-                text-shadow: 0 0 8px rgba(56, 189, 248, 0.85), 0 0 18px rgba(56, 189, 248, 0.45);
+                text-shadow: 0 0 8px rgba(56, 189, 248, 0.85), 0 0 16px rgba(56, 189, 248, 0.35);
             }
             50% {
                 color: #f472b6;
-                text-shadow: 0 0 8px rgba(244, 114, 182, 0.85), 0 0 18px rgba(244, 114, 182, 0.45);
+                text-shadow: 0 0 8px rgba(244, 114, 182, 0.85), 0 0 16px rgba(244, 114, 182, 0.35);
             }
             75% {
                 color: #facc15;
-                text-shadow: 0 0 8px rgba(250, 204, 21, 0.85), 0 0 18px rgba(250, 204, 21, 0.45);
+                text-shadow: 0 0 8px rgba(250, 204, 21, 0.85), 0 0 16px rgba(250, 204, 21, 0.35);
             }
         }
 
@@ -1091,7 +1128,12 @@
             .loader-fill,
             .header-download-fill,
             .hero-search-bar,
-            .loader-box {
+            .sharp-black-box.left-box,
+            .sharp-black-box.right-box,
+            .side-tri-left,
+            .side-rect-left,
+            .side-tri-right,
+            .side-rect-right {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
             }
@@ -1100,30 +1142,20 @@
 </head>
 <body id="mainBody" class="is-loading">
 
-    <div id="offline-banner">No Internet Connection. You are currently offline.</div>
+    <div id="offline-banner">No Internet Connection. Restarting when connection returns...</div>
 
-    <!-- Clean Intro / Loading Screen (No Blurry Box) -->
+    <!-- Loading Screen -->
     <div id="intro-screen">
-        <div class="boxes-track-loader" aria-hidden="true">
-            <div class="boxes-row black-row">
-                <span class="loader-box black-box"></span>
-                <span class="loader-box black-box"></span>
-                <span class="loader-box black-box"></span>
-                <span class="loader-box black-box"></span>
-                <span class="loader-box black-box"></span>
-                <span class="loader-box black-box"></span>
-            </div>
-            <div class="boxes-row blue-row">
-                <span class="loader-box blue-box"></span>
-                <span class="loader-box blue-box"></span>
-                <span class="loader-box blue-box"></span>
-                <span class="loader-box blue-box"></span>
-                <span class="loader-box blue-box"></span>
-                <span class="loader-box blue-box"></span>
-            </div>
+        <div class="sharp-loader-stage" aria-hidden="true">
+            <span class="side-tri-left"></span>
+            <span class="side-rect-left"></span>
+            <div class="sharp-black-box left-box"></div>
+            <div class="sharp-black-box right-box"></div>
+            <span class="side-tri-right"></span>
+            <span class="side-rect-right"></span>
         </div>
         <div class="intro-title">VSF Studio</div>
-        <div class="loading-percentage" id="loadingPercentText">Loading VSF Studio: 0%</div>
+        <div class="loading-percentage" id="loadingPercentText">Loading from GitHub: 0%</div>
         <div class="loader-bar">
             <div class="loader-fill" id="loaderFillBar"></div>
         </div>
@@ -1137,7 +1169,7 @@
         </div>
         <div class="header-right-controls" id="headerRightControls">
             <button type="button" class="header-refresh-btn" id="themeToggleBtn" title="Auto System Theme / Toggle Light-Dark" onclick="toggleWhiteBlackMode()">Auto</button>
-            <button type="button" class="header-refresh-btn" id="refreshServerBtn" title="Refresh Data" onclick="refreshFromServer()">Sync</button>
+            <button type="button" class="header-refresh-btn" id="refreshServerBtn" title="Refresh Live GitHub Data" onclick="refreshFromServer()">Sync</button>
             <button type="button" class="header-menu-btn" id="menuToggleBtn" aria-label="Toggle Menu" onclick="toggleDropdownMenu(event)"><span></span><span></span><span></span></button>
             <div class="dropdown-menu-box" id="dropdownMenu" onclick="event.stopPropagation()">
                 <div class="menu-widget-box">
@@ -1252,11 +1284,11 @@
         const REPO_NAME = "Viktor-Studio-flash-";
         const FILE_PATH = "apps.json";
         const LIVE_DOMAIN_URL = "https://vsfstudioofficial.github.io/Viktor-Studio-flash-/";
-        const CACHE_STORAGE_KEY = "VSF_CACHED_APPS";
-        const INTRO_DURATION_MS = 1800;
+        const RESTART_GUARD_KEY = "VSF_GITHUB_RESTART_AT";
+        const INTRO_DURATION_MS = 1200;
 
-        const DATA_SOURCES = [
-            `./${FILE_PATH}`,
+        // Live GitHub sources only (no cache fallback)
+        const GITHUB_DATA_SOURCES = [
             `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${FILE_PATH}`,
             `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/${FILE_PATH}`
         ];
@@ -1269,10 +1301,56 @@
         let isDataFetched = false;
         let introStarted = false;
         let introFinished = false;
+        let isRestarting = false;
         let manualThemeOverride = null;
 
+        // Wipe any old cache key on load so cached data is never used
+        try {
+            localStorage.removeItem("VSF_CACHED_APPS");
+            localStorage.removeItem("VSF_THEME_MODE");
+        } catch (e) {}
+
+        function restartSiteImmediately(reason = "") {
+            if (isRestarting) return;
+            isRestarting = true;
+
+            const pctText = document.getElementById('loadingPercentText');
+            if (pctText) {
+                pctText.innerText = "GitHub load issue — restarting...";
+            }
+
+            let recentRestartCount = 0;
+            try {
+                const now = Date.now();
+                const raw = sessionStorage.getItem(RESTART_GUARD_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                const recent = Array.isArray(parsed) ? parsed.filter(ts => now - ts < 15000) : [];
+                recent.push(now);
+                sessionStorage.setItem(RESTART_GUARD_KEY, JSON.stringify(recent));
+                recentRestartCount = recent.length;
+            } catch (e) {}
+
+            if (recentRestartCount > 3) {
+                isRestarting = false;
+                if (pctText) {
+                    pctText.innerText = reason ? `GitHub unavailable (${reason}). Tap Sync to retry.` : "GitHub unavailable. Tap Sync to retry.";
+                }
+                return;
+            }
+
+            setTimeout(() => {
+                try {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('_r', Date.now().toString());
+                    window.location.replace(url.toString());
+                } catch (e) {
+                    window.location.reload();
+                }
+            }, 250);
+        }
+
         function finishIntroScreenNow() {
-            if (introFinished) return;
+            if (introFinished || !isDataFetched) return;
             introFinished = true;
 
             const screen = document.getElementById('intro-screen');
@@ -1280,7 +1358,7 @@
             const pctText = document.getElementById('loadingPercentText');
 
             if (fill) fill.style.transform = 'scaleX(1)';
-            if (pctText) pctText.innerText = 'Loading VSF Studio: 100%';
+            if (pctText) pctText.innerText = 'Loaded from GitHub: 100%';
 
             if (screen) {
                 screen.style.display = 'none';
@@ -1290,20 +1368,18 @@
             checkAndScrollToCard();
         }
 
-        window.addEventListener('error', function() {
-            if (!isDataFetched) {
-                loadFromCacheOnly();
-                isDataFetched = true;
+        window.addEventListener('error', function(event) {
+            if (event && event.target && (event.target.tagName === 'IMG' || event.target.tagName === 'VIDEO' || event.target.tagName === 'SOURCE')) {
+                return;
             }
-            if (!introFinished) {
-                setTimeout(finishIntroScreenNow, 250);
+            if (!isDataFetched) {
+                restartSiteImmediately("runtime error");
             }
         });
 
         window.addEventListener('unhandledrejection', function() {
             if (!isDataFetched) {
-                loadFromCacheOnly();
-                isDataFetched = true;
+                restartSiteImmediately("promise error");
             }
         });
 
@@ -1353,7 +1429,6 @@
             syncSystemTheme();
         }
 
-        try { localStorage.removeItem("VSF_THEME_MODE"); } catch (e) {}
         syncSystemTheme();
 
         if (window.matchMedia) {
@@ -1376,42 +1451,6 @@
         window.addEventListener('focus', () => {
             if (manualThemeOverride === null) syncSystemTheme();
         });
-
-        function saveAppsToCache(dataArray) {
-            try {
-                localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(dataArray));
-            } catch (e) {
-                try {
-                    const lightweight = dataArray.map(item => ({
-                        id: item.id,
-                        name: item.name,
-                        desc: item.desc,
-                        category: item.category,
-                        isPremium: Boolean(item.isPremium),
-                        banner: (typeof item.banner === "string" && item.banner.startsWith("data:")) ? "aass.jpg" : item.banner,
-                        link: item.link,
-                        videoLink: item.videoLink
-                    }));
-                    localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(lightweight));
-                } catch (err) {}
-            }
-        }
-
-        function loadFromCacheOnly() {
-            try {
-                const cachedData = localStorage.getItem(CACHE_STORAGE_KEY);
-                if (cachedData) {
-                    const parsed = JSON.parse(cachedData);
-                    const list = normalizeAppsPayload(parsed);
-                    if (list) {
-                        allAppsData = list;
-                        return true;
-                    }
-                }
-            } catch (e) {}
-            allAppsData = [];
-            return false;
-        }
 
         function escapeAttr(val) {
             return String(val || "")
@@ -1649,7 +1688,11 @@
 
         window.addEventListener('online', () => {
             updateOnlineStatus();
-            fetchAppsFromGitHub();
+            if (!isDataFetched) {
+                restartSiteImmediately("reconnected");
+            } else {
+                fetchAppsFromGitHub();
+            }
         });
         window.addEventListener('offline', updateOnlineStatus);
         window.addEventListener('resize', () => {
@@ -1698,7 +1741,7 @@
             let lastPct = -1;
 
             const tick = () => {
-                if (introFinished) return;
+                if (introFinished || isRestarting) return;
                 const elapsed = Date.now() - startTime;
                 const minDone = elapsed >= INTRO_DURATION_MS;
                 const canComplete = minDone && isDataFetched;
@@ -1709,12 +1752,15 @@
                 if (fillEl) fillEl.style.transform = `scaleX(${pct / 100})`;
                 if (pct !== lastPct) {
                     lastPct = pct;
-                    if (pctEl) pctEl.innerText = `Loading VSF Studio: ${pct}%`;
+                    if (pctEl) pctEl.innerText = `Loading from GitHub: ${pct}%`;
                 }
 
-                if (canComplete || elapsed >= 4500) {
+                if (canComplete) {
                     clearInterval(intervalId);
                     finishIntroScreenNow();
+                } else if (!isDataFetched && elapsed >= 6500) {
+                    clearInterval(intervalId);
+                    restartSiteImmediately("timeout");
                 }
             };
 
@@ -1785,9 +1831,14 @@
                 } catch (e) {}
             }
 
+            if (!navigator.onLine) {
+                restartSiteImmediately("offline");
+                return;
+            }
+
             fetchAppsFromGitHub(() => {
                 checkAndScrollToCard();
-            });
+            }, { restartOnError: true });
         }
 
         if (document.readyState === 'loading') {
@@ -1822,7 +1873,7 @@
             if (refreshBtn) refreshBtn.innerText = 'Wait';
             fetchAppsFromGitHub(() => {
                 if (refreshBtn) refreshBtn.innerText = 'Sync';
-            });
+            }, { restartOnError: true });
         }
 
         function renderAllSections() {
@@ -1854,7 +1905,7 @@
             return null;
         }
 
-        function fetchSingleSource(url) {
+        function fetchSingleGitHubSource(url) {
             const sep = url.indexOf('?') === -1 ? '?' : '&';
             const bustUrl = `${url}${sep}cb=${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 
@@ -1863,17 +1914,17 @@
                 const timer = setTimeout(() => {
                     if (!settled) {
                         settled = true;
-                        reject(new Error('Timeout'));
+                        reject(new Error('GitHub fetch timeout'));
                     }
-                }, 3000);
+                }, 4000);
 
                 if (typeof fetch !== 'function') {
                     clearTimeout(timer);
-                    reject(new Error('No fetch'));
+                    reject(new Error('Fetch unsupported'));
                     return;
                 }
 
-                fetch(bustUrl)
+                fetch(bustUrl, { cache: 'no-store' })
                     .then(res => {
                         if (!res.ok) throw new Error(`HTTP ${res.status}`);
                         return res.text();
@@ -1897,8 +1948,10 @@
             });
         }
 
-        function fetchAppsFromGitHub(callback) {
+        function fetchAppsFromGitHub(callback, opts = {}) {
+            const restartOnError = opts.restartOnError !== false;
             let doneCalled = false;
+
             const finish = () => {
                 if (doneCalled) return;
                 doneCalled = true;
@@ -1906,27 +1959,29 @@
                 if (typeof callback === 'function') callback();
             };
 
-            const trySourcesSequentially = (index) => {
-                if (index >= DATA_SOURCES.length) {
-                    loadFromCacheOnly();
-                    renderAllSections();
-                    finish();
+            const tryGitHubSources = (index, lastErrMsg = "") => {
+                if (index >= GITHUB_DATA_SOURCES.length) {
+                    if (restartOnError) {
+                        restartSiteImmediately(lastErrMsg || "fetch failed");
+                    } else {
+                        const refreshBtn = document.getElementById('refreshServerBtn');
+                        if (refreshBtn) refreshBtn.innerText = 'Sync';
+                    }
                     return;
                 }
 
-                fetchSingleSource(DATA_SOURCES[index])
+                fetchSingleGitHubSource(GITHUB_DATA_SOURCES[index])
                     .then(list => {
                         allAppsData = list;
-                        saveAppsToCache(allAppsData);
                         renderAllSections();
                         finish();
                     })
-                    .catch(() => {
-                        trySourcesSequentially(index + 1);
+                    .catch(err => {
+                        tryGitHubSources(index + 1, (err && err.message) || "error");
                     });
             };
 
-            trySourcesSequentially(0);
+            tryGitHubSources(0);
         }
 
         function copyTextToClipboard(text, btnElem = null, autoCloseMenus = false) {
