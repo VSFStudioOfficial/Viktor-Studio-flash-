@@ -35,8 +35,6 @@
             --text-muted: #9ca3af;
             --btn-bg: #fb923c;
             --btn-text: #141416;
-            --smoke-a: rgba(37, 99, 235, 0.14);
-            --smoke-b: rgba(148, 163, 184, 0.12);
             --header-height: clamp(54px, 7vh, 64px);
         }
 
@@ -52,8 +50,6 @@
                 --text-muted: #52525b;
                 --btn-bg: #fb923c;
                 --btn-text: #18181b;
-                --smoke-a: rgba(37, 99, 235, 0.10);
-                --smoke-b: rgba(113, 113, 122, 0.11);
             }
         }
 
@@ -69,8 +65,6 @@
             --text-muted: #9ca3af;
             --btn-bg: #fb923c;
             --btn-text: #141416;
-            --smoke-a: rgba(37, 99, 235, 0.14);
-            --smoke-b: rgba(148, 163, 184, 0.12);
         }
 
         body.white-mode {
@@ -85,8 +79,6 @@
             --text-muted: #52525b;
             --btn-bg: #fb923c;
             --btn-text: #18181b;
-            --smoke-a: rgba(37, 99, 235, 0.10);
-            --smoke-b: rgba(113, 113, 122, 0.11);
         }
 
         *, *::before, *::after {
@@ -127,68 +119,6 @@
             overflow: hidden;
             height: 100vh;
             height: 100dvh;
-        }
-
-        /* Clean Ambient Smoke Effect */
-        .ambient-smoke-bg {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .smoke-plume {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(56px);
-            will-change: transform, opacity;
-        }
-
-        .smoke-plume.plume-one {
-            width: 75vw;
-            height: 75vw;
-            max-width: 640px;
-            max-height: 640px;
-            top: -15%;
-            left: -15%;
-            background: var(--smoke-a);
-            animation: smokeDriftOne 12s ease-in-out infinite;
-        }
-
-        .smoke-plume.plume-two {
-            width: 80vw;
-            height: 80vw;
-            max-width: 680px;
-            max-height: 680px;
-            bottom: -20%;
-            right: -18%;
-            background: var(--smoke-b);
-            animation: smokeDriftTwo 14s ease-in-out infinite;
-        }
-
-        @keyframes smokeDriftOne {
-            0%, 100% {
-                transform: translate3d(0, 0, 0) scale(1);
-                opacity: 0.75;
-            }
-            50% {
-                transform: translate3d(8vw, 6vh, 0) scale(1.12);
-                opacity: 1;
-            }
-        }
-
-        @keyframes smokeDriftTwo {
-            0%, 100% {
-                transform: translate3d(0, 0, 0) scale(1.05);
-                opacity: 0.8;
-            }
-            50% {
-                transform: translate3d(-9vw, -7vh, 0) scale(0.95);
-                opacity: 1;
-            }
         }
 
         .main-content-wrapper {
@@ -243,10 +173,9 @@
             height: 100%;
             width: 0%;
             background: linear-gradient(90deg, #111114, #2563eb, #38bdf8);
-            will-change: width;
         }
 
-        /* Intro / Loading Screen */
+        /* Clean Intro / Loading Screen (no blurry boxes or layered rectangles) */
         #intro-screen {
             position: fixed;
             inset: 0;
@@ -266,47 +195,8 @@
             padding: clamp(16px, 4vw, 32px);
         }
 
-        .intro-smoke-layer {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-            z-index: 0;
-        }
-
-        .intro-smoke-wisp {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(52px);
-            will-change: transform, opacity;
-        }
-
-        .intro-smoke-wisp.wisp-left {
-            width: 70vw;
-            height: 70vw;
-            max-width: 580px;
-            max-height: 580px;
-            top: 8%;
-            left: -16%;
-            background: var(--smoke-a);
-            animation: smokeDriftOne 10s ease-in-out infinite;
-        }
-
-        .intro-smoke-wisp.wisp-right {
-            width: 72vw;
-            height: 72vw;
-            max-width: 600px;
-            max-height: 600px;
-            bottom: 6%;
-            right: -18%;
-            background: var(--smoke-b);
-            animation: smokeDriftTwo 12s ease-in-out infinite;
-        }
-
         /* 6 Black Boxes + 6 Blue Boxes Sliding Loader */
         .boxes-track-loader {
-            position: relative;
-            z-index: 1;
             width: min(290px, 84vw);
             height: 58px;
             display: flex;
@@ -331,7 +221,6 @@
             height: 12px;
             border-radius: 3px;
             display: block;
-            will-change: transform;
         }
 
         .loader-box.black-box {
@@ -362,25 +251,23 @@
 
         @keyframes slideBlackBox {
             0%, 100% {
-                transform: translate3d(-28px, 0, 0) scale(0.9);
+                transform: translateX(-28px) scale(0.9);
             }
             50% {
-                transform: translate3d(28px, 0, 0) scale(1.12);
+                transform: translateX(28px) scale(1.12);
             }
         }
 
         @keyframes slideBlueBox {
             0%, 100% {
-                transform: translate3d(28px, 0, 0) scale(1.12);
+                transform: translateX(28px) scale(1.12);
             }
             50% {
-                transform: translate3d(-28px, 0, 0) scale(0.9);
+                transform: translateX(-28px) scale(0.9);
             }
         }
 
         .intro-title {
-            position: relative;
-            z-index: 1;
             margin-top: 4px;
             font-size: clamp(1.1rem, 3.8vw, 1.55rem);
             font-weight: 700;
@@ -388,24 +275,22 @@
             text-transform: uppercase;
             letter-spacing: 1.5px;
             text-align: center;
+            background: transparent;
         }
 
         .loading-percentage {
-            position: relative;
-            z-index: 1;
             margin-top: 10px;
             font-size: clamp(0.8rem, 2.6vw, 0.92rem);
             font-weight: 600;
             color: var(--text-muted);
             text-align: center;
+            background: transparent;
         }
 
         .loader-bar {
-            position: relative;
-            z-index: 1;
             width: min(240px, 76vw);
             height: 5px;
-            background: var(--card-bg);
+            background: transparent;
             margin-top: 10px;
             overflow: hidden;
             border: 1px solid var(--border-color);
@@ -418,7 +303,6 @@
             transform: scaleX(0);
             transform-origin: left center;
             background: linear-gradient(90deg, #111114, #2563eb, #38bdf8);
-            will-change: transform;
         }
 
         /* FIXED HEADER */
@@ -460,12 +344,33 @@
 
         .brand-name {
             font-size: clamp(0.88rem, 2.6vw, 1.2rem);
-            font-weight: 700;
-            color: var(--text-main);
+            font-weight: 800;
+            color: #fb923c;
             letter-spacing: 0.2px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            text-shadow: 0 0 10px rgba(251, 146, 60, 0.75);
+            animation: brandQuadGlow 6s ease-in-out infinite;
+        }
+
+        @keyframes brandQuadGlow {
+            0%, 100% {
+                color: #fb923c;
+                text-shadow: 0 0 8px rgba(251, 146, 60, 0.8), 0 0 18px rgba(251, 146, 60, 0.45);
+            }
+            25% {
+                color: #38bdf8;
+                text-shadow: 0 0 8px rgba(56, 189, 248, 0.85), 0 0 18px rgba(56, 189, 248, 0.45);
+            }
+            50% {
+                color: #f472b6;
+                text-shadow: 0 0 8px rgba(244, 114, 182, 0.85), 0 0 18px rgba(244, 114, 182, 0.45);
+            }
+            75% {
+                color: #facc15;
+                text-shadow: 0 0 8px rgba(250, 204, 21, 0.85), 0 0 18px rgba(250, 204, 21, 0.45);
+            }
         }
 
         .header-right-controls {
@@ -710,7 +615,6 @@
             padding: 7px clamp(10px, 2vw, 14px);
             min-height: clamp(36px, 5vw, 42px);
             box-shadow: 0 0 12px rgba(251, 146, 60, 0.42);
-            will-change: box-shadow, border-color;
             animation: heroSearchGlowCycle 8s ease-in-out infinite;
         }
 
@@ -1183,8 +1087,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .smoke-plume,
-            .intro-smoke-wisp,
+            .brand-name,
             .loader-fill,
             .header-download-fill,
             .hero-search-bar,
@@ -1197,18 +1100,10 @@
 </head>
 <body id="mainBody" class="is-loading">
 
-    <div class="ambient-smoke-bg" aria-hidden="true">
-        <span class="smoke-plume plume-one"></span>
-        <span class="smoke-plume plume-two"></span>
-    </div>
     <div id="offline-banner">No Internet Connection. You are currently offline.</div>
 
-    <!-- Intro / Loading Screen -->
+    <!-- Clean Intro / Loading Screen (No Blurry Box) -->
     <div id="intro-screen">
-        <div class="intro-smoke-layer" aria-hidden="true">
-            <span class="intro-smoke-wisp wisp-left"></span>
-            <span class="intro-smoke-wisp wisp-right"></span>
-        </div>
         <div class="boxes-track-loader" aria-hidden="true">
             <div class="boxes-row black-row">
                 <span class="loader-box black-box"></span>
@@ -1358,7 +1253,7 @@
         const FILE_PATH = "apps.json";
         const LIVE_DOMAIN_URL = "https://vsfstudioofficial.github.io/Viktor-Studio-flash-/";
         const CACHE_STORAGE_KEY = "VSF_CACHED_APPS";
-        const INTRO_DURATION_MS = 2200;
+        const INTRO_DURATION_MS = 1800;
 
         const DATA_SOURCES = [
             `./${FILE_PATH}`,
@@ -1395,14 +1290,13 @@
             checkAndScrollToCard();
         }
 
-        // Prevent any runtime error from freezing the loader or UI
         window.addEventListener('error', function() {
             if (!isDataFetched) {
                 loadFromCacheOnly();
                 isDataFetched = true;
             }
             if (!introFinished) {
-                setTimeout(finishIntroScreenNow, 300);
+                setTimeout(finishIntroScreenNow, 250);
             }
         });
 
@@ -1794,7 +1688,6 @@
             }
         });
 
-        // Reliable loader that always progresses smoothly and never stalls at 0%
         function startIntroProgressLoop() {
             if (introStarted || introFinished) return;
             introStarted = true;
@@ -1811,7 +1704,7 @@
                 const canComplete = minDone && isDataFetched;
 
                 const ratio = Math.min(1, elapsed / INTRO_DURATION_MS);
-                const pct = canComplete ? 100 : Math.min(99, Math.max(1, Math.round(ratio * 99)));
+                const pct = canComplete ? 100 : Math.min(98, Math.max(1, Math.round(ratio * 98)));
 
                 if (fillEl) fillEl.style.transform = `scaleX(${pct / 100})`;
                 if (pct !== lastPct) {
@@ -1819,13 +1712,13 @@
                     if (pctEl) pctEl.innerText = `Loading VSF Studio: ${pct}%`;
                 }
 
-                if (canComplete || elapsed >= 6500) {
+                if (canComplete || elapsed >= 4500) {
                     clearInterval(intervalId);
                     finishIntroScreenNow();
                 }
             };
 
-            const intervalId = setInterval(tick, 60);
+            const intervalId = setInterval(tick, 50);
             tick();
         }
 
@@ -1972,7 +1865,7 @@
                         settled = true;
                         reject(new Error('Timeout'));
                     }
-                }, 4500);
+                }, 3000);
 
                 if (typeof fetch !== 'function') {
                     clearTimeout(timer);
