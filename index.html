@@ -159,7 +159,9 @@
             z-index: 1005;
         }
 
-        .header-download-track.active { opacity: 1; }
+        .header-download-track.active {
+            opacity: 1;
+        }
 
         .header-download-fill {
             height: 100%;
@@ -167,15 +169,15 @@
             background: linear-gradient(90deg, #111114, #2563eb, #38bdf8);
         }
 
-        /* Loading Screen: Sharp Black Boxes Collapsing Inside Themselves + Side Shapes */
+        /* BLACK INTRO LOADER WITH CENTER SQUARE/DOT */
         #intro-screen {
             position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
             height: 100dvh;
-            background-color: var(--bg-color);
-            color: var(--text-main);
+            background-color: #050507;
+            color: #f4f4f5;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -184,152 +186,192 @@
             opacity: 1;
             overflow: hidden;
             overscroll-behavior: none;
-            padding: clamp(16px, 4vw, 32px);
+            padding: clamp(14px, 3vw, 28px);
         }
 
-        .sharp-loader-stage {
+        .obsidian-arena {
             position: relative;
-            width: min(300px, 88vw);
-            height: 92px;
+            width: clamp(148px, 38vw, 184px);
+            height: clamp(148px, 38vw, 184px);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 28px;
-            margin-bottom: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: #070709;
         }
 
-        .sharp-black-box {
-            width: 66px;
-            height: 66px;
-            background-color: #111114;
-            border: 2px solid #52525b;
-            border-radius: 0;
-            transform-origin: center center;
+        .obsidian-blade-track {
+            position: absolute;
+            width: 122px;
+            height: 122px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
             will-change: transform;
         }
 
-        .sharp-black-box.left-box {
-            animation: selfCollapseA 1.5s ease-in-out infinite;
+        .obsidian-blade-track.track-outer {
+            animation: bladeSpinCW 1.35s cubic-bezier(0.75, 0, 0.25, 1) infinite;
         }
 
-        .sharp-black-box.right-box {
-            animation: selfCollapseB 1.5s ease-in-out infinite;
+        .obsidian-blade-track.track-inner {
+            width: 96px;
+            height: 96px;
+            animation: bladeSpinCCW 1.05s cubic-bezier(0.75, 0, 0.25, 1) infinite;
         }
 
-        @keyframes selfCollapseA {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scaleX(0.35) scaleY(0.35);
-            }
-        }
-
-        @keyframes selfCollapseB {
-            0%, 100% {
-                transform: scale(0.35);
-            }
-            50% {
-                transform: scaleX(1) scaleY(1);
-            }
-        }
-
-        .side-tri-left {
+        .black-blade-bar {
             position: absolute;
-            left: 8px;
-            top: 14px;
-            width: 0;
-            height: 0;
-            border-top: 7px solid transparent;
-            border-bottom: 7px solid transparent;
-            border-left: 12px solid #71717a;
-            animation: sideShapePulse 1.4s ease-in-out infinite;
+            top: 0;
+            width: 24px;
+            height: 8px;
+            background: #020203;
+            border: 1px solid rgba(251, 146, 60, 0.72);
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.95);
         }
 
-        .side-rect-left {
+        .black-blade-bar.bottom-bar {
+            top: auto;
+            bottom: 0;
+            border-color: rgba(56, 189, 248, 0.72);
+        }
+
+        .obsidian-shard {
             position: absolute;
-            left: 6px;
-            bottom: 16px;
-            width: 14px;
-            height: 6px;
-            background-color: #52525b;
-            border-radius: 0;
-            animation: sideShapeShift 1.4s ease-in-out infinite;
+            width: 22px;
+            height: 22px;
+            background: #030304;
+            border: 1.5px solid #27272a;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+            will-change: transform;
         }
 
-        .side-tri-right {
-            position: absolute;
-            right: 8px;
-            top: 14px;
-            width: 0;
-            height: 0;
-            border-top: 7px solid transparent;
-            border-bottom: 7px solid transparent;
-            border-right: 12px solid #71717a;
-            animation: sideShapePulse 1.4s ease-in-out infinite reverse;
+        .obsidian-shard.s-tl {
+            top: 12px;
+            left: 12px;
+            animation: shardSnapTL 1.1s cubic-bezier(0.8, 0, 0.2, 1) infinite;
         }
 
-        .side-rect-right {
-            position: absolute;
-            right: 6px;
-            bottom: 16px;
-            width: 14px;
-            height: 6px;
-            background-color: #52525b;
-            border-radius: 0;
-            animation: sideShapeShift 1.4s ease-in-out infinite reverse;
+        .obsidian-shard.s-tr {
+            top: 12px;
+            right: 12px;
+            animation: shardSnapTR 1.1s cubic-bezier(0.8, 0, 0.2, 1) infinite;
         }
 
-        @keyframes sideShapePulse {
-            0%, 100% {
-                opacity: 0.45;
-                transform: scale(0.85);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.1);
-            }
+        .obsidian-shard.s-bl {
+            bottom: 12px;
+            left: 12px;
+            animation: shardSnapBL 1.1s cubic-bezier(0.8, 0, 0.2, 1) infinite;
         }
 
-        @keyframes sideShapeShift {
-            0%, 100% {
-                transform: scaleX(0.6);
-                opacity: 0.5;
-            }
-            50% {
-                transform: scaleX(1.15);
-                opacity: 1;
-            }
+        .obsidian-shard.s-br {
+            bottom: 12px;
+            right: 12px;
+            animation: shardSnapBR 1.1s cubic-bezier(0.8, 0, 0.2, 1) infinite;
+        }
+
+        .obsidian-core-box {
+            position: relative;
+            z-index: 4;
+            width: 54px;
+            height: 54px;
+            background: #020203;
+            border: 2px solid #fb923c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: corePulseStrike 1.1s cubic-bezier(0.8, 0, 0.2, 1) infinite;
+            will-change: transform, border-color;
+        }
+
+        .obsidian-core-inner {
+            width: 20px;
+            height: 20px;
+            background: #09090b;
+            border: 1.5px solid #38bdf8;
+            transform: rotate(45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .obsidian-center-dot {
+            width: 7px;
+            height: 7px;
+            background: #ffffff;
+            box-shadow: 0 0 6px rgba(251, 146, 60, 0.9);
+            transform: rotate(-45deg);
+            flex-shrink: 0;
+        }
+
+        @keyframes bladeSpinCW {
+            0% { transform: rotate(0deg) scale(0.92); }
+            50% { transform: rotate(180deg) scale(1.06); }
+            100% { transform: rotate(360deg) scale(0.92); }
+        }
+
+        @keyframes bladeSpinCCW {
+            0% { transform: rotate(360deg) scale(1.04); }
+            50% { transform: rotate(180deg) scale(0.9); }
+            100% { transform: rotate(0deg) scale(1.04); }
+        }
+
+        @keyframes shardSnapTL {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); border-color: #27272a; }
+            50% { transform: translate3d(14px, 14px, 0) rotate(45deg); border-color: #fb923c; }
+        }
+
+        @keyframes shardSnapTR {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); border-color: #27272a; }
+            50% { transform: translate3d(-14px, 14px, 0) rotate(-45deg); border-color: #38bdf8; }
+        }
+
+        @keyframes shardSnapBL {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); border-color: #27272a; }
+            50% { transform: translate3d(14px, -14px, 0) rotate(-45deg); border-color: #38bdf8; }
+        }
+
+        @keyframes shardSnapBR {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); border-color: #27272a; }
+            50% { transform: translate3d(-14px, -14px, 0) rotate(45deg); border-color: #fb923c; }
+        }
+
+        @keyframes corePulseStrike {
+            0%, 100% { transform: scale(0.94) rotate(0deg); border-color: #fb923c; }
+            50% { transform: scale(1.12) rotate(12deg); border-color: #38bdf8; }
         }
 
         .intro-title {
             font-size: clamp(1.15rem, 3.8vw, 1.55rem);
-            font-weight: 700;
-            color: var(--text-main);
+            font-weight: 800;
+            color: #ffffff;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
+            letter-spacing: 2px;
             text-align: center;
             background: transparent;
             border: none;
         }
 
         .loading-percentage {
-            margin-top: 10px;
+            margin-top: 8px;
             font-size: clamp(0.8rem, 2.6vw, 0.92rem);
             font-weight: 600;
-            color: var(--text-muted);
+            color: #a1a1aa;
             text-align: center;
             background: transparent;
             border: none;
         }
 
         .loader-bar {
-            width: min(240px, 76vw);
+            width: min(260px, 80vw);
             height: 4px;
-            background: transparent;
+            background: #18181b;
             margin-top: 10px;
             overflow: hidden;
-            border: none;
+            border: 1px solid #27272a;
         }
 
         .loader-fill {
@@ -337,7 +379,7 @@
             height: 100%;
             transform: scaleX(0);
             transform-origin: left center;
-            background: linear-gradient(90deg, #2563eb, #38bdf8);
+            background: linear-gradient(90deg, #09090b, #fb923c, #38bdf8);
         }
 
         /* FIXED HEADER */
@@ -377,7 +419,6 @@
             border: 1px solid var(--border-color);
         }
 
-        /* Quad-Color Brand Glow Animation (Orange, Blue, Pink, Yellow) */
         .brand-name {
             font-size: clamp(0.88rem, 2.6vw, 1.2rem);
             font-weight: 800;
@@ -469,7 +510,9 @@
             padding: 10px;
         }
 
-        .dropdown-menu-box.show { display: flex; }
+        .dropdown-menu-box.show {
+            display: flex;
+        }
 
         .menu-widget-box {
             background: var(--surface-2);
@@ -525,7 +568,8 @@
             border: 1px solid var(--border-color);
         }
 
-        #qrcode-container img, #qrcode-container canvas {
+        #qrcode-container img,
+        #qrcode-container canvas {
             display: block;
             max-width: 100%;
             height: auto !important;
@@ -598,7 +642,9 @@
             min-width: 0;
         }
 
-        .page-section.active-page { display: block; }
+        .page-section.active-page {
+            display: block;
+        }
 
         /* HERO BANNER */
         .hero-banner-section {
@@ -836,15 +882,22 @@
         }
 
         @media screen and (max-width: 400px) {
-            .apk-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+            .apk-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+            }
         }
 
         @media screen and (min-width: 720px) {
-            .apk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .apk-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
         }
 
         @media screen and (min-width: 1140px) {
-            .apk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .apk-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
         }
 
         .apk-card {
@@ -1017,7 +1070,9 @@
             overflow: hidden;
         }
 
-        .card-popup-menu.show { display: block; }
+        .card-popup-menu.show {
+            display: block;
+        }
 
         .card-popup-option {
             background: transparent;
@@ -1035,7 +1090,9 @@
             gap: 6px;
         }
 
-        .card-popup-option:last-child { border-bottom: none; }
+        .card-popup-option:last-child {
+            border-bottom: none;
+        }
 
         .app-name {
             font-size: clamp(0.86rem, 2.2vw, 1.02rem);
@@ -1128,12 +1185,9 @@
             .loader-fill,
             .header-download-fill,
             .hero-search-bar,
-            .sharp-black-box.left-box,
-            .sharp-black-box.right-box,
-            .side-tri-left,
-            .side-rect-left,
-            .side-tri-right,
-            .side-rect-right {
+            .obsidian-blade-track,
+            .obsidian-shard,
+            .obsidian-core-box {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
             }
@@ -1142,17 +1196,30 @@
 </head>
 <body id="mainBody" class="is-loading">
 
-    <div id="offline-banner">No Internet Connection. Restarting when connection returns...</div>
+    <div id="offline-banner">No Internet Connection. Waiting for connection...</div>
 
-    <!-- Loading Screen -->
+    <!-- Loading Screen: Black Obsidian Strike Animation with Center Square/Dot -->
     <div id="intro-screen">
-        <div class="sharp-loader-stage" aria-hidden="true">
-            <span class="side-tri-left"></span>
-            <span class="side-rect-left"></span>
-            <div class="sharp-black-box left-box"></div>
-            <div class="sharp-black-box right-box"></div>
-            <span class="side-tri-right"></span>
-            <span class="side-rect-right"></span>
+        <div class="obsidian-arena" aria-hidden="true">
+            <div class="obsidian-blade-track track-outer">
+                <span class="black-blade-bar top-bar"></span>
+                <span class="black-blade-bar bottom-bar"></span>
+            </div>
+            <div class="obsidian-blade-track track-inner">
+                <span class="black-blade-bar top-bar"></span>
+                <span class="black-blade-bar bottom-bar"></span>
+            </div>
+
+            <div class="obsidian-shard s-tl"></div>
+            <div class="obsidian-shard s-tr"></div>
+            <div class="obsidian-shard s-bl"></div>
+            <div class="obsidian-shard s-br"></div>
+
+            <div class="obsidian-core-box">
+                <div class="obsidian-core-inner">
+                    <span class="obsidian-center-dot"></span>
+                </div>
+            </div>
         </div>
         <div class="intro-title">VSF Studio</div>
         <div class="loading-percentage" id="loadingPercentText">Loading from GitHub: 0%</div>
@@ -1205,7 +1272,7 @@
                     <video class="dskp-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture>
                         <source src="DSKP.mp4" type="video/mp4">
                     </video>
-                    <img src="FFQW" alt="" class="hero-fallback-img" onerror="this.style.display='none';">
+                    <img src="aass.jpg" alt="" class="hero-fallback-img" onerror="this.style.display='none';">
                 </div>
                 <div class="hero-top-bar">
                     <div class="hero-search-bar" role="search">
@@ -1240,7 +1307,7 @@
                     <video class="dskp-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture>
                         <source src="DSKP.mp4" type="video/mp4">
                     </video>
-                    <img src="FFQW" alt="" class="hero-fallback-img" onerror="this.style.display='none';">
+                    <img src="aass.jpg" alt="" class="hero-fallback-img" onerror="this.style.display='none';">
                 </div>
                 <div class="hero-top-bar">
                     <div class="hero-search-bar" role="search">
@@ -1287,7 +1354,6 @@
         const RESTART_GUARD_KEY = "VSF_GITHUB_RESTART_AT";
         const INTRO_DURATION_MS = 1200;
 
-        // Live GitHub sources only (no cache fallback)
         const GITHUB_DATA_SOURCES = [
             `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${FILE_PATH}`,
             `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/${FILE_PATH}`
@@ -1296,6 +1362,7 @@
         let allAppsData = [];
         let activeDownloadInterval = null;
         let downloadFinishTimeout = null;
+        let introTimerInterval = null;
         let activeHomeCategory = 'all';
         let activePremiumCategory = 'all';
         let isDataFetched = false;
@@ -1304,20 +1371,20 @@
         let isRestarting = false;
         let manualThemeOverride = null;
 
-        // Wipe any old cache key on load so cached data is never used
         try {
             localStorage.removeItem("VSF_CACHED_APPS");
             localStorage.removeItem("VSF_THEME_MODE");
         } catch (e) {}
 
-        function restartSiteImmediately(reason = "") {
-            if (isRestarting) return;
-            isRestarting = true;
-
+        function setStatusMessage(msg) {
             const pctText = document.getElementById('loadingPercentText');
             if (pctText) {
-                pctText.innerText = "GitHub load issue — restarting...";
+                pctText.innerText = msg;
             }
+        }
+
+        function restartSiteImmediately(reason = "") {
+            if (isRestarting || isDataFetched) return;
 
             let recentRestartCount = 0;
             try {
@@ -1330,13 +1397,18 @@
                 recentRestartCount = recent.length;
             } catch (e) {}
 
-            if (recentRestartCount > 3) {
+            if (recentRestartCount > 2) {
                 isRestarting = false;
-                if (pctText) {
-                    pctText.innerText = reason ? `GitHub unavailable (${reason}). Tap Sync to retry.` : "GitHub unavailable. Tap Sync to retry.";
-                }
+                setStatusMessage(
+                    reason
+                        ? `GitHub unavailable (${reason}). Tap Sync or reconnect internet.`
+                        : "GitHub unavailable. Tap Sync or reconnect internet."
+                );
                 return;
             }
+
+            isRestarting = true;
+            setStatusMessage("GitHub load issue — restarting...");
 
             setTimeout(() => {
                 try {
@@ -1344,21 +1416,29 @@
                     url.searchParams.set('_r', Date.now().toString());
                     window.location.replace(url.toString());
                 } catch (e) {
-                    window.location.reload();
+                    try {
+                        window.location.reload();
+                    } catch (err) {
+                        isRestarting = false;
+                    }
                 }
-            }, 250);
+            }, 300);
         }
 
         function finishIntroScreenNow() {
             if (introFinished || !isDataFetched) return;
             introFinished = true;
 
+            if (introTimerInterval) {
+                clearInterval(introTimerInterval);
+                introTimerInterval = null;
+            }
+
             const screen = document.getElementById('intro-screen');
             const fill = document.getElementById('loaderFillBar');
-            const pctText = document.getElementById('loadingPercentText');
 
             if (fill) fill.style.transform = 'scaleX(1)';
-            if (pctText) pctText.innerText = 'Loaded from GitHub: 100%';
+            setStatusMessage('Loaded from GitHub: 100%');
 
             if (screen) {
                 screen.style.display = 'none';
@@ -1369,7 +1449,15 @@
         }
 
         window.addEventListener('error', function(event) {
-            if (event && event.target && (event.target.tagName === 'IMG' || event.target.tagName === 'VIDEO' || event.target.tagName === 'SOURCE')) {
+            if (
+                event &&
+                event.target &&
+                (event.target.tagName === 'IMG' ||
+                    event.target.tagName === 'VIDEO' ||
+                    event.target.tagName === 'SOURCE' ||
+                    event.target.tagName === 'SCRIPT' ||
+                    event.target.tagName === 'LINK')
+            ) {
                 return;
             }
             if (!isDataFetched) {
@@ -1441,7 +1529,9 @@
                 };
                 if (typeof mqLight.addEventListener === 'function') {
                     mqLight.addEventListener('change', handleOsThemeChange);
-                    mqDark.addEventListener('change', handleOsThemeChange);
+                    if (typeof mqDark.addEventListener === 'function') {
+                        mqDark.addEventListener('change', handleOsThemeChange);
+                    }
                 } else if (typeof mqLight.addListener === 'function') {
                     mqLight.addListener(handleOsThemeChange);
                 }
@@ -1688,10 +1778,16 @@
 
         window.addEventListener('online', () => {
             updateOnlineStatus();
+            isRestarting = false;
+            try { sessionStorage.removeItem(RESTART_GUARD_KEY); } catch (e) {}
             if (!isDataFetched) {
-                restartSiteImmediately("reconnected");
+                setStatusMessage("Connection restored — loading from GitHub...");
+                if (!introStarted) startIntroProgressLoop();
+                fetchAppsFromGitHub(() => {
+                    checkAndScrollToCard();
+                }, { restartOnError: false });
             } else {
-                fetchAppsFromGitHub();
+                fetchAppsFromGitHub(null, { restartOnError: false });
             }
         });
         window.addEventListener('offline', updateOnlineStatus);
@@ -1736,7 +1832,6 @@
             introStarted = true;
 
             const fillEl = document.getElementById('loaderFillBar');
-            const pctEl = document.getElementById('loadingPercentText');
             const startTime = Date.now();
             let lastPct = -1;
 
@@ -1752,19 +1847,21 @@
                 if (fillEl) fillEl.style.transform = `scaleX(${pct / 100})`;
                 if (pct !== lastPct) {
                     lastPct = pct;
-                    if (pctEl) pctEl.innerText = `Loading from GitHub: ${pct}%`;
+                    setStatusMessage(`Loading from GitHub: ${pct}%`);
                 }
 
                 if (canComplete) {
-                    clearInterval(intervalId);
                     finishIntroScreenNow();
                 } else if (!isDataFetched && elapsed >= 6500) {
-                    clearInterval(intervalId);
+                    if (introTimerInterval) {
+                        clearInterval(introTimerInterval);
+                        introTimerInterval = null;
+                    }
                     restartSiteImmediately("timeout");
                 }
             };
 
-            const intervalId = setInterval(tick, 50);
+            introTimerInterval = setInterval(tick, 45);
             tick();
         }
 
@@ -1824,10 +1921,10 @@
             if (shareInput) shareInput.value = LIVE_DOMAIN_URL;
 
             const qrContainer = document.getElementById('qrcode-container');
-            if (qrContainer && typeof QRCode !== 'undefined') {
+            if (qrContainer && typeof window.QRCode !== 'undefined') {
                 qrContainer.innerHTML = "";
                 try {
-                    new QRCode(qrContainer, { text: LIVE_DOMAIN_URL, width: 100, height: 100 });
+                    new window.QRCode(qrContainer, { text: LIVE_DOMAIN_URL, width: 100, height: 100 });
                 } catch (e) {}
             }
 
@@ -1873,7 +1970,7 @@
             if (refreshBtn) refreshBtn.innerText = 'Wait';
             fetchAppsFromGitHub(() => {
                 if (refreshBtn) refreshBtn.innerText = 'Sync';
-            }, { restartOnError: true });
+            }, { restartOnError: false });
         }
 
         function renderAllSections() {
@@ -1910,32 +2007,49 @@
             const bustUrl = `${url}${sep}cb=${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 
             return new Promise((resolve, reject) => {
-                let settled = false;
-                const timer = setTimeout(() => {
-                    if (!settled) {
-                        settled = true;
-                        reject(new Error('GitHub fetch timeout'));
-                    }
-                }, 4000);
-
                 if (typeof fetch !== 'function') {
-                    clearTimeout(timer);
                     reject(new Error('Fetch unsupported'));
                     return;
                 }
 
-                fetch(bustUrl, { cache: 'no-store' })
+                let settled = false;
+                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timer = setTimeout(() => {
+                    if (!settled) {
+                        settled = true;
+                        if (controller) {
+                            try { controller.abort(); } catch (e) {}
+                        }
+                        reject(new Error('GitHub fetch timeout'));
+                    }
+                }, 4500);
+
+                const fetchOpts = { cache: 'no-store' };
+                if (controller) fetchOpts.signal = controller.signal;
+
+                fetch(bustUrl, fetchOpts)
                     .then(res => {
                         if (!res.ok) throw new Error(`HTTP ${res.status}`);
                         return res.text();
                     })
                     .then(text => {
                         if (settled) return;
-                        settled = true;
                         clearTimeout(timer);
-                        const parsed = JSON.parse(text);
+                        let parsed;
+                        try {
+                            parsed = JSON.parse(text);
+                        } catch (parseErr) {
+                            settled = true;
+                            reject(new Error('Invalid JSON'));
+                            return;
+                        }
                         const list = normalizeAppsPayload(parsed);
-                        if (!list) throw new Error('Invalid JSON structure');
+                        if (!list) {
+                            settled = true;
+                            reject(new Error('Invalid JSON structure'));
+                            return;
+                        }
+                        settled = true;
                         resolve(list);
                     })
                     .catch(err => {
@@ -1961,11 +2075,16 @@
 
             const tryGitHubSources = (index, lastErrMsg = "") => {
                 if (index >= GITHUB_DATA_SOURCES.length) {
+                    const refreshBtn = document.getElementById('refreshServerBtn');
+                    if (refreshBtn) refreshBtn.innerText = 'Sync';
                     if (restartOnError) {
                         restartSiteImmediately(lastErrMsg || "fetch failed");
                     } else {
-                        const refreshBtn = document.getElementById('refreshServerBtn');
-                        if (refreshBtn) refreshBtn.innerText = 'Sync';
+                        setStatusMessage(
+                            lastErrMsg
+                                ? `GitHub unavailable (${lastErrMsg}). Tap Sync to retry.`
+                                : "GitHub unavailable. Tap Sync to retry."
+                        );
                     }
                     return;
                 }
