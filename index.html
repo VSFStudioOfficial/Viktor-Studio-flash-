@@ -20,7 +20,7 @@
     <meta property="og:image" content="aass.jpg">
     <meta property="og:url" content="https://vsfstudioofficial.github.io/Viktor-Studio-flash-/">
 
-    <!-- QR Code Generator Library -->
+    <!-- QR Code Generator Library (non-blocking) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" referrerpolicy="no-referrer"></script>
     <style>
         :root {
@@ -35,10 +35,11 @@
             --text-muted: #9ca3af;
             --btn-bg: #fb923c;
             --btn-text: #141416;
+            --smoke-a: rgba(37, 99, 235, 0.14);
+            --smoke-b: rgba(148, 163, 184, 0.12);
             --header-height: clamp(54px, 7vh, 64px);
         }
 
-        /* Automatic Light/White Mode based on Device/OS Screen Theme */
         @media (prefers-color-scheme: light) {
             :root {
                 --primary-color: #f97316;
@@ -51,6 +52,8 @@
                 --text-muted: #52525b;
                 --btn-bg: #fb923c;
                 --btn-text: #18181b;
+                --smoke-a: rgba(37, 99, 235, 0.10);
+                --smoke-b: rgba(113, 113, 122, 0.11);
             }
         }
 
@@ -66,6 +69,8 @@
             --text-muted: #9ca3af;
             --btn-bg: #fb923c;
             --btn-text: #141416;
+            --smoke-a: rgba(37, 99, 235, 0.14);
+            --smoke-b: rgba(148, 163, 184, 0.12);
         }
 
         body.white-mode {
@@ -80,6 +85,8 @@
             --text-muted: #52525b;
             --btn-bg: #fb923c;
             --btn-text: #18181b;
+            --smoke-a: rgba(37, 99, 235, 0.10);
+            --smoke-b: rgba(113, 113, 122, 0.11);
         }
 
         *, *::before, *::after {
@@ -122,28 +129,64 @@
             height: 100dvh;
         }
 
-        /* Glitch-free ambient glow layer */
-        .ambient-orange-smoke {
+        /* Clean Ambient Smoke Effect */
+        .ambient-smoke-bg {
             position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
             z-index: 0;
-            background:
-                radial-gradient(ellipse 65% 48% at 22% 24%, rgba(251, 146, 60, 0.14) 0%, transparent 70%),
-                radial-gradient(ellipse 60% 50% at 78% 72%, rgba(56, 189, 248, 0.10) 0%, transparent 72%);
-            will-change: transform, opacity;
-            animation: smoothSmokePulse 10s ease-in-out infinite;
+            overflow: hidden;
         }
 
-        @keyframes smoothSmokePulse {
+        .smoke-plume {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(56px);
+            will-change: transform, opacity;
+        }
+
+        .smoke-plume.plume-one {
+            width: 75vw;
+            height: 75vw;
+            max-width: 640px;
+            max-height: 640px;
+            top: -15%;
+            left: -15%;
+            background: var(--smoke-a);
+            animation: smokeDriftOne 12s ease-in-out infinite;
+        }
+
+        .smoke-plume.plume-two {
+            width: 80vw;
+            height: 80vw;
+            max-width: 680px;
+            max-height: 680px;
+            bottom: -20%;
+            right: -18%;
+            background: var(--smoke-b);
+            animation: smokeDriftTwo 14s ease-in-out infinite;
+        }
+
+        @keyframes smokeDriftOne {
             0%, 100% {
                 transform: translate3d(0, 0, 0) scale(1);
-                opacity: 0.85;
+                opacity: 0.75;
             }
             50% {
-                transform: translate3d(0, -10px, 0) scale(1.02);
+                transform: translate3d(8vw, 6vh, 0) scale(1.12);
+                opacity: 1;
+            }
+        }
+
+        @keyframes smokeDriftTwo {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(1.05);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translate3d(-9vw, -7vh, 0) scale(0.95);
                 opacity: 1;
             }
         }
@@ -223,14 +266,41 @@
             padding: clamp(16px, 4vw, 32px);
         }
 
-        #intro-screen::before {
-            content: "";
+        .intro-smoke-layer {
             position: absolute;
             inset: 0;
-            background:
-                radial-gradient(ellipse 60% 45% at 28% 28%, rgba(37, 99, 235, 0.14) 0%, transparent 70%),
-                radial-gradient(ellipse 60% 45% at 72% 72%, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
             pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .intro-smoke-wisp {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(52px);
+            will-change: transform, opacity;
+        }
+
+        .intro-smoke-wisp.wisp-left {
+            width: 70vw;
+            height: 70vw;
+            max-width: 580px;
+            max-height: 580px;
+            top: 8%;
+            left: -16%;
+            background: var(--smoke-a);
+            animation: smokeDriftOne 10s ease-in-out infinite;
+        }
+
+        .intro-smoke-wisp.wisp-right {
+            width: 72vw;
+            height: 72vw;
+            max-width: 600px;
+            max-height: 600px;
+            bottom: 6%;
+            right: -18%;
+            background: var(--smoke-b);
+            animation: smokeDriftTwo 12s ease-in-out infinite;
         }
 
         /* 6 Black Boxes + 6 Blue Boxes Sliding Loader */
@@ -245,6 +315,7 @@
             gap: 8px;
             margin-bottom: 10px;
             overflow: hidden;
+            background: transparent;
         }
 
         .boxes-row {
@@ -252,6 +323,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
+            background: transparent;
         }
 
         .loader-box {
@@ -618,7 +690,6 @@
             display: block;
         }
 
-        /* Full-Width Glowing Search Bar at Top of Hero Banner */
         .hero-top-bar {
             position: relative;
             z-index: 4;
@@ -785,7 +856,6 @@
             text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
         }
 
-        /* CATEGORY FILTER BUTTONS INSIDE HERO BANNER */
         .category-filter-bar {
             display: flex;
             align-items: center;
@@ -815,7 +885,6 @@
             font-weight: 700;
         }
 
-        /* RESPONSIVE CARD GRID ACROSS ALL DEVICES */
         .apk-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1114,8 +1183,8 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .ambient-orange-smoke,
-            #intro-screen::before,
+            .smoke-plume,
+            .intro-smoke-wisp,
             .loader-fill,
             .header-download-fill,
             .hero-search-bar,
@@ -1128,11 +1197,18 @@
 </head>
 <body id="mainBody" class="is-loading">
 
-    <div class="ambient-orange-smoke" aria-hidden="true"></div>
+    <div class="ambient-smoke-bg" aria-hidden="true">
+        <span class="smoke-plume plume-one"></span>
+        <span class="smoke-plume plume-two"></span>
+    </div>
     <div id="offline-banner">No Internet Connection. You are currently offline.</div>
 
-    <!-- Intro / Loading Screen (6 Black Boxes + 6 Blue Boxes) -->
+    <!-- Intro / Loading Screen -->
     <div id="intro-screen">
+        <div class="intro-smoke-layer" aria-hidden="true">
+            <span class="intro-smoke-wisp wisp-left"></span>
+            <span class="intro-smoke-wisp wisp-right"></span>
+        </div>
         <div class="boxes-track-loader" aria-hidden="true">
             <div class="boxes-row black-row">
                 <span class="loader-box black-box"></span>
@@ -1280,12 +1356,15 @@
         const REPO_OWNER = "vsfstudioofficial";
         const REPO_NAME = "Viktor-Studio-flash-";
         const FILE_PATH = "apps.json";
-        const HERO_VIDEO_FILE = "DSKP.mp4";
-        const HERO_FALLBACK_IMAGE = "FFQW";
-        const GITHUB_JSON_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${FILE_PATH}`;
         const LIVE_DOMAIN_URL = "https://vsfstudioofficial.github.io/Viktor-Studio-flash-/";
         const CACHE_STORAGE_KEY = "VSF_CACHED_APPS";
-        const INTRO_DURATION_MS = 3000;
+        const INTRO_DURATION_MS = 2200;
+
+        const DATA_SOURCES = [
+            `./${FILE_PATH}`,
+            `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${FILE_PATH}`,
+            `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/${FILE_PATH}`
+        ];
 
         let allAppsData = [];
         let activeDownloadInterval = null;
@@ -1294,8 +1373,45 @@
         let activePremiumCategory = 'all';
         let isDataFetched = false;
         let introStarted = false;
-        let activeFetchController = null;
+        let introFinished = false;
         let manualThemeOverride = null;
+
+        function finishIntroScreenNow() {
+            if (introFinished) return;
+            introFinished = true;
+
+            const screen = document.getElementById('intro-screen');
+            const fill = document.getElementById('loaderFillBar');
+            const pctText = document.getElementById('loadingPercentText');
+
+            if (fill) fill.style.transform = 'scaleX(1)';
+            if (pctText) pctText.innerText = 'Loading VSF Studio: 100%';
+
+            if (screen) {
+                screen.style.display = 'none';
+            }
+            document.body.classList.remove('is-loading');
+            updateActiveSectionHeroPlayback();
+            checkAndScrollToCard();
+        }
+
+        // Prevent any runtime error from freezing the loader or UI
+        window.addEventListener('error', function() {
+            if (!isDataFetched) {
+                loadFromCacheOnly();
+                isDataFetched = true;
+            }
+            if (!introFinished) {
+                setTimeout(finishIntroScreenNow, 300);
+            }
+        });
+
+        window.addEventListener('unhandledrejection', function() {
+            if (!isDataFetched) {
+                loadFromCacheOnly();
+                isDataFetched = true;
+            }
+        });
 
         function isPremiumApp(app) {
             return Boolean(app && app.isPremium === true);
@@ -1347,18 +1463,20 @@
         syncSystemTheme();
 
         if (window.matchMedia) {
-            const mqLight = window.matchMedia('(prefers-color-scheme: light)');
-            const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
-            const handleOsThemeChange = () => {
-                manualThemeOverride = null;
-                syncSystemTheme();
-            };
-            if (typeof mqLight.addEventListener === 'function') {
-                mqLight.addEventListener('change', handleOsThemeChange);
-                mqDark.addEventListener('change', handleOsThemeChange);
-            } else if (typeof mqLight.addListener === 'function') {
-                mqLight.addListener(handleOsThemeChange);
-            }
+            try {
+                const mqLight = window.matchMedia('(prefers-color-scheme: light)');
+                const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+                const handleOsThemeChange = () => {
+                    manualThemeOverride = null;
+                    syncSystemTheme();
+                };
+                if (typeof mqLight.addEventListener === 'function') {
+                    mqLight.addEventListener('change', handleOsThemeChange);
+                    mqDark.addEventListener('change', handleOsThemeChange);
+                } else if (typeof mqLight.addListener === 'function') {
+                    mqLight.addListener(handleOsThemeChange);
+                }
+            } catch (e) {}
         }
 
         window.addEventListener('focus', () => {
@@ -1383,6 +1501,22 @@
                     localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(lightweight));
                 } catch (err) {}
             }
+        }
+
+        function loadFromCacheOnly() {
+            try {
+                const cachedData = localStorage.getItem(CACHE_STORAGE_KEY);
+                if (cachedData) {
+                    const parsed = JSON.parse(cachedData);
+                    const list = normalizeAppsPayload(parsed);
+                    if (list) {
+                        allAppsData = list;
+                        return true;
+                    }
+                }
+            } catch (e) {}
+            allAppsData = [];
+            return false;
         }
 
         function escapeAttr(val) {
@@ -1619,10 +1753,6 @@
             }
         }
 
-        const introScreen = document.getElementById('intro-screen');
-        const loaderFillBar = document.getElementById('loaderFillBar');
-        const loadingPercentText = document.getElementById('loadingPercentText');
-
         window.addEventListener('online', () => {
             updateOnlineStatus();
             fetchAppsFromGitHub();
@@ -1664,48 +1794,39 @@
             }
         });
 
-        function runSmoothIntroLoader(onComplete) {
-            if (introStarted) return;
+        // Reliable loader that always progresses smoothly and never stalls at 0%
+        function startIntroProgressLoop() {
+            if (introStarted || introFinished) return;
             introStarted = true;
 
-            let lastShownPercent = -1;
-            let rafId = null;
-            const startTime = performance.now();
+            const fillEl = document.getElementById('loaderFillBar');
+            const pctEl = document.getElementById('loadingPercentText');
+            const startTime = Date.now();
+            let lastPct = -1;
 
-            function step(now) {
-                const elapsed = now - startTime;
-                const minTimeElapsed = elapsed >= INTRO_DURATION_MS;
-                const canFinish = minTimeElapsed && isDataFetched;
+            const tick = () => {
+                if (introFinished) return;
+                const elapsed = Date.now() - startTime;
+                const minDone = elapsed >= INTRO_DURATION_MS;
+                const canComplete = minDone && isDataFetched;
 
-                const rawRatio = Math.min(1, elapsed / INTRO_DURATION_MS);
-                const progress = canFinish ? 100 : Math.min(99, Math.round(rawRatio * 100));
-                const rounded = Math.min(100, Math.floor(progress));
+                const ratio = Math.min(1, elapsed / INTRO_DURATION_MS);
+                const pct = canComplete ? 100 : Math.min(99, Math.max(1, Math.round(ratio * 99)));
 
-                if (loaderFillBar) loaderFillBar.style.transform = `scaleX(${progress / 100})`;
-
-                if (rounded !== lastShownPercent) {
-                    lastShownPercent = rounded;
-                    if (loadingPercentText) loadingPercentText.innerText = `Loading VSF Studio: ${rounded}%`;
+                if (fillEl) fillEl.style.transform = `scaleX(${pct / 100})`;
+                if (pct !== lastPct) {
+                    lastPct = pct;
+                    if (pctEl) pctEl.innerText = `Loading VSF Studio: ${pct}%`;
                 }
 
-                if (canFinish) {
-                    if (loaderFillBar) loaderFillBar.style.transform = 'scaleX(1)';
-                    if (loadingPercentText) loadingPercentText.innerText = 'Loading VSF Studio: 100%';
-                    if (rafId) cancelAnimationFrame(rafId);
-
-                    if (introScreen) {
-                        introScreen.style.display = 'none';
-                    }
-                    document.body.classList.remove('is-loading');
-                    updateActiveSectionHeroPlayback();
-                    if (typeof onComplete === 'function') onComplete();
-                    return;
+                if (canComplete || elapsed >= 6500) {
+                    clearInterval(intervalId);
+                    finishIntroScreenNow();
                 }
+            };
 
-                rafId = requestAnimationFrame(step);
-            }
-
-            rafId = requestAnimationFrame(step);
+            const intervalId = setInterval(tick, 60);
+            tick();
         }
 
         function resetCategoryFilterForSection(isPremium) {
@@ -1754,10 +1875,11 @@
             }
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
+        function initAppHub() {
             syncSystemTheme();
             initZeroLatencyHeroMedia();
             updateOnlineStatus();
+            startIntroProgressLoop();
 
             const shareInput = document.getElementById('shareLinkInput');
             if (shareInput) shareInput.value = LIVE_DOMAIN_URL;
@@ -1770,28 +1892,30 @@
                 } catch (e) {}
             }
 
-            runSmoothIntroLoader(() => {
-                checkAndScrollToCard();
-            });
-
             fetchAppsFromGitHub(() => {
                 checkAndScrollToCard();
             });
+        }
 
-            document.addEventListener('click', (event) => {
-                const target = event.target;
-                if (!(target instanceof Element)) return;
-                if (!target.closest('.card-top-header')) {
-                    closeAllCardPopupMenus();
-                }
-                if (!target.closest('.header-right-controls')) {
-                    const menu = document.getElementById('dropdownMenu');
-                    if (menu) menu.classList.remove('show');
-                }
-            });
-        });
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAppHub);
+        } else {
+            initAppHub();
+        }
 
         window.addEventListener('hashchange', checkAndScrollToCard);
+
+        document.addEventListener('click', (event) => {
+            const target = event.target;
+            if (!(target instanceof Element)) return;
+            if (!target.closest('.card-top-header')) {
+                closeAllCardPopupMenus();
+            }
+            if (!target.closest('.header-right-controls')) {
+                const menu = document.getElementById('dropdownMenu');
+                if (menu) menu.classList.remove('show');
+            }
+        });
 
         function toggleDropdownMenu(e) {
             if (e) e.stopPropagation();
@@ -1837,6 +1961,49 @@
             return null;
         }
 
+        function fetchSingleSource(url) {
+            const sep = url.indexOf('?') === -1 ? '?' : '&';
+            const bustUrl = `${url}${sep}cb=${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+
+            return new Promise((resolve, reject) => {
+                let settled = false;
+                const timer = setTimeout(() => {
+                    if (!settled) {
+                        settled = true;
+                        reject(new Error('Timeout'));
+                    }
+                }, 4500);
+
+                if (typeof fetch !== 'function') {
+                    clearTimeout(timer);
+                    reject(new Error('No fetch'));
+                    return;
+                }
+
+                fetch(bustUrl)
+                    .then(res => {
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        return res.text();
+                    })
+                    .then(text => {
+                        if (settled) return;
+                        settled = true;
+                        clearTimeout(timer);
+                        const parsed = JSON.parse(text);
+                        const list = normalizeAppsPayload(parsed);
+                        if (!list) throw new Error('Invalid JSON structure');
+                        resolve(list);
+                    })
+                    .catch(err => {
+                        if (!settled) {
+                            settled = true;
+                            clearTimeout(timer);
+                            reject(err);
+                        }
+                    });
+            });
+        }
+
         function fetchAppsFromGitHub(callback) {
             let doneCalled = false;
             const finish = () => {
@@ -1846,58 +2013,27 @@
                 if (typeof callback === 'function') callback();
             };
 
-            if (activeFetchController && typeof activeFetchController.abort === 'function') {
-                try { activeFetchController.abort(); } catch (e) {}
-            }
-
-            let controller = null;
-            let timeoutId = null;
-            if (typeof AbortController !== 'undefined') {
-                controller = new AbortController();
-                activeFetchController = controller;
-                timeoutId = setTimeout(() => {
-                    try { controller.abort(); } catch (e) {}
-                    finish();
-                }, 9000);
-            }
-
-            const fetchOpts = { cache: 'reload' };
-            if (controller) fetchOpts.signal = controller.signal;
-
-            const cacheBustUrl = `${GITHUB_JSON_URL}?cb=${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-
-            fetch(cacheBustUrl, fetchOpts)
-                .then(res => {
-                    if (timeoutId) clearTimeout(timeoutId);
-                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                    return res.text();
-                })
-                .then(text => {
-                    const parsed = JSON.parse(text);
-                    const list = normalizeAppsPayload(parsed);
-                    if (!list) throw new Error("Invalid JSON structure");
-                    allAppsData = list;
-                    saveAppsToCache(allAppsData);
+            const trySourcesSequentially = (index) => {
+                if (index >= DATA_SOURCES.length) {
+                    loadFromCacheOnly();
                     renderAllSections();
                     finish();
-                })
-                .catch(() => {
-                    if (timeoutId) clearTimeout(timeoutId);
-                    try {
-                        const cachedData = localStorage.getItem(CACHE_STORAGE_KEY);
-                        if (cachedData) {
-                            const parsed = JSON.parse(cachedData);
-                            const list = normalizeAppsPayload(parsed);
-                            allAppsData = list || [];
-                        } else {
-                            allAppsData = [];
-                        }
-                    } catch (e) {
-                        allAppsData = [];
-                    }
-                    renderAllSections();
-                    finish();
-                });
+                    return;
+                }
+
+                fetchSingleSource(DATA_SOURCES[index])
+                    .then(list => {
+                        allAppsData = list;
+                        saveAppsToCache(allAppsData);
+                        renderAllSections();
+                        finish();
+                    })
+                    .catch(() => {
+                        trySourcesSequentially(index + 1);
+                    });
+            };
+
+            trySourcesSequentially(0);
         }
 
         function copyTextToClipboard(text, btnElem = null, autoCloseMenus = false) {
