@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ghh<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -24,33 +24,33 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
         :root {
-            --primary-color: #38bdf8;
-            --secondary-color: #7dd3fc;
-            --accent-color: #22d3ee;
-            --gold-color: #f59e0b;
-            --bg-color: #070b14;
-            --card-bg: #0f172a;
-            --surface-2: #162036;
-            --border-color: #243452;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --btn-text: #04101d;
-            --overlay-bg: rgba(7, 11, 20, 0.84);
+            --primary-color: #ffffff;
+            --secondary-color: #d4d4d8;
+            --accent-color: #ffffff;
+            --gold-color: #e5e5e5;
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --surface-2: #1a1a1a;
+            --border-color: #2e2e2e;
+            --text-main: #ffffff;
+            --text-muted: #b3b3b3;
+            --btn-text: #050505;
+            --overlay-bg: rgba(0, 0, 0, 0.78);
         }
 
         body.white-mode {
-            --primary-color: #0284c7;
-            --secondary-color: #0369a1;
-            --accent-color: #0ea5e9;
-            --gold-color: #d97706;
-            --bg-color: #f4f7fb;
-            --card-bg: #ffffff;
-            --surface-2: #e8eef6;
-            --border-color: #cbd5e1;
-            --text-main: #0f172a;
-            --text-muted: #475569;
+            --primary-color: #0a0a0a;
+            --secondary-color: #262626;
+            --accent-color: #000000;
+            --gold-color: #171717;
+            --bg-color: #ffffff;
+            --card-bg: #f5f5f5;
+            --surface-2: #eaeaea;
+            --border-color: #cfcfcf;
+            --text-main: #0a0a0a;
+            --text-muted: #404040;
             --btn-text: #ffffff;
-            --overlay-bg: rgba(244, 247, 251, 0.86);
+            --overlay-bg: rgba(255, 255, 255, 0.82);
         }
 
         /* STRICT ZOOM & OVERFLOW LOCK */
@@ -111,9 +111,9 @@
             top: 0;
             left: 0;
             width: 100%;
-            background: var(--card-bg);
-            color: var(--text-main);
-            border-bottom: 2px solid var(--primary-color);
+            background: #0a0a0a;
+            color: #ffffff;
+            border-bottom: 2px solid #ffffff;
             text-align: center;
             padding: 10px;
             font-weight: 700;
@@ -130,7 +130,7 @@
             width: 100%;
             height: 100%;
             min-height: 100dvh;
-            background: rgba(4, 8, 16, 0.85);
+            background: rgba(0, 0, 0, 0.85);
             backdrop-filter: blur(8px);
             display: none;
             flex-direction: column;
@@ -148,7 +148,7 @@
             width: 100%;
             max-width: 380px;
             text-align: center;
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.2);
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
         }
 
         .download-modal-title {
@@ -216,7 +216,7 @@
             max-height: 35dvh;
             object-fit: contain;
             border-radius: 0px;
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.22);
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.25);
             border: 2px solid var(--primary-color);
             position: relative;
             z-index: 5;
@@ -305,7 +305,7 @@
             object-fit: contain;
             flex-shrink: 0;
             border-radius: 0px;
-            border: 1px solid var(--primary-color);
+            border: 1px solid var(--border-color);
         }
 
         .brand-name {
@@ -325,12 +325,10 @@
 
         .header-right-controls { display: flex; align-items: center; gap: 8px; position: relative; flex-shrink: 0; }
         .header-refresh-btn { background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-main); width: 34px; height: 34px; border-radius: 0px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem; }
-        .header-refresh-btn:hover { border-color: var(--primary-color); }
         .header-refresh-btn.spinning { animation: spinRefresh 0.8s linear infinite; }
         @keyframes spinRefresh { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
         .header-menu-btn { background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-main); width: 34px; height: 34px; border-radius: 0px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; }
-        .header-menu-btn:hover { border-color: var(--primary-color); }
         .header-menu-btn span { display: block; width: 14px; height: 2px; background-color: var(--text-main); border-radius: 0px; }
 
         @media screen and (min-width: 768px) {
@@ -359,7 +357,7 @@
         .share-link-input-group { display: flex; gap: 5px; margin-bottom: 8px; }
         .share-link-input { width: 100%; min-width: 0; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 0px; color: var(--text-main); padding: 6px; font-size: 0.75rem; outline: none; }
         .copy-link-btn { background: var(--primary-color); color: var(--btn-text); border: none; border-radius: 0px; padding: 0 8px; font-weight: 700; cursor: pointer; font-size: 0.75rem; flex-shrink: 0; }
-        #qrcode-container { display: flex; justify-content: center; background: #ffffff; padding: 6px; border-radius: 0px; width: fit-content; margin: 0 auto; border: 1px solid var(--border-color); }
+        #qrcode-container { display: flex; justify-content: center; background: #ffffff; padding: 6px; border-radius: 0px; width: fit-content; margin: 0 auto; border: 1px solid #0a0a0a; }
         #qrcode-container img, #qrcode-container canvas { display: block; max-width: 100%; height: auto !important; }
 
         .page-section { display: none; padding: 12px 10px; max-width: 1440px; margin: 0 auto; width: 100%; }
@@ -491,7 +489,7 @@
             display: none;
             opacity: 1;
             z-index: 2;
-            background: #060a12;
+            background: #000000;
             transform: translate3d(0, 0, 0);
             backface-visibility: hidden;
         }
@@ -519,11 +517,11 @@
             gap: 6px;
             overflow-y: visible;
             pointer-events: none;
-            background: linear-gradient(90deg, var(--overlay-bg) 0%, rgba(7, 11, 20, 0.3) 100%);
+            background: linear-gradient(90deg, var(--overlay-bg) 0%, rgba(0, 0, 0, 0.25) 100%);
         }
 
         body.white-mode .hero-foreground {
-            background: linear-gradient(90deg, var(--overlay-bg) 0%, rgba(244, 247, 251, 0.38) 100%);
+            background: linear-gradient(90deg, var(--overlay-bg) 0%, rgba(255, 255, 255, 0.35) 100%);
         }
 
         .hero-foreground .category-filter-pills,
@@ -553,7 +551,7 @@
             overflow-wrap: anywhere;
         }
 
-        .hero-title span, .hero-title span.gold-text { color: var(--primary-color); text-decoration: underline; text-underline-offset: 4px; }
+        .hero-title span, .hero-title span.gold-text { color: var(--text-main); text-decoration: underline; text-underline-offset: 4px; }
         .hero-title img.hero-logo-icon { height: 24px; width: auto; max-width: 44px; object-fit: contain; border-radius: 0px; vertical-align: middle; border: 1px solid var(--primary-color); }
         @media screen and (min-width: 768px) { .hero-title img.hero-logo-icon { height: 32px; max-width: 60px; } }
 
@@ -593,7 +591,7 @@
             .apk-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px; }
         }
 
-        /* CARDS */
+        /* MONOCHROME CARDS */
         .apk-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -601,7 +599,7 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
             height: auto;
             min-width: 0;
             position: relative;
@@ -609,19 +607,15 @@
             z-index: 1;
         }
 
-        .apk-card:hover {
-            border-color: var(--primary-color);
-        }
-
         .apk-card.premium-card {
             border: 1.5px solid var(--primary-color);
-            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.16);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
             border-radius: 0px; 
         }
 
         .apk-card.highlighted-card {
-            border: 2px solid var(--accent-color);
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.45);
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.45);
         }
 
         /* MEDIA CONTAINER - AUTO ASPECT RATIO BASED ON VIDEO / IMAGE SIZE */
@@ -629,7 +623,7 @@
             position: relative;
             width: 100%;
             height: auto;
-            background: #060a12;
+            background: #000000;
             border-radius: 0px; 
             overflow: hidden;
             z-index: 2;
@@ -643,7 +637,7 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            background: #060a12;
+            background: #000000;
             border-radius: 0px;
         }
 
@@ -662,8 +656,8 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: var(--primary-color);
-            color: var(--btn-text);
+            background: #ffffff;
+            color: #050505;
             width: 40px;
             height: 40px;
             border-radius: 50%;
@@ -673,7 +667,7 @@
             font-size: 1rem;
             cursor: pointer;
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.65);
-            border: 2px solid var(--btn-text);
+            border: 2px solid #050505;
             transition: transform 0.2s ease, background 0.2s ease;
             z-index: 5;
         }
@@ -691,7 +685,7 @@
             position: relative;
             width: 100%;
             height: auto;
-            background: #060a12;
+            background: #000000;
             display: none;
             z-index: 6;
         }
@@ -709,7 +703,7 @@
             width: 100%;
             height: auto;
             object-fit: contain;
-            background: #060a12;
+            background: #000000;
             display: block;
             outline: none;
         }
@@ -718,7 +712,7 @@
         @media screen and (min-width: 768px) { .card-content-area { padding: 16px; } }
         
         .card-top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 4px; position: relative; }
-        .card-category-badge { background: var(--surface-2); color: var(--primary-color); font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 0px; text-transform: uppercase; border: 1px solid var(--border-color); display: inline-flex; align-items: center; gap: 3px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .card-category-badge { background: var(--surface-2); color: var(--text-main); font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 0px; text-transform: uppercase; border: 1px solid var(--border-color); display: inline-flex; align-items: center; gap: 3px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .card-category-badge.gold-badge { background: var(--primary-color); color: var(--btn-text); border: 1px solid var(--primary-color); }
         .badge-logo-img { height: 10px; width: auto; max-width: 20px; object-fit: contain; border-radius: 0px; }
 
@@ -808,8 +802,7 @@
         .card-links-group { display: flex; gap: 6px; width: 100%; margin-top: auto; }
         .download-btn { flex: 1; min-width: 0; text-align: center; font-weight: 700; padding: 7px 5px; border-radius: 0px; text-decoration: none; font-size: 0.75rem; cursor: pointer; background: var(--primary-color); color: var(--btn-text); border: 1px solid var(--primary-color); white-space: nowrap; }
         .download-btn.gold-btn { background: var(--primary-color); color: var(--btn-text); border: 1px solid var(--primary-color); }
-        .video-btn { flex: 1; min-width: 0; text-align: center; font-weight: 700; padding: 7px 5px; border-radius: 0px; text-decoration: none; font-size: 0.75rem; cursor: pointer; background: transparent; color: var(--primary-color); border: 1px solid var(--primary-color); white-space: nowrap; }
-        .video-btn:hover { background: var(--surface-2); }
+        .video-btn { flex: 1; min-width: 0; text-align: center; font-weight: 700; padding: 7px 5px; border-radius: 0px; text-decoration: none; font-size: 0.75rem; cursor: pointer; background: transparent; color: var(--text-main); border: 1px solid var(--primary-color); white-space: nowrap; }
 
         @media screen and (min-width: 768px) {
             .card-links-group { gap: 10px; }
@@ -831,13 +824,12 @@
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
         .form-control { width: 100%; padding: 10px 14px; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 0px; color: var(--text-main); font-size: 0.9rem; outline: none; }
-        .form-control:focus { border-color: var(--primary-color); }
 
         .banner-preview-box {
             width: 100%;
             height: auto;
             min-height: 160px;
-            background: #060a12;
+            background: #000000;
             border: 2px dashed var(--border-color);
             border-radius: 0px;
             display: flex;
@@ -867,12 +859,12 @@
             display: none;
             border-radius: 0px;
         }
-        .banner-placeholder-text { color: var(--text-muted); font-size: 0.85rem; font-weight: 600; text-align: center; padding: 0 10px; }
+        .banner-placeholder-text { color: #a3a3a3; font-size: 0.85rem; font-weight: 600; text-align: center; padding: 0 10px; }
 
         .sliders-container { background: var(--surface-2); border: 1px solid var(--border-color); border-radius: 0px; padding: 12px; margin-top: 10px; }
         .slider-row { margin-bottom: 0; }
         .slider-label-row { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
-        .slider-label-row span.val { color: var(--primary-color); }
+        .slider-label-row span.val { color: var(--text-main); }
         .custom-slider { width: 100%; height: 5px; background: var(--border-color); border-radius: 0px; outline: none; appearance: none; cursor: pointer; }
         .custom-slider::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 0px; background: var(--primary-color); cursor: pointer; }
 
@@ -915,7 +907,7 @@
             <span class="brand-name">VSF Studio</span>
         </div>
         <div class="header-right-controls">
-            <button type="button" class="header-refresh-btn" id="themeToggleBtn" title="Switch Light / Dark Mode" onclick="toggleWhiteBlackMode()">☀️</button>
+            <button type="button" class="header-refresh-btn" id="themeToggleBtn" title="Switch White / Black Mode" onclick="toggleWhiteBlackMode()">☀️</button>
             <button type="button" class="header-refresh-btn" id="refreshServerBtn" title="Refresh Live Data" onclick="refreshFromServer()">🔄</button>
             <button type="button" class="header-menu-btn" id="menuToggleBtn" aria-label="Toggle Menu" onclick="toggleDropdownMenu(event)"><span></span><span></span><span></span></button>
             <div class="dropdown-menu-box" id="dropdownMenu" onclick="event.stopPropagation()">
@@ -996,11 +988,11 @@
         <div id="section-admin-panel" class="page-section">
             <h1 class="admin-panel-title" id="adminPanelTitleText">Cloud Admin Console</h1>
             <div class="target-mode-indicator" id="targetModeIndicator">📍 Target Upload: HOME SECTION</div>
-            <p style="color: var(--text-muted); margin-bottom: 16px; font-size: 0.9rem;" id="adminPanelSubText">Token stays in memory for this session only (not saved in localStorage).</p>
+            <p style="color: var(--text-muted); margin-bottom: 16px; font-size: 0.9rem;" id="adminPanelSubText">Direct Live Auto-Sync to GitHub Repository.</p>
             
             <div class="form-group" style="border: 1px dashed var(--primary-color); padding: 12px; border-radius: 0px; background: var(--surface-2);">
-                <label for="githubTokenInput">🔑 GitHub Personal Access Token (Session Only):</label>
-                <input type="password" id="githubTokenInput" class="form-control" placeholder="github_pat_..." autocomplete="off" oninput="saveGithubToken(this.value)">
+                <label for="githubTokenInput">🔑 GitHub Personal Access Token (PAT):</label>
+                <input type="password" id="githubTokenInput" class="form-control" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" onchange="saveGithubToken(this.value)">
             </div>
 
             <div class="form-group">
@@ -1076,19 +1068,15 @@
     </div>
 
     <script>
-        const REPO_OWNER = "VSFStudioOfficial";
+        const REPO_OWNER = "vsfstudioofficial";
         const REPO_NAME = "Viktor-Studio-flash-";
         const FILE_PATH = "apps.json";
         const GITHUB_JSON_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${FILE_PATH}`;
         const GITHUB_API_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`;
         const LIVE_DOMAIN_URL = "https://vsfstudioofficial.github.io/Viktor-Studio-flash-/";
+        const CACHE_STORAGE_KEY = "VSF_CACHED_APPS";
         const THEME_STORAGE_KEY = "VSF_THEME_MODE";
-
-        // Purana sensitive token/cache localStorage se saaf karein
-        localStorage.removeItem("VSF_GITHUB_TOKEN");
-        localStorage.removeItem("VSF_CACHED_APPS");
-
-        let sessionGithubToken = "";
+        
         let currentFileSHA = "";
         let allAppsData = [];
         let tempImageBase64 = "";
@@ -1122,6 +1110,21 @@
             if (btn) btn.innerText = isWhite ? '🌙' : '☀️';
         }
 
+        function saveAppsToCache(dataArray) {
+            try {
+                localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(dataArray));
+            } catch (e) {
+                try {
+                    const lightweight = dataArray.map(item => ({
+                        ...item,
+                        banner: (typeof item.banner === "string" && item.banner.startsWith("data:")) ? "aass.jpg" : item.banner,
+                        previewVideo: ""
+                    }));
+                    localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(lightweight));
+                } catch (err) {}
+            }
+        }
+
         function escapeAttr(val) {
             return String(val || "")
                 .replace(/&/g, "&amp;")
@@ -1131,13 +1134,10 @@
                 .replace(/>/g, "&gt;");
         }
 
-        function sanitizeUrl(url, allowDataPrefix = "") {
+        function sanitizeUrl(url) {
             const trimmed = String(url || "").trim();
             if (!trimmed || trimmed === "#") return "#";
             if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(trimmed)) {
-                return trimmed;
-            }
-            if (allowDataPrefix && trimmed.startsWith(allowDataPrefix)) {
                 return trimmed;
             }
             return "#";
@@ -1377,10 +1377,21 @@
             initZeroLatencyHeroMedia();
             updateOnlineStatus();
             document.getElementById('shareLinkInput').value = LIVE_DOMAIN_URL;
+            
+            const savedToken = localStorage.getItem('VSF_GITHUB_TOKEN');
+            if(savedToken) document.getElementById('githubTokenInput').value = savedToken;
 
             const qrContainer = document.getElementById('qrcode-container');
             qrContainer.innerHTML = "";
             new QRCode(qrContainer, { text: LIVE_DOMAIN_URL, width: 100, height: 100 });
+
+            const cachedData = localStorage.getItem(CACHE_STORAGE_KEY);
+            if (cachedData) {
+                try {
+                    allAppsData = JSON.parse(cachedData);
+                    renderAllSections();
+                } catch(e) {}
+            }
 
             runSmoothIntroLoader();
             
@@ -1397,19 +1408,7 @@
 
         window.addEventListener('hashchange', checkAndScrollToCard);
 
-        function saveGithubToken(val) {
-            sessionGithubToken = String(val || "").trim();
-            if (sessionGithubToken) {
-                fetchGitHubSHA();
-            }
-        }
-
-        function getActiveGithubToken() {
-            const inputEl = document.getElementById('githubTokenInput');
-            const typed = inputEl ? inputEl.value.trim() : "";
-            if (typed) sessionGithubToken = typed;
-            return sessionGithubToken;
-        }
+        function saveGithubToken(val) { localStorage.setItem('VSF_GITHUB_TOKEN', val.trim()); }
 
         function toggleDropdownMenu(e) {
             if(e) e.stopPropagation();
@@ -1467,6 +1466,7 @@
             })
             .then(data => {
                 allAppsData = Array.isArray(data) ? data : (data.apps || []);
+                saveAppsToCache(allAppsData);
                 renderAllSections();
 
                 isDataFetched = true;
@@ -1484,13 +1484,19 @@
                     const content = unpackUnicodeBase64(data.content);
                     const jsonParsed = JSON.parse(content);
                     allAppsData = Array.isArray(jsonParsed) ? jsonParsed : (jsonParsed.apps || []);
+                    saveAppsToCache(allAppsData);
                     renderAllSections();
 
                     isDataFetched = true;
                     if(callback) callback();
                 })
                 .catch(() => { 
-                    allAppsData = [];
+                    const cachedData = localStorage.getItem(CACHE_STORAGE_KEY);
+                    if (cachedData) {
+                        try { allAppsData = JSON.parse(cachedData); } catch(e) { allAppsData = []; }
+                    } else {
+                        allAppsData = [];
+                    }
                     renderAllSections();
                     isDataFetched = true;
                     if(callback) callback(); 
@@ -1499,16 +1505,14 @@
         }
 
         function fetchGitHubSHA() {
-            const token = getActiveGithubToken();
-            const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
-            fetch(GITHUB_API_URL + "?t=" + Date.now(), { headers })
+            fetch(GITHUB_API_URL + "?t=" + Date.now())
             .then(res => res.ok ? res.json() : null)
             .then(data => { if(data && data.sha) currentFileSHA = data.sha; })
             .catch(e => {});
         }
 
         async function addAppAndPushToGitHubAPI() {
-            const token = getActiveGithubToken();
+            const token = document.getElementById('githubTokenInput').value.trim();
             if(!token) { alert("⚠️ Enter your GitHub Personal Access Token first!"); return; }
 
             const category = document.getElementById('appVariantSelect').value;
@@ -1528,7 +1532,6 @@
 
             const zoomVal = (document.getElementById('photoSlider2').value / 100);
             const isPremiumFlag = (currentActiveSectionContext === 'premium');
-            const previousData = [...allAppsData];
 
             await new Promise(resolve => setTimeout(resolve, 50));
 
@@ -1549,8 +1552,7 @@
                 });
             } else {
                 allAppsData.unshift({
-                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-                    category, name, desc,
+                    id: Date.now(), category, name, desc,
                     banner: tempImageBase64 || "aass.jpg",
                     previewVideo: tempVideoBase64 || "",
                     pos: "center center", zoom: zoomVal,
@@ -1558,6 +1560,8 @@
                     isPremium: isPremiumFlag
                 });
             }
+
+            saveAppsToCache(allAppsData);
 
             progressLine.style.width = "60%";
             const packedJSONString = JSON.stringify({ apps: allAppsData }, null, 2);
@@ -1619,14 +1623,10 @@
                         switchSection(isPremiumFlag ? 'premium' : 'home');
                         renderAllSections();
                     } else {
-                        allAppsData = previousData;
-                        renderAllSections();
                         const err = await putRes.json();
                         alert("❌ Sync Failed: " + (err.message || "Check Token Permission"));
                     }
                 } catch (err) { 
-                    allAppsData = previousData;
-                    renderAllSections();
                     alert("❌ Network Error during sync!"); 
                 } finally {
                     btn.innerText = "⚡ Pack Data & Direct Sync To GitHub Live";
@@ -1637,92 +1637,85 @@
         }
 
         function editApp(appId) {
-            const token = getActiveGithubToken();
-            if (!token) {
+            const pwd = prompt("Enter Master Password to Edit App:");
+            if (pwd === "109888977VMJ") {
+                const appToEdit = allAppsData.find(app => String(app.id) === String(appId));
+                if (!appToEdit) { alert("App not found!"); return; }
+
+                editingAppId = appToEdit.id;
+                currentActiveSectionContext = isPremiumApp(appToEdit) ? 'premium' : 'home';
+
+                document.getElementById('appVariantSelect').value = appToEdit.category || 'music';
+                document.getElementById('appNameInput').value = appToEdit.name || '';
+                document.getElementById('appDescInput').value = appToEdit.desc || '';
+                document.getElementById('gdriveLinkInput').value = appToEdit.link || '';
+                document.getElementById('videoLinkInput').value = appToEdit.videoLink || '';
+
+                if (appToEdit.banner) {
+                    tempImageBase64 = appToEdit.banner;
+                    const img = document.getElementById('bannerImgTag');
+                    img.src = tempImageBase64;
+                    img.style.display = 'block';
+                    
+                    const zVal = appToEdit.zoom ? Math.min(250, Math.max(50, Math.round(appToEdit.zoom * 100))) : 100;
+                    document.getElementById('photoSlider2').value = zVal;
+                    document.getElementById('valSlider2').innerText = zVal + '%';
+                    applyImageTransform();
+                }
+
+                if (appToEdit.previewVideo) {
+                    tempVideoBase64 = appToEdit.previewVideo;
+                    const vid = document.getElementById('bannerVideoTag');
+                    vid.src = tempVideoBase64;
+                    vid.style.display = 'block';
+                    syncVideoAspectRatio(vid);
+                    document.getElementById('videoPlaceholderText').style.display = 'none';
+                }
+
                 switchSection('admin');
-                alert("⚠️ Enter your GitHub Personal Access Token first to edit apps.");
-                return;
-            }
-            const appToEdit = allAppsData.find(app => String(app.id) === String(appId));
-            if (!appToEdit) { alert("App not found!"); return; }
-
-            editingAppId = appToEdit.id;
-            currentActiveSectionContext = isPremiumApp(appToEdit) ? 'premium' : 'home';
-
-            document.getElementById('appVariantSelect').value = appToEdit.category || 'music';
-            document.getElementById('appNameInput').value = appToEdit.name || '';
-            document.getElementById('appDescInput').value = appToEdit.desc || '';
-            document.getElementById('gdriveLinkInput').value = appToEdit.link || '';
-            document.getElementById('videoLinkInput').value = appToEdit.videoLink || '';
-
-            if (appToEdit.banner) {
-                tempImageBase64 = appToEdit.banner;
-                const img = document.getElementById('bannerImgTag');
-                img.src = tempImageBase64;
-                img.style.display = 'block';
-                
-                const zVal = appToEdit.zoom ? Math.min(250, Math.max(50, Math.round(appToEdit.zoom * 100))) : 100;
-                document.getElementById('photoSlider2').value = zVal;
-                document.getElementById('valSlider2').innerText = zVal + '%';
-                applyImageTransform();
-            }
-
-            if (appToEdit.previewVideo) {
-                tempVideoBase64 = appToEdit.previewVideo;
-                const vid = document.getElementById('bannerVideoTag');
-                vid.src = tempVideoBase64;
-                vid.style.display = 'block';
-                syncVideoAspectRatio(vid);
-                document.getElementById('videoPlaceholderText').style.display = 'none';
-            }
-
-            switchSection('admin');
-            document.getElementById('adminPanelTitleText').innerText = `Edit App: ${appToEdit.name}`;
-            document.getElementById('btnSyncGithub').innerText = "⚡ Update & Sync Changes Live";
+                document.getElementById('adminPanelTitleText').innerText = `Edit App: ${appToEdit.name}`;
+                document.getElementById('btnSyncGithub').innerText = "⚡ Update & Sync Changes Live";
+            } else if (pwd !== null) { alert("Incorrect Password!"); }
         }
 
         async function deleteApp(appId) {
-            const token = getActiveGithubToken();
-            if(!token) { alert("⚠️ Enter your GitHub Token in Admin Panel first!"); return; }
+            const pwd = prompt("Enter Master Password to Delete:");
+            if (pwd === "109888977VMJ") {
+                const token = document.getElementById('githubTokenInput').value.trim();
+                if(!token) { alert("⚠️ Enter your GitHub Token in Admin Panel first!"); return; }
 
-            const previousApps = [...allAppsData];
-            allAppsData = allAppsData.filter(app => String(app.id) !== String(appId));
+                allAppsData = allAppsData.filter(app => String(app.id) !== String(appId));
+                saveAppsToCache(allAppsData);
 
-            const packedJSONString = JSON.stringify({ apps: allAppsData }, null, 2);
-            const encodedContent = packUnicodeBase64(packedJSONString);
+                const packedJSONString = JSON.stringify({ apps: allAppsData }, null, 2);
+                const encodedContent = packUnicodeBase64(packedJSONString);
 
-            try {
-                let fileSHA = currentFileSHA;
-                if (!fileSHA) {
-                    const getFileRes = await fetch(GITHUB_API_URL + "?t=" + Date.now(), { headers: { 'Authorization': `Bearer ${token}` } });
-                    if(getFileRes.ok) {
-                        const getFileData = await getFileRes.json();
-                        fileSHA = getFileData.sha;
+                try {
+                    let fileSHA = currentFileSHA;
+                    if (!fileSHA) {
+                        const getFileRes = await fetch(GITHUB_API_URL + "?t=" + Date.now(), { headers: { 'Authorization': `Bearer ${token}` } });
+                        if(getFileRes.ok) {
+                            const getFileData = await getFileRes.json();
+                            fileSHA = getFileData.sha;
+                        }
                     }
-                }
 
-                const putRes = await fetch(GITHUB_API_URL, {
-                    method: 'PUT',
-                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: `Delete app ID: ${appId}`, content: encodedContent, sha: fileSHA })
-                });
+                    const putRes = await fetch(GITHUB_API_URL, {
+                        method: 'PUT',
+                        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: `Delete app ID: ${appId}`, content: encodedContent, sha: fileSHA })
+                    });
 
-                if(putRes.ok) {
-                    const resData = await putRes.json();
-                    if(resData.content && resData.content.sha) currentFileSHA = resData.content.sha;
-                    renderAllSections();
-                    alert("App deleted and synced live on GitHub!");
-                } else { 
-                    allAppsData = previousApps;
-                    renderAllSections();
-                    const errData = await putRes.json();
-                    alert("Delete Sync Failed: " + (errData.message || "Unknown error")); 
-                }
-            } catch(e) {
-                allAppsData = previousApps;
-                renderAllSections();
-                alert("Network Error during deletion: " + e.message);
-            }
+                    if(putRes.ok) {
+                        renderAllSections();
+                        alert("App deleted and synced live on GitHub!");
+                        fetchAppsFromGitHub();
+                    } else { 
+                        const errData = await putRes.json();
+                        alert("Delete Sync Failed: " + (errData.message || "Unknown error")); 
+                    }
+                } catch(e) { alert("Network Error during deletion: " + e.message); }
+            } else if (pwd !== null) { alert("Incorrect Password!"); }
         }
 
         function copyDirectCardLink(appId) {
@@ -1912,13 +1905,13 @@
             const safeAppName = escapeAttr(app.name || "");
             const safeDesc = escapeAttr(app.desc || "");
             const safeCategory = escapeAttr(app.category || "");
-            const safeBanner = escapeAttr(sanitizeUrl(app.banner, "data:image/") !== "#" ? app.banner : "aass.jpg");
-            const safePreviewVideo = escapeAttr(sanitizeUrl(app.previewVideo, "data:video/"));
+            const safeBanner = escapeAttr(sanitizeUrl(app.banner) !== "#" || String(app.banner || "").startsWith("data:image/") ? app.banner : "aass.jpg");
+            const safePreviewVideo = escapeAttr(app.previewVideo || "");
             const safeLink = escapeAttr(sanitizeUrl(app.link));
             const smartVideoLink = sanitizeUrl(app.videoLink);
             const safeWatchHref = escapeAttr(smartVideoLink);
 
-            const hasVideo = safePreviewVideo !== "#";
+            let hasVideo = Boolean(app.previewVideo && String(app.previewVideo).trim() !== "");
             let videoOverlayHTML = "";
 
             if (hasVideo) {
@@ -2061,22 +2054,27 @@
 
             logoPressTimer10s = setTimeout(() => {
                 clearLogoHoldTimers();
-                editingAppId = null;
-                document.getElementById('adminPanelTitleText').innerText = "Cloud Admin Console";
-                document.getElementById('appNameInput').value = "";
-                document.getElementById('appDescInput').value = "";
-                document.getElementById('gdriveLinkInput').value = "";
-                document.getElementById('videoLinkInput').value = "";
-                document.getElementById('bannerImgTag').style.display = 'none';
-                document.getElementById('bannerImgTag').style.transform = 'scale(1)';
-                document.getElementById('bannerVideoTag').style.display = 'none';
-                document.getElementById('videoPlaceholderText').style.display = 'block';
-                tempImageBase64 = ""; tempVideoBase64 = "";
-                
-                document.getElementById('photoSlider2').value = 100;
-                document.getElementById('valSlider2').innerText = '100%';
+                const pwd = prompt("Enter Master Administrator Password:");
+                if (pwd === "109888977VMJ") {
+                    editingAppId = null;
+                    document.getElementById('adminPanelTitleText').innerText = "Cloud Admin Console";
+                    document.getElementById('appNameInput').value = "";
+                    document.getElementById('appDescInput').value = "";
+                    document.getElementById('gdriveLinkInput').value = "";
+                    document.getElementById('videoLinkInput').value = "";
+                    document.getElementById('bannerImgTag').style.display = 'none';
+                    document.getElementById('bannerImgTag').style.transform = 'scale(1)';
+                    document.getElementById('bannerVideoTag').style.display = 'none';
+                    document.getElementById('videoPlaceholderText').style.display = 'block';
+                    tempImageBase64 = ""; tempVideoBase64 = "";
+                    
+                    document.getElementById('photoSlider2').value = 100;
+                    document.getElementById('valSlider2').innerText = '100%';
 
-                switchSection('admin');
+                    switchSection('admin');
+                } else if (pwd !== null) { 
+                    alert("Incorrect Password!"); 
+                }
             }, 10000);
         }
 
@@ -2155,4 +2153,4 @@
         }
     </script>
 </body>
-</html>
+</html>️
