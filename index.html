@@ -82,7 +82,6 @@
             }
         }
 
-        /* Compact header in short landscape viewports */
         @media screen and (orientation: landscape) and (max-height: 480px) {
             :root {
                 --header-height: 50px;
@@ -763,8 +762,8 @@
             left: 0;
             right: 0;
             bottom: 0;
-            height: 48%;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.34), transparent);
+            height: 44%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.28), transparent);
             z-index: 2;
             pointer-events: none;
         }
@@ -1365,7 +1364,7 @@
         <div class="hub-container">
             <section class="hero-banner-section" aria-label="Hero Banner">
                 <div class="hero-media-bg">
-                    <video class="dskp-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" disablePictureInPicture>
+                    <video class="dskp-video" src="DSKP.mp4" poster="aass.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture>
                         <source src="DSKP.mp4" type="video/mp4">
                     </video>
                     <img src="aass.jpg" alt="" class="hero-fallback-img" onerror="this.classList.add('broken-img');this.style.display='none';">
@@ -1696,24 +1695,25 @@
                 return;
             }
 
+            if (vid.dataset.failed === '1') {
+                activateHeroFallbackImage(banner);
+                return;
+            }
+
             vid.muted = true;
             vid.defaultMuted = true;
             vid.playsInline = true;
+            vid.loop = true;
 
             try {
-                const p = vid.play();
-                if (p && typeof p.then === 'function') {
-                    p.then(() => {
-                        syncHeroBannerRatio(banner);
-                    }).catch(() => {
-                        if (vid.readyState === 0 || vid.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
-                            activateHeroFallbackImage(banner);
-                        }
-                    });
+                if (vid.paused) {
+                    const p = vid.play();
+                    if (p && typeof p.catch === 'function') {
+                        p.catch(() => {});
+                    }
                 }
-            } catch (e) {
-                activateHeroFallbackImage(banner);
-            }
+            } catch (e) {}
+            syncHeroBannerRatio(banner);
         }
 
         function initZeroLatencyHeroMedia() {
@@ -1741,12 +1741,16 @@
                 vid.loop = true;
 
                 const onVideoReady = () => {
+                    vid.dataset.failed = '0';
                     const mediaBox = vid.closest('.hero-media-bg');
                     if (mediaBox) mediaBox.classList.remove('use-fallback');
                     tryPlayHeroVideo();
                 };
 
-                const onVideoFailed = () => activateHeroFallbackImage(banner);
+                const onVideoFailed = () => {
+                    vid.dataset.failed = '1';
+                    activateHeroFallbackImage(banner);
+                };
 
                 vid.addEventListener('loadedmetadata', onVideoReady, { passive: true });
                 vid.addEventListener('loadeddata', onVideoReady, { passive: true });
@@ -1756,14 +1760,18 @@
 
                 if (srcTag) srcTag.addEventListener('error', onVideoFailed, { passive: true });
 
-                try { vid.load(); } catch (e) { onVideoFailed(); }
+                try {
+                    vid.load();
+                    tryPlayHeroVideo();
+                } catch (e) {}
             }
 
             if (!document.body.dataset.heroGlobalBound) {
                 document.body.dataset.heroGlobalBound = '1';
                 const unlockHeroOnGesture = () => tryPlayHeroVideo();
-                document.addEventListener('touchstart', unlockHeroOnGesture, { once: true, passive: true });
-                document.addEventListener('click', unlockHeroOnGesture, { once: true, passive: true });
+                document.addEventListener('touchstart', unlockHeroOnGesture, { passive: true });
+                document.addEventListener('pointerdown', unlockHeroOnGesture, { passive: true });
+                document.addEventListener('click', unlockHeroOnGesture, { passive: true });
                 document.addEventListener('visibilitychange', () => {
                     if (!document.hidden) {
                         if (manualThemeOverride === null) syncSystemTheme();
@@ -1895,26 +1903,44 @@
         function checkAndScrollToCard() {
             if (!window.location.hash) return;
             const rawHash = window.location.hash.substring(1);
-            const targetCardId = rawHash.replace(/[^a-zA-Z0-9_-]/g, '');
-            if (!targetCardId) return;
+            const cleanHash = rawHash.replace(/[^a-zA-Z0-9_-]/g, '');
+            if (!cleanHash) return;
+
+            const candidateIds = cleanHash.startsWith('app-')
+                ? [cleanHash, cleanHash.slice(4)]
+                : [`app-${cleanHash}`, cleanHash];
 
             pauseAllCardVideos();
 
-            let targetElem = document.getElementById(targetCardId);
-            if (!targetElem && activeCategory !== 'all') {
+            let targetElem = null;
+            for (const cand of candidateIds) {
+                if (!cand) continue;
+                targetElem = document.getElementById(cand);
+                if (targetElem) break;
+            }
+
+            if (!targetElem && (activeCategory !== 'all' || activeSearchQuery.trim() !== '')) {
+                activeSearchQuery = '';
+                const inp = document.getElementById('heroSearchInput');
+                if (inp) inp.value = '';
                 resetCategoryFilter();
-                targetElem = document.getElementById(targetCardId);
+                for (const cand of candidateIds) {
+                    if (!cand) continue;
+                    targetElem = document.getElementById(cand);
+                    if (targetElem) break;
+                }
             }
 
             if (targetElem) {
+                const el = targetElem;
                 requestAnimationFrame(() => {
                     try {
-                        targetElem.scrollIntoView({ behavior: 'auto', block: 'center' });
+                        el.scrollIntoView({ behavior: 'auto', block: 'center' });
                     } catch (e) {
-                        targetElem.scrollIntoView();
+                        el.scrollIntoView();
                     }
                     document.querySelectorAll('.apk-card').forEach(c => c.classList.remove('highlighted-card'));
-                    targetElem.classList.add('highlighted-card');
+                    el.classList.add('highlighted-card');
                 });
             }
         }
@@ -2018,11 +2044,10 @@
         function matchesSearch(app, query) {
             const q = String(query || '').toLowerCase().trim();
             if (!q) return true;
-            return (
-                (app.name && String(app.name).toLowerCase().includes(q)) ||
-                (app.desc && String(app.desc).toLowerCase().includes(q)) ||
-                (app.category && String(app.category).toLowerCase().includes(q))
-            );
+            const name = String((app && app.name) || '').toLowerCase();
+            const desc = String((app && app.desc) || '').toLowerCase();
+            const cat = String((app && app.category) || '').toLowerCase();
+            return name.includes(q) || desc.includes(q) || cat.includes(q);
         }
 
         function isValidAppEntry(item) {
@@ -2339,7 +2364,7 @@
                 videoOverlayHTML = `
                     <button type="button" class="card-play-overlay-btn" data-action="play-video" data-app-id="${safeId}" title="Play Video Preview" aria-label="Play Video Preview">Play</button>
                     <div class="card-video-player-box">
-                        <video class="card-preview-video-tag" data-src="${safePreviewVideo}" controls playsinline preload="none"></video>
+                        <video class="card-preview-video-tag" poster="${safeBanner}" data-src="${safePreviewVideo}" controls playsinline preload="metadata"></video>
                     </div>
                 `;
             }
@@ -2450,7 +2475,7 @@
         }
 
         function filterCategory(cat, btn) {
-            activeCategory = String(cat || 'all').toLowerCase();
+            activeCategory = String(cat || 'all').toLowerCase().trim();
             document.querySelectorAll('#pills-container .filter-pill').forEach(p => p.classList.remove('active'));
             if (btn) btn.classList.add('active');
             renderFilteredCards();
