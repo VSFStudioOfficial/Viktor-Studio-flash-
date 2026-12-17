@@ -218,7 +218,7 @@
         .header-download-fill {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #1d4ed8, #38bdf8, #fb923c);
+            background: linear-gradient(90deg, #1d4ed8, #7dd3fc, #fb923c);
             transition: width 0.08s linear;
         }
 
@@ -228,7 +228,7 @@
             width: 100%;
             height: 100vh;
             height: 100dvh;
-            background-color: #04070e;
+            background-color: #040812;
             color: #f4f4f5;
             display: flex;
             flex-direction: column;
@@ -245,9 +245,9 @@
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(circle at 22% 28%, rgba(37, 99, 235, 0.26), transparent 54%),
-                radial-gradient(circle at 78% 72%, rgba(56, 189, 248, 0.20), transparent 56%),
-                radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.14), transparent 68%);
+                radial-gradient(circle at 24% 28%, rgba(125, 211, 252, 0.22), transparent 55%),
+                radial-gradient(circle at 76% 70%, rgba(56, 189, 248, 0.20), transparent 56%),
+                radial-gradient(circle at 50% 50%, rgba(186, 230, 253, 0.12), transparent 68%);
             animation: introSmokeLight 6s ease-in-out infinite alternate;
             pointer-events: none;
             z-index: 0;
@@ -288,8 +288,8 @@
 
         .obsidian-arena {
             position: relative;
-            width: 156px;
-            height: 156px;
+            width: 164px;
+            height: 164px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -298,36 +298,104 @@
             margin-bottom: 12px;
             flex-shrink: 0;
             contain: strict;
+            border-radius: 14px;
         }
 
         @media screen and (orientation: landscape) and (max-height: 500px) {
             .obsidian-arena {
-                width: 104px;
-                height: 104px;
+                width: 108px;
+                height: 108px;
                 margin-bottom: 6px;
             }
         }
 
         .obsidian-ring-pulse {
             position: absolute;
-            width: 108px;
-            height: 108px;
-            border: 1px dashed rgba(56, 189, 248, 0.6);
+            width: 116px;
+            height: 116px;
+            border: 1px dashed rgba(125, 211, 252, 0.72);
             border-radius: 50%;
-            animation: ringOrbitSmooth 2.8s linear infinite;
+            animation: ringOrbitSmooth 3s linear infinite;
             pointer-events: none;
         }
 
         @keyframes ringOrbitSmooth {
-            0% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.88, 0.88, 1); }
-            50% { transform: translate3d(0, 0, 0) rotate(180deg) scale3d(1.12, 1.12, 1); }
-            100% { transform: translate3d(0, 0, 0) rotate(360deg) scale3d(0.88, 0.88, 1); }
+            0% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.9, 0.9, 1); }
+            50% { transform: translate3d(0, 0, 0) rotate(180deg) scale3d(1.1, 1.1, 1); }
+            100% { transform: translate3d(0, 0, 0) rotate(360deg) scale3d(0.9, 0.9, 1); }
+        }
+
+        /* Light-blue moving square frame & floating boxes */
+        .sky-square-orbit {
+            position: absolute;
+            width: 132px;
+            height: 132px;
+            pointer-events: none;
+            animation: skyFrameOrbit 4.2s linear infinite;
+        }
+
+        .sky-square-frame {
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(186, 230, 253, 0.45);
+            border-radius: 4px;
+            box-shadow: 0 0 12px rgba(125, 211, 252, 0.18);
+        }
+
+        .sky-moving-box {
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            background: rgba(125, 211, 252, 0.22);
+            border: 1.5px solid #bae6fd;
+            border-radius: 2px;
+            box-shadow: 0 0 8px rgba(125, 211, 252, 0.65);
+        }
+
+        .sky-moving-box.b1 { top: 0; left: 50%; transform: translateX(-50%); animation: boxPulseA 1.6s ease-in-out infinite; }
+        .sky-moving-box.b2 { bottom: 0; left: 50%; transform: translateX(-50%); animation: boxPulseA 1.6s ease-in-out 0.8s infinite; }
+        .sky-moving-box.b3 { left: 0; top: 50%; transform: translateY(-50%); animation: boxPulseB 1.6s ease-in-out 0.4s infinite; }
+        .sky-moving-box.b4 { right: 0; top: 50%; transform: translateY(-50%); animation: boxPulseB 1.6s ease-in-out 1.2s infinite; }
+
+        .sky-roaming-square {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: rgba(186, 230, 253, 0.16);
+            border: 1.5px solid #7dd3fc;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 3;
+            animation: squareGlidePath 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        }
+
+        @keyframes skyFrameOrbit {
+            0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+            100% { transform: translate3d(0, 0, 0) rotate(360deg); }
+        }
+
+        @keyframes boxPulseA {
+            0%, 100% { scale: 0.85; opacity: 0.65; }
+            50% { scale: 1.25; opacity: 1; }
+        }
+
+        @keyframes boxPulseB {
+            0%, 100% { scale: 1.15; opacity: 0.7; }
+            50% { scale: 0.8; opacity: 1; }
+        }
+
+        @keyframes squareGlidePath {
+            0%   { transform: translate3d(-44px, -44px, 0) rotate(0deg); }
+            25%  { transform: translate3d(44px, -44px, 0) rotate(90deg); }
+            50%  { transform: translate3d(44px, 44px, 0) rotate(180deg); }
+            75%  { transform: translate3d(-44px, 44px, 0) rotate(270deg); }
+            100% { transform: translate3d(-44px, -44px, 0) rotate(360deg); }
         }
 
         .obsidian-blade-track {
             position: absolute;
-            width: 120px;
-            height: 120px;
+            width: 112px;
+            height: 112px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -335,136 +403,142 @@
         }
 
         .obsidian-blade-track.track-outer {
-            animation: bladeSpinCW 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+            animation: bladeSpinCW 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
         }
 
         .obsidian-blade-track.track-inner {
-            width: 94px;
-            height: 94px;
-            animation: bladeSpinCCW 1.15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+            width: 88px;
+            height: 88px;
+            animation: bladeSpinCCW 1.3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
         }
 
         .black-blade-bar {
             position: absolute;
             top: 0;
-            width: 26px;
-            height: 8px;
-            background: #03060e;
-            border: 1px solid rgba(56, 189, 248, 0.85);
+            width: 24px;
+            height: 7px;
+            background: #071326;
+            border: 1px solid rgba(125, 211, 252, 0.88);
         }
 
         .black-blade-bar.bottom-bar {
             top: auto;
             bottom: 0;
-            border-color: rgba(56, 189, 248, 0.88);
+            border-color: rgba(186, 230, 253, 0.9);
         }
 
         .obsidian-shard {
             position: absolute;
-            width: 20px;
-            height: 20px;
-            background: #03060e;
-            border: 1.5px solid rgba(56, 189, 248, 0.5);
+            width: 18px;
+            height: 18px;
+            background: #061020;
+            border: 1.5px solid rgba(125, 211, 252, 0.65);
+            border-radius: 2px;
         }
 
-        .obsidian-shard.s-tl { top: 12px; left: 12px; animation: shardSnapTL 1.25s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-        .obsidian-shard.s-tr { top: 12px; right: 12px; animation: shardSnapTR 1.25s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-        .obsidian-shard.s-bl { bottom: 12px; left: 12px; animation: shardSnapBL 1.25s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-        .obsidian-shard.s-br { bottom: 12px; right: 12px; animation: shardSnapBR 1.25s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+        .obsidian-shard.s-tl { top: 14px; left: 14px; animation: shardSnapTL 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+        .obsidian-shard.s-tr { top: 14px; right: 14px; animation: shardSnapTR 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+        .obsidian-shard.s-bl { bottom: 14px; left: 14px; animation: shardSnapBL 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+        .obsidian-shard.s-br { bottom: 14px; right: 14px; animation: shardSnapBR 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
 
         .obsidian-core-box {
             position: relative;
             z-index: 4;
-            width: 52px;
-            height: 52px;
-            background: #03060e;
-            border: 2px solid #38bdf8;
+            width: 50px;
+            height: 50px;
+            background: #061326;
+            border: 2px solid #7dd3fc;
+            border-radius: 4px;
+            box-shadow: 0 0 16px rgba(125, 211, 252, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
-            animation: centerSquareBreath 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+            animation: centerSquareBreath 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
         }
 
         .obsidian-core-inner {
             width: 22px;
             height: 22px;
-            background: #071124;
-            border: 1.5px solid #fb923c;
+            background: #0c2240;
+            border: 1.5px solid #bae6fd;
+            border-radius: 2px;
             display: flex;
             align-items: center;
             justify-content: center;
-            animation: innerSquareCounterPulse 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+            animation: innerSquareCounterPulse 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
         }
 
         .obsidian-center-dot {
             width: 8px;
             height: 8px;
-            background: #ffffff;
+            background: #e0f2fe;
+            border-radius: 1px;
             flex-shrink: 0;
-            animation: centerDotScale 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+            animation: centerDotScale 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
         }
 
         @keyframes centerSquareBreath {
-            0%, 100% { transform: translate3d(0, 0, 0) scale3d(0.8, 0.8, 1) rotate(0deg); border-color: #38bdf8; }
-            50% { transform: translate3d(0, 0, 0) scale3d(1.18, 1.18, 1) rotate(45deg); border-color: #60a5fa; }
+            0%, 100% { transform: translate3d(0, 0, 0) scale3d(0.84, 0.84, 1) rotate(0deg); border-color: #7dd3fc; }
+            50% { transform: translate3d(0, 0, 0) scale3d(1.14, 1.14, 1) rotate(45deg); border-color: #bae6fd; }
         }
 
         @keyframes innerSquareCounterPulse {
-            0%, 100% { transform: translate3d(0, 0, 0) scale3d(1.15, 1.15, 1) rotate(45deg); border-color: #fb923c; }
-            50% { transform: translate3d(0, 0, 0) scale3d(0.76, 0.76, 1) rotate(0deg); border-color: #38bdf8; }
+            0%, 100% { transform: translate3d(0, 0, 0) scale3d(1.12, 1.12, 1) rotate(45deg); border-color: #bae6fd; }
+            50% { transform: translate3d(0, 0, 0) scale3d(0.8, 0.8, 1) rotate(0deg); border-color: #7dd3fc; }
         }
 
         @keyframes centerDotScale {
-            0%, 100% { transform: translate3d(0, 0, 0) scale3d(0.75, 0.75, 1); }
-            50% { transform: translate3d(0, 0, 0) scale3d(1.25, 1.25, 1); }
+            0%, 100% { transform: translate3d(0, 0, 0) scale3d(0.8, 0.8, 1); }
+            50% { transform: translate3d(0, 0, 0) scale3d(1.22, 1.22, 1); }
         }
 
         @keyframes bladeSpinCW {
-            0% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.92, 0.92, 1); }
-            50% { transform: translate3d(0, 0, 0) rotate(180deg) scale3d(1.08, 1.08, 1); }
-            100% { transform: translate3d(0, 0, 0) rotate(360deg) scale3d(0.92, 0.92, 1); }
+            0% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.94, 0.94, 1); }
+            50% { transform: translate3d(0, 0, 0) rotate(180deg) scale3d(1.06, 1.06, 1); }
+            100% { transform: translate3d(0, 0, 0) rotate(360deg) scale3d(0.94, 0.94, 1); }
         }
 
         @keyframes bladeSpinCCW {
             0% { transform: translate3d(0, 0, 0) rotate(360deg) scale3d(1.05, 1.05, 1); }
-            50% { transform: translate3d(0, 0, 0) rotate(180deg) scale3d(0.88, 0.88, 1); }
+            50% { transform: translate3d(0, 0, 0) rotate(180deg) scale3d(0.9, 0.9, 1); }
             100% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(1.05, 1.05, 1); }
         }
 
         @keyframes shardSnapTL {
-            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.92, 0.92, 1); border-color: rgba(56, 189, 248, 0.5); }
-            50% { transform: translate3d(13px, 13px, 0) rotate(45deg) scale3d(1.08, 1.08, 1); border-color: #38bdf8; }
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.94, 0.94, 1); border-color: rgba(125, 211, 252, 0.65); }
+            50% { transform: translate3d(12px, 12px, 0) rotate(45deg) scale3d(1.08, 1.08, 1); border-color: #bae6fd; }
         }
 
         @keyframes shardSnapTR {
-            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.92, 0.92, 1); border-color: rgba(56, 189, 248, 0.5); }
-            50% { transform: translate3d(-13px, 13px, 0) rotate(-45deg) scale3d(1.08, 1.08, 1); border-color: #38bdf8; }
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.94, 0.94, 1); border-color: rgba(125, 211, 252, 0.65); }
+            50% { transform: translate3d(-12px, 12px, 0) rotate(-45deg) scale3d(1.08, 1.08, 1); border-color: #bae6fd; }
         }
 
         @keyframes shardSnapBL {
-            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.92, 0.92, 1); border-color: rgba(56, 189, 248, 0.5); }
-            50% { transform: translate3d(13px, -13px, 0) rotate(-45deg) scale3d(1.08, 1.08, 1); border-color: #38bdf8; }
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.94, 0.94, 1); border-color: rgba(125, 211, 252, 0.65); }
+            50% { transform: translate3d(12px, -12px, 0) rotate(-45deg) scale3d(1.08, 1.08, 1); border-color: #bae6fd; }
         }
 
         @keyframes shardSnapBR {
-            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.92, 0.92, 1); border-color: rgba(56, 189, 248, 0.5); }
-            50% { transform: translate3d(-13px, -13px, 0) rotate(45deg) scale3d(1.08, 1.08, 1); border-color: #38bdf8; }
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.94, 0.94, 1); border-color: rgba(125, 211, 252, 0.65); }
+            50% { transform: translate3d(-12px, -12px, 0) rotate(45deg) scale3d(1.08, 1.08, 1); border-color: #bae6fd; }
         }
 
         .intro-title {
             font-size: 1.32rem;
             font-weight: 800;
-            color: #ffffff;
+            color: #e0f2fe;
             text-transform: uppercase;
             letter-spacing: 2px;
             text-align: center;
+            text-shadow: 0 0 14px rgba(125, 211, 252, 0.35);
         }
 
         .intro-tagline {
             margin-top: 4px;
             font-size: 0.78rem;
             font-weight: 600;
-            color: #fdba74;
+            color: #bae6fd;
             letter-spacing: 0.6px;
             text-align: center;
         }
@@ -473,7 +547,7 @@
             margin-top: 6px;
             font-size: 0.86rem;
             font-weight: 600;
-            color: #bae6fd;
+            color: #7dd3fc;
             text-align: center;
             line-height: 1.4;
         }
@@ -482,10 +556,10 @@
             width: 240px;
             max-width: 80vw;
             height: 4px;
-            background: #0c1526;
+            background: #0a1729;
             margin-top: 8px;
             overflow: hidden;
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            border: 1px solid rgba(125, 211, 252, 0.45);
             border-radius: 999px;
         }
 
@@ -494,7 +568,7 @@
             height: 100%;
             transform: scaleX(0);
             transform-origin: left center;
-            background: linear-gradient(90deg, #1d4ed8, #38bdf8, #60a5fa);
+            background: linear-gradient(90deg, #38bdf8, #7dd3fc, #e0f2fe);
         }
 
         .intro-retry-btn {
@@ -1300,6 +1374,9 @@
             .obsidian-core-inner,
             .obsidian-center-dot,
             .obsidian-ring-pulse,
+            .sky-square-orbit,
+            .sky-moving-box,
+            .sky-roaming-square,
             .ambient-blue-smoke,
             .intro-blue-smoke {
                 animation-duration: 0.01ms !important;
@@ -1322,6 +1399,16 @@
         <div class="intro-content-layer">
             <div class="obsidian-arena" aria-hidden="true">
                 <div class="obsidian-ring-pulse"></div>
+
+                <div class="sky-square-orbit">
+                    <span class="sky-square-frame"></span>
+                    <span class="sky-moving-box b1"></span>
+                    <span class="sky-moving-box b2"></span>
+                    <span class="sky-moving-box b3"></span>
+                    <span class="sky-moving-box b4"></span>
+                </div>
+
+                <span class="sky-roaming-square"></span>
 
                 <div class="obsidian-blade-track track-outer">
                     <span class="black-blade-bar top-bar"></span>
@@ -1429,7 +1516,6 @@
         const LIVE_DOMAIN_URL = "https://vsfstudioofficial.github.io/Viktor-Studio-flash-/";
         const INTRO_DURATION_MS = 850;
         const FETCH_TIMEOUT_MS = 12000;
-        const INTRO_WATCHDOG_MS = 14000;
 
         const HERO_VIDEO_CANDIDATES = [
             "DSKP.mp4",
@@ -1442,6 +1528,8 @@
             `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${FILE_PATH}`,
             `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/${FILE_PATH}`
         ];
+
+        const INTRO_WATCHDOG_MS = Math.max(14000, FETCH_TIMEOUT_MS * GITHUB_DATA_SOURCES.length + 2000);
 
         const CATEGORY_ALIASES = {
             music: ['music', 'audio', 'sound', 'beat', 'daw', 'studio'],
@@ -1459,6 +1547,8 @@
         let heroPlayRetryTimer = null;
         let heroRafId = null;
         let heroRetryCount = 0;
+        let refreshResetGuard = null;
+        let searchDebounceTimer = null;
         let activeCategory = 'all';
         let activeSearchQuery = '';
         let isDataFetched = false;
@@ -1498,13 +1588,13 @@
             isWindowLoaded = true;
             syncShareAndQr();
             syncResponsiveLayout();
-            forceHeroAutoplay();
+            if (!heroVideoIsPlaying) forceHeroAutoplay();
         }, { once: true });
 
         window.addEventListener('pageshow', () => {
             syncShareAndQr();
             syncResponsiveLayout();
-            forceHeroAutoplay();
+            if (!heroVideoIsPlaying) forceHeroAutoplay();
         });
 
         function isLandscapeMode() {
@@ -1533,7 +1623,7 @@
         function scrollToTopHub() {
             closeHeaderDropdownMenu();
             closeAllCardPopupMenus();
-            forceHeroAutoplay();
+            if (!heroVideoIsPlaying) forceHeroAutoplay();
             try {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             } catch (e) {
@@ -1590,7 +1680,7 @@
             }
             setStatusMessage("Reconnecting to VSF Studio...", false);
             startIntroProgressLoop();
-            fetchAppsFromGitHub(checkAndScrollToCard);
+            fetchAppsFromGitHub(() => checkAndScrollToCard(true));
         }
 
         function finishIntroScreenNow() {
@@ -1613,8 +1703,8 @@
             document.body.classList.remove('is-loading');
             document.body.setAttribute('aria-busy', 'false');
             syncResponsiveLayout();
-            forceHeroAutoplay();
-            checkAndScrollToCard();
+            if (!heroVideoIsPlaying) forceHeroAutoplay();
+            checkAndScrollToCard(true);
             if (mainWrap && typeof mainWrap.focus === 'function') {
                 try { mainWrap.focus({ preventScroll: true }); } catch (e) {}
             }
@@ -1673,7 +1763,7 @@
         window.addEventListener('focus', () => {
             if (manualThemeOverride === null) syncSystemTheme();
             syncResponsiveLayout();
-            forceHeroAutoplay();
+            if (!heroVideoIsPlaying) forceHeroAutoplay();
         });
 
         function escapeAttr(val) {
@@ -1689,11 +1779,18 @@
             const trimmed = String(url || "").trim();
             if (!trimmed || trimmed === "#") return "#";
             if (/^\s*(javascript|data|vbscript|file):/i.test(trimmed)) return "#";
-            if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(trimmed)) {
-                return encodeURI(trimmed);
-            }
-            if (/^[a-zA-Z0-9_./() -]+(\?[a-zA-Z0-9_=&.%-]+)?(#.*)?$/i.test(trimmed)) {
-                return encodeURI(trimmed);
+            try {
+                const decoded = decodeURI(trimmed);
+                if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(decoded)) {
+                    return encodeURI(decoded);
+                }
+                if (/^[a-zA-Z0-9_./() -]+(\?[a-zA-Z0-9_=&.%-]+)?(#.*)?$/i.test(decoded)) {
+                    return encodeURI(decoded);
+                }
+            } catch (e) {
+                if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(trimmed)) {
+                    return trimmed;
+                }
             }
             return "#";
         }
@@ -1703,11 +1800,16 @@
             if (!trimmed) return fallback;
             if (/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) return trimmed;
             if (/^\s*(javascript|data|vbscript|file):/i.test(trimmed)) return fallback;
-            if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(trimmed)) {
-                return encodeURI(trimmed);
-            }
-            if (/^[a-zA-Z0-9_./() -]+(\?[a-zA-Z0-9_=&.%-]+)?$/i.test(trimmed)) {
-                return encodeURI(trimmed);
+            try {
+                const decoded = decodeURI(trimmed);
+                if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(decoded)) {
+                    return encodeURI(decoded);
+                }
+                if (/^[a-zA-Z0-9_./() -]+(\?[a-zA-Z0-9_=&.%-]+)?$/i.test(decoded)) {
+                    return encodeURI(decoded);
+                }
+            } catch (e) {
+                if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(trimmed)) return trimmed;
             }
             return fallback;
         }
@@ -1717,11 +1819,16 @@
             if (!trimmed) return "";
             if (/^data:video\/(mp4|webm|ogg);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) return trimmed;
             if (/^\s*(javascript|data|vbscript|file):/i.test(trimmed)) return "";
-            if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(trimmed)) {
-                return encodeURI(trimmed);
-            }
-            if (/^[a-zA-Z0-9_./() -]+(\?[a-zA-Z0-9_=&.%-]+)?$/i.test(trimmed)) {
-                return encodeURI(trimmed);
+            try {
+                const decoded = decodeURI(trimmed);
+                if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(decoded)) {
+                    return encodeURI(decoded);
+                }
+                if (/^[a-zA-Z0-9_./() -]+(\?[a-zA-Z0-9_=&.%-]+)?$/i.test(decoded)) {
+                    return encodeURI(decoded);
+                }
+            } catch (e) {
+                if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(trimmed)) return trimmed;
             }
             return "";
         }
@@ -1745,10 +1852,12 @@
                     if (!vid.paused) {
                         try { vid.pause(); } catch (e) {}
                     }
-                    try {
-                        vid.removeAttribute('src');
-                        vid.load();
-                    } catch (e) {}
+                    if (vid.hasAttribute('src')) {
+                        try {
+                            vid.removeAttribute('src');
+                            vid.load();
+                        } catch (e) {}
+                    }
                     const wrapper = vid.closest('.media-container-wrapper');
                     if (wrapper) wrapper.classList.remove('video-active');
                 }
@@ -1819,7 +1928,7 @@
                     vid.removeAttribute('src');
                     vid.src = nextSrc;
                     vid.load();
-                    tryPlayHeroVideo();
+                    scheduleHeroPlayRetry();
                 } catch (e) {
                     tryNextHeroCandidateOrFallback(vid, banner);
                 }
@@ -1859,6 +1968,7 @@
 
             if (!vid.paused && !vid.ended && vid.readyState >= 2) {
                 heroVideoIsPlaying = true;
+                heroRetryCount = 0;
                 clearHeroPlayRetry();
                 removeHeroGestureListeners();
                 return;
@@ -1869,6 +1979,7 @@
                 if (p && typeof p.then === 'function') {
                     p.then(() => {
                         heroVideoIsPlaying = true;
+                        heroRetryCount = 0;
                         clearHeroPlayRetry();
                         removeHeroGestureListeners();
                     }).catch(() => {
@@ -1877,6 +1988,7 @@
                     });
                 } else if (!vid.paused) {
                     heroVideoIsPlaying = true;
+                    heroRetryCount = 0;
                     clearHeroPlayRetry();
                     removeHeroGestureListeners();
                 } else {
@@ -1927,7 +2039,7 @@
 
                 const onVideoReady = () => {
                     vid.dataset.failed = '0';
-                    tryPlayHeroVideo();
+                    if (!heroVideoIsPlaying) tryPlayHeroVideo();
                 };
 
                 const onVideoPlaying = () => {
@@ -1945,7 +2057,7 @@
                         try { vid.currentTime = 0; } catch (e) {}
                     }
                     ensureHeroMutedState(vid);
-                    tryPlayHeroVideo();
+                    scheduleHeroPlayRetry();
                 };
 
                 const onVideoFailed = () => {
@@ -1983,8 +2095,8 @@
 
             if (!window.__vsfHeroGestureUnlock) {
                 const unlockHeroOnGesture = () => {
-                    heroRetryCount = 0;
                     if (!heroVideoIsPlaying) {
+                        heroRetryCount = 0;
                         tryPlayHeroVideo();
                     } else {
                         removeHeroGestureListeners();
@@ -2007,7 +2119,7 @@
                     if (!document.hidden) {
                         if (manualThemeOverride === null) syncSystemTheme();
                         syncResponsiveLayout();
-                        forceHeroAutoplay();
+                        if (!heroVideoIsPlaying) forceHeroAutoplay();
                     }
                 });
             }
@@ -2021,7 +2133,7 @@
                 introStarted = false;
                 setStatusMessage("Connection restored — loading VSF Studio...", false);
                 startIntroProgressLoop();
-                fetchAppsFromGitHub(checkAndScrollToCard);
+                fetchAppsFromGitHub(() => checkAndScrollToCard(true));
             } else {
                 fetchAppsFromGitHub(null);
             }
@@ -2033,12 +2145,15 @@
             orientationSyncTimer = setTimeout(() => {
                 orientationSyncTimer = null;
                 syncResponsiveLayout();
-                tryPlayHeroVideo();
+                if (!heroVideoIsPlaying) tryPlayHeroVideo();
             }, 100);
         };
 
         window.addEventListener('resize', scheduleOrientationSync, { passive: true });
         window.addEventListener('orientationchange', scheduleOrientationSync, { passive: true });
+        window.addEventListener('scroll', () => {
+            closeAllCardPopupMenus();
+        }, { passive: true });
 
         function updateOnlineStatus() {
             const banner = document.getElementById('offline-banner');
@@ -2145,9 +2260,10 @@
             return `${slug || 'item'}-${fallbackIndex}`;
         }
 
-        function checkAndScrollToCard() {
+        function checkAndScrollToCard(allowFilterReset = false) {
             if (!window.location.hash) return;
-            const rawHash = window.location.hash.substring(1);
+            let rawHash = window.location.hash.substring(1);
+            try { rawHash = decodeURIComponent(rawHash); } catch (e) {}
             const cleanHash = rawHash.replace(/[^a-zA-Z0-9_-]/g, '');
             if (!cleanHash) return;
 
@@ -2164,7 +2280,7 @@
                 if (targetElem) break;
             }
 
-            if (!targetElem && (activeCategory !== 'all' || activeSearchQuery.trim() !== '')) {
+            if (!targetElem && allowFilterReset && (activeCategory !== 'all' || activeSearchQuery.trim() !== '')) {
                 activeSearchQuery = '';
                 const inp = document.getElementById('heroSearchInput');
                 if (inp) inp.value = '';
@@ -2212,8 +2328,9 @@
                     return;
                 } catch (e) {}
             }
-            if (isWindowLoaded && !qrContainer.textContent.trim()) {
+            if (isWindowLoaded && (qrContainer.dataset.url !== hubUrl || !qrContainer.textContent.trim())) {
                 qrContainer.textContent = hubUrl;
+                qrContainer.dataset.url = hubUrl;
             }
         }
 
@@ -2240,7 +2357,7 @@
             }
 
             startIntroProgressLoop();
-            fetchAppsFromGitHub(checkAndScrollToCard);
+            fetchAppsFromGitHub(() => checkAndScrollToCard(true));
         }
 
         if (document.readyState === 'loading') {
@@ -2249,7 +2366,7 @@
             initAppHub();
         }
 
-        window.addEventListener('hashchange', checkAndScrollToCard);
+        window.addEventListener('hashchange', () => checkAndScrollToCard(true));
 
         document.addEventListener('click', (event) => {
             const target = event.target;
@@ -2276,15 +2393,21 @@
         function refreshFromServer() {
             const refreshBtn = document.getElementById('refreshServerBtn');
             if (refreshBtn) refreshBtn.innerText = 'Wait';
+            if (refreshResetGuard) clearTimeout(refreshResetGuard);
+
             const expectedGen = currentFetchGen + 1;
-            const resetGuard = setTimeout(() => {
+            refreshResetGuard = setTimeout(() => {
                 if (currentFetchGen === expectedGen && refreshBtn && refreshBtn.innerText === 'Wait') {
                     refreshBtn.innerText = 'Sync';
                 }
+                refreshResetGuard = null;
             }, FETCH_TIMEOUT_MS * GITHUB_DATA_SOURCES.length + 3000);
 
             fetchAppsFromGitHub(() => {
-                clearTimeout(resetGuard);
+                if (refreshResetGuard) {
+                    clearTimeout(refreshResetGuard);
+                    refreshResetGuard = null;
+                }
                 if (currentFetchGen === expectedGen && refreshBtn) {
                     refreshBtn.innerText = 'Sync';
                 }
@@ -2296,7 +2419,11 @@
             const appCat = String((app && app.category) || '').toLowerCase().trim();
             if (!appCat) return false;
             const aliases = CATEGORY_ALIASES[selectedCat] || [selectedCat];
-            return aliases.some(term => appCat === term || appCat.includes(term));
+            const words = appCat.split(/[^a-z0-9]+/).filter(Boolean);
+            return aliases.some(term => {
+                const t = term.toLowerCase();
+                return appCat === t || words.includes(t);
+            });
         }
 
         function matchesSearch(app, query) {
@@ -2314,9 +2441,9 @@
         function isValidAppEntry(item) {
             if (!item || typeof item !== 'object') return false;
             const hasName = Boolean(String(item.name || '').trim());
-            const hasDesc = Boolean(String(item.desc || '').trim());
-            const hasLink = Boolean(String(item.link || '').trim());
-            return hasName || hasDesc || hasLink;
+            const link = sanitizeUrl(item.link);
+            const videoLink = sanitizeUrl(item.videoLink);
+            return hasName && (link !== "#" || videoLink !== "#");
         }
 
         function syncClearButton() {
@@ -2327,6 +2454,10 @@
         }
 
         function renderFilteredCards() {
+            if (searchDebounceTimer) {
+                clearTimeout(searchDebounceTimer);
+                searchDebounceTimer = null;
+            }
             pauseAllCardVideos();
             syncClearButton();
 
@@ -2585,12 +2716,18 @@
         function openExternalDownloadLink(safeTargetUrl) {
             if (!safeTargetUrl || safeTargetUrl === "#") return;
             try {
-                const opened = window.open(safeTargetUrl, '_blank', 'noopener,noreferrer');
-                if (!opened) {
-                    window.location.assign(safeTargetUrl);
-                }
+                const a = document.createElement('a');
+                a.href = safeTargetUrl;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.style.display = 'none';
+                (document.body || document.documentElement).appendChild(a);
+                a.click();
+                a.remove();
             } catch (e) {
-                try { window.location.assign(safeTargetUrl); } catch (e2) {}
+                try {
+                    window.open(safeTargetUrl, '_blank', 'noopener,noreferrer');
+                } catch (e2) {}
             }
         }
 
@@ -2771,10 +2908,19 @@
 
         function handleSearchInput(val) {
             activeSearchQuery = typeof val === 'string' ? val : '';
-            renderFilteredCards();
+            syncClearButton();
+            if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(() => {
+                searchDebounceTimer = null;
+                renderFilteredCards();
+            }, 120);
         }
 
         function clearSearchQuery() {
+            if (searchDebounceTimer) {
+                clearTimeout(searchDebounceTimer);
+                searchDebounceTimer = null;
+            }
             activeSearchQuery = '';
             const inp = document.getElementById('heroSearchInput');
             if (inp) inp.value = '';
