@@ -82,9 +82,9 @@
             }
         }
 
-        @media screen and (orientation: landscape) and (max-height: 480px) {
+        @media screen and (orientation: landscape) and (max-height: 500px) {
             :root {
-                --header-height: 50px;
+                --header-height: 48px;
                 --hero-max-width: 720px;
             }
         }
@@ -285,11 +285,11 @@
             contain: strict;
         }
 
-        @media screen and (orientation: landscape) and (max-height: 480px) {
+        @media screen and (orientation: landscape) and (max-height: 500px) {
             .obsidian-arena {
-                width: 112px;
-                height: 112px;
-                margin-bottom: 8px;
+                width: 104px;
+                height: 104px;
+                margin-bottom: 6px;
             }
         }
 
@@ -884,6 +884,15 @@
             gap: clamp(4px, 0.8vw, 8px);
         }
 
+        @media screen and (orientation: landscape) and (max-height: 500px) {
+            .hero-top-bar { padding: 6px 12px 0; }
+            .hero-search-bar { min-height: 30px; padding: 3px 10px; }
+            .hero-overlay-content { padding: 4px 12px 8px; gap: 3px; }
+            .hero-overlay-title { font-size: clamp(0.92rem, 2.2vw, 1.35rem); }
+            .hero-overlay-subtitle { font-size: clamp(0.64rem, 1.4vw, 0.8rem); }
+            .filter-pill { min-height: 24px; padding: 2px 9px; font-size: 0.64rem; }
+        }
+
         .hero-title-row {
             display: flex;
             align-items: center;
@@ -985,6 +994,7 @@
             width: 100%;
             min-width: 0;
             position: relative;
+            overflow: visible;
             z-index: 1;
             box-shadow: var(--shadow-card);
             transition: border-color 0.15s ease, transform 0.15s ease;
@@ -997,7 +1007,7 @@
             }
         }
 
-        .apk-card.menu-open { z-index: 60; }
+        .apk-card.menu-open { z-index: 90; }
         .apk-card.highlighted-card {
             border-color: var(--blue-glow);
             box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), var(--shadow-card);
@@ -1138,7 +1148,7 @@
             border: 1px solid var(--border-color);
             border-radius: var(--radius-sm);
             display: none;
-            z-index: 80;
+            z-index: 120;
             min-width: 148px;
             max-width: 176px;
             overflow: hidden;
@@ -1282,7 +1292,7 @@
         }
     </style>
 </head>
-<body id="mainBody" class="is-loading white-mode">
+<body id="mainBody" class="is-loading white-mode" aria-busy="true">
 
     <div class="ambient-bg-layer" aria-hidden="true">
         <div class="ambient-blue-smoke"></div>
@@ -1290,7 +1300,7 @@
 
     <div id="offline-banner" role="status" aria-live="polite">No Internet Connection. Waiting for connection...</div>
 
-    <div id="intro-screen" role="dialog" aria-label="Loading VSF Studio">
+    <div id="intro-screen" role="dialog" aria-modal="true" aria-label="Loading VSF Studio">
         <div class="intro-blue-smoke" aria-hidden="true"></div>
 
         <div class="intro-content-layer">
@@ -1360,13 +1370,11 @@
         </div>
     </header>
 
-    <main class="main-content-wrapper" id="mainContentWrapper">
+    <main class="main-content-wrapper" id="mainContentWrapper" tabindex="-1">
         <div class="hub-container">
             <section class="hero-banner-section" aria-label="Hero Banner">
                 <div class="hero-media-bg">
-                    <video class="dskp-video" src="DSKP.mp4" poster="aass.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture>
-                        <source src="DSKP.mp4" type="video/mp4">
-                    </video>
+                    <video class="dskp-video" poster="aass.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture></video>
                     <img src="aass.jpg" alt="" class="hero-fallback-img" onerror="this.classList.add('broken-img');this.style.display='none';">
                 </div>
                 <div class="hero-top-bar">
@@ -1399,7 +1407,7 @@
     </main>
 
     <script>
-        const REPO_OWNER = "vsfstudioofficial";
+        const REPO_OWNER = "VSFStudioOfficial";
         const REPO_NAME = "Viktor-Studio-flash-";
         const FILE_PATH = "apps.json";
         const LIVE_DOMAIN_URL = "https://vsfstudioofficial.github.io/Viktor-Studio-flash-/";
@@ -1407,15 +1415,29 @@
         const FETCH_TIMEOUT_MS = 12000;
         const INTRO_WATCHDOG_MS = 14000;
 
+        const HERO_VIDEO_CANDIDATES = [
+            "DSKP.mp4",
+            "./DSKP.mp4",
+            "dskp.mp4",
+            "./dskp.mp4"
+        ];
+
         const GITHUB_DATA_SOURCES = [
             `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${FILE_PATH}`,
             `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/${FILE_PATH}`
         ];
 
+        const CATEGORY_ALIASES = {
+            music: ['music', 'audio', 'sound', 'beat', 'daw', 'studio'],
+            dev: ['dev', 'development', 'code', 'coding', 'sdk', 'api', 'script'],
+            tools: ['tools', 'tool', 'utility', 'utilities', 'util', 'helper']
+        };
+
         let allAppsData = [];
         let activeDownloadInterval = null;
         let downloadFinishTimeout = null;
         let introRafId = null;
+        let introTimeoutId = null;
         let introFailTimeoutId = null;
         let orientationSyncTimer = null;
         let activeCategory = 'all';
@@ -1428,6 +1450,7 @@
         let manualThemeOverride = 'white';
         let currentFetchGen = 0;
         let heroVideoIsPlaying = false;
+        let heroCandidateIdx = 0;
 
         const copyResetTimers = new WeakMap();
 
@@ -1438,19 +1461,29 @@
             }
         } catch (e) {}
 
+        function getActiveHubUrl() {
+            try {
+                if (window.location && /^https?:\/\//i.test(window.location.href)) {
+                    const cleanHref = window.location.href.split('#')[0];
+                    if (cleanHref) return cleanHref;
+                }
+            } catch (e) {}
+            return LIVE_DOMAIN_URL;
+        }
+
         function isOnlineSafe() {
             return typeof navigator === 'undefined' || typeof navigator.onLine !== 'boolean' ? true : navigator.onLine;
         }
 
         window.addEventListener('load', () => {
             isWindowLoaded = true;
+            syncShareAndQr();
             syncResponsiveLayout();
-            renderQrWidget();
         }, { once: true });
 
         window.addEventListener('pageshow', () => {
+            syncShareAndQr();
             syncResponsiveLayout();
-            renderQrWidget();
         });
 
         function isLandscapeMode() {
@@ -1494,9 +1527,13 @@
         }
 
         function clearIntroTimers() {
-            if (introRafId !== null) {
+            if (introRafId !== null && typeof cancelAnimationFrame === 'function') {
                 try { cancelAnimationFrame(introRafId); } catch (e) {}
                 introRafId = null;
+            }
+            if (introTimeoutId !== null) {
+                clearTimeout(introTimeoutId);
+                introTimeoutId = null;
             }
             if (introFailTimeoutId !== null) {
                 clearTimeout(introFailTimeoutId);
@@ -1522,6 +1559,13 @@
             isDataFetched = false;
             introFinished = false;
             introStarted = false;
+            document.body.classList.add('is-loading');
+            document.body.setAttribute('aria-busy', 'true');
+            const screen = document.getElementById('intro-screen');
+            if (screen) {
+                screen.style.display = 'flex';
+                screen.removeAttribute('aria-hidden');
+            }
             setStatusMessage("Reconnecting to VSF Studio...", false);
             startIntroProgressLoop();
             fetchAppsFromGitHub(checkAndScrollToCard);
@@ -1535,17 +1579,23 @@
 
             const screen = document.getElementById('intro-screen');
             const fill = document.getElementById('loaderFillBar');
+            const mainWrap = document.getElementById('mainContentWrapper');
 
             if (fill) fill.style.transform = 'scaleX(1)';
             setStatusMessage('VSF Studio Ready: 100%', false);
 
             if (screen) {
                 screen.style.display = 'none';
+                screen.setAttribute('aria-hidden', 'true');
             }
             document.body.classList.remove('is-loading');
+            document.body.setAttribute('aria-busy', 'false');
             syncResponsiveLayout();
             tryPlayHeroVideo();
             checkAndScrollToCard();
+            if (mainWrap && typeof mainWrap.focus === 'function') {
+                try { mainWrap.focus({ preventScroll: true }); } catch (e) {}
+            }
         }
 
         function detectDeviceLightMode() {
@@ -1689,6 +1739,7 @@
             const img = banner.querySelector('.hero-fallback-img');
 
             heroVideoIsPlaying = false;
+            removeHeroGestureListeners();
             if (vid && !vid.paused) {
                 try { vid.pause(); } catch (e) {}
             }
@@ -1708,6 +1759,27 @@
             document.removeEventListener('click', fn);
             document.removeEventListener('keydown', fn);
             window.removeEventListener('scroll', fn);
+        }
+
+        function tryNextHeroCandidateOrFallback(vid, banner) {
+            if (!vid || !banner) return;
+            heroCandidateIdx += 1;
+            if (heroCandidateIdx < HERO_VIDEO_CANDIDATES.length) {
+                const nextSrc = HERO_VIDEO_CANDIDATES[heroCandidateIdx];
+                vid.dataset.failed = '0';
+                try {
+                    if (!vid.paused) vid.pause();
+                    vid.removeAttribute('src');
+                    vid.src = nextSrc;
+                    vid.load();
+                    tryPlayHeroVideo();
+                } catch (e) {
+                    tryNextHeroCandidateOrFallback(vid, banner);
+                }
+                return;
+            }
+            vid.dataset.failed = '1';
+            activateHeroFallbackImage(banner);
         }
 
         function tryPlayHeroVideo() {
@@ -1759,7 +1831,6 @@
             syncHeroBannerRatio(banner);
 
             const vid = banner.querySelector('.dskp-video');
-            const srcTag = vid ? vid.querySelector('source') : null;
             const fallbackImg = banner.querySelector('.hero-fallback-img');
 
             if (fallbackImg && !fallbackImg.dataset.fbBound) {
@@ -1772,6 +1843,7 @@
 
             if (vid && !vid.dataset.heroBound) {
                 vid.dataset.heroBound = '1';
+                heroCandidateIdx = 0;
                 try {
                     vid.muted = true;
                     vid.defaultMuted = true;
@@ -1795,11 +1867,16 @@
                     removeHeroGestureListeners();
                 };
 
-                const onVideoFailed = () => {
-                    if (vid.networkState === HTMLMediaElement.NETWORK_NO_SOURCE || vid.error) {
-                        vid.dataset.failed = '1';
-                        activateHeroFallbackImage(banner);
+                const onVideoStalledOrEnded = () => {
+                    if (vid.dataset.failed === '1') return;
+                    if (vid.ended) {
+                        try { vid.currentTime = 0; } catch (e) {}
                     }
+                    tryPlayHeroVideo();
+                };
+
+                const onVideoFailed = () => {
+                    tryNextHeroCandidateOrFallback(vid, banner);
                 };
 
                 vid.addEventListener('loadedmetadata', onVideoReady, { passive: true });
@@ -1807,15 +1884,27 @@
                 vid.addEventListener('canplay', onVideoReady, { passive: true });
                 vid.addEventListener('canplaythrough', onVideoReady, { passive: true });
                 vid.addEventListener('playing', onVideoPlaying, { passive: true });
+                vid.addEventListener('stalled', onVideoStalledOrEnded, { passive: true });
+                vid.addEventListener('suspend', onVideoStalledOrEnded, { passive: true });
+                vid.addEventListener('ended', onVideoStalledOrEnded, { passive: true });
                 vid.addEventListener('error', onVideoFailed, { passive: true });
                 vid.addEventListener('abort', onVideoFailed, { passive: true });
 
-                if (srcTag) srcTag.addEventListener('error', onVideoFailed, { passive: true });
-
                 try {
+                    if (!vid.getAttribute('src')) {
+                        vid.src = HERO_VIDEO_CANDIDATES[0];
+                    }
                     vid.load();
                     tryPlayHeroVideo();
-                } catch (e) {}
+                } catch (e) {
+                    tryNextHeroCandidateOrFallback(vid, banner);
+                }
+
+                setTimeout(() => {
+                    if (!heroVideoIsPlaying && vid.dataset.failed !== '1' && vid.readyState === 0) {
+                        tryNextHeroCandidateOrFallback(vid, banner);
+                    }
+                }, 4500);
             }
 
             if (!window.__vsfHeroGestureUnlock) {
@@ -1946,14 +2035,14 @@
                 if (typeof requestAnimationFrame === 'function') {
                     introRafId = requestAnimationFrame(frame);
                 } else {
-                    introRafId = setTimeout(frame, 16);
+                    introTimeoutId = setTimeout(frame, 16);
                 }
             };
 
             if (typeof requestAnimationFrame === 'function') {
                 introRafId = requestAnimationFrame(frame);
             } else {
-                introRafId = setTimeout(frame, 16);
+                introTimeoutId = setTimeout(frame, 16);
             }
         }
 
@@ -1968,12 +2057,12 @@
 
         function getNormalizedAppId(app, fallbackIndex = 0) {
             const rawId = String((app && app.id) || '').replace(/[^a-zA-Z0-9_-]/g, '');
-            if (rawId) return `${rawId}-${fallbackIndex}`;
+            if (rawId) return rawId;
             const slug = String((app && app.name) || 'item')
                 .toLowerCase()
                 .replace(/[^a-z0-9]+/g, '-')
                 .replace(/^-+|-+$/g, '')
-                .slice(0, 20);
+                .slice(0, 24);
             return `${slug || 'item'}-${fallbackIndex}`;
         }
 
@@ -2030,19 +2119,30 @@
         function renderQrWidget() {
             const qrContainer = document.getElementById('qrcode-container');
             if (!qrContainer) return;
-            if (qrContainer.dataset.rendered === '1' && qrContainer.querySelector('img, canvas')) return;
+            const hubUrl = getActiveHubUrl();
+            if (qrContainer.dataset.rendered === '1' && qrContainer.dataset.url === hubUrl && qrContainer.querySelector('img, canvas')) {
+                return;
+            }
 
             if (typeof window.QRCode !== 'undefined') {
                 qrContainer.innerHTML = "";
                 try {
-                    new window.QRCode(qrContainer, { text: LIVE_DOMAIN_URL, width: 100, height: 100 });
+                    new window.QRCode(qrContainer, { text: hubUrl, width: 100, height: 100 });
                     qrContainer.dataset.rendered = '1';
+                    qrContainer.dataset.url = hubUrl;
                     return;
                 } catch (e) {}
             }
             if (isWindowLoaded && !qrContainer.textContent.trim()) {
-                qrContainer.textContent = LIVE_DOMAIN_URL;
+                qrContainer.textContent = hubUrl;
             }
+        }
+
+        function syncShareAndQr() {
+            const hubUrl = getActiveHubUrl();
+            const shareInput = document.getElementById('shareLinkInput');
+            if (shareInput) shareInput.value = hubUrl;
+            renderQrWidget();
         }
 
         function initAppHub() {
@@ -2053,11 +2153,7 @@
             syncResponsiveLayout();
             initZeroLatencyHeroMedia();
             updateOnlineStatus();
-
-            const shareInput = document.getElementById('shareLinkInput');
-            if (shareInput) shareInput.value = LIVE_DOMAIN_URL;
-
-            renderQrWidget();
+            syncShareAndQr();
 
             if (!isOnlineSafe()) {
                 showIntroFailure("offline");
@@ -2090,7 +2186,7 @@
         function toggleDropdownMenu(e) {
             if (e) e.stopPropagation();
             closeAllCardPopupMenus();
-            renderQrWidget();
+            syncShareAndQr();
             const menu = document.getElementById('dropdownMenu');
             const toggleBtn = document.getElementById('menuToggleBtn');
             if (!menu) return;
@@ -2120,16 +2216,20 @@
             if (selectedCat === 'all') return true;
             const appCat = String((app && app.category) || '').toLowerCase().trim();
             if (!appCat) return false;
-            return appCat === selectedCat || appCat.includes(selectedCat);
+            const aliases = CATEGORY_ALIASES[selectedCat] || [selectedCat];
+            return aliases.some(term => appCat === term || appCat.includes(term));
         }
 
         function matchesSearch(app, query) {
             const q = String(query || '').toLowerCase().trim();
             if (!q) return true;
-            const name = String((app && app.name) || '').toLowerCase();
-            const desc = String((app && app.desc) || '').toLowerCase();
-            const cat = String((app && app.category) || '').toLowerCase();
-            return name.includes(q) || desc.includes(q) || cat.includes(q);
+            const tokens = q.split(/\s+/).filter(Boolean);
+            const haystack = [
+                String((app && app.name) || '').toLowerCase(),
+                String((app && app.desc) || '').toLowerCase(),
+                String((app && app.category) || '').toLowerCase()
+            ].join(' ');
+            return tokens.every(tok => haystack.includes(tok));
         }
 
         function isValidAppEntry(item) {
@@ -2266,21 +2366,26 @@
         }
 
         function copyTextToClipboard(text, btnElem = null, autoCloseMenus = false) {
+            const targetBtn = btnElem;
+            const origLabel = targetBtn ? (targetBtn.dataset.origLabel || targetBtn.innerText || "Copy") : "Copy";
+            if (targetBtn && !targetBtn.dataset.origLabel) {
+                targetBtn.dataset.origLabel = origLabel;
+            }
+
             const done = () => {
-                if (btnElem) {
-                    const existingTimer = copyResetTimers.get(btnElem);
+                if (targetBtn && targetBtn.isConnected) {
+                    const existingTimer = copyResetTimers.get(targetBtn);
                     if (existingTimer) clearTimeout(existingTimer);
 
-                    if (!btnElem.dataset.origLabel) {
-                        btnElem.dataset.origLabel = btnElem.innerText;
-                    }
-                    btnElem.innerText = "Copied!";
+                    targetBtn.innerText = "Copied!";
                     const t = setTimeout(() => {
-                        copyResetTimers.delete(btnElem);
-                        btnElem.innerText = btnElem.dataset.origLabel || "Copy";
+                        copyResetTimers.delete(targetBtn);
+                        if (targetBtn.isConnected) {
+                            targetBtn.innerText = targetBtn.dataset.origLabel || origLabel;
+                        }
                         if (autoCloseMenus) closeAllCardPopupMenus();
                     }, 1400);
-                    copyResetTimers.set(btnElem, t);
+                    copyResetTimers.set(targetBtn, t);
                 } else if (autoCloseMenus) {
                     closeAllCardPopupMenus();
                 }
@@ -2315,7 +2420,8 @@
 
         function copyDirectCardLink(appId, btnElem = null) {
             const cleanId = String(appId || '').replace(/[^a-zA-Z0-9_-]/g, '');
-            const directCardUrl = `${LIVE_DOMAIN_URL}#app-${cleanId}`;
+            const baseUrl = getActiveHubUrl();
+            const directCardUrl = `${baseUrl}#app-${cleanId}`;
             copyTextToClipboard(directCardUrl, btnElem, true);
         }
 
@@ -2329,7 +2435,8 @@
 
         function shareCardToWhatsApp(appId, appName) {
             const cleanId = String(appId || '').replace(/[^a-zA-Z0-9_-]/g, '');
-            const directCardUrl = `${LIVE_DOMAIN_URL}#app-${cleanId}`;
+            const baseUrl = getActiveHubUrl();
+            const directCardUrl = `${baseUrl}#app-${cleanId}`;
             const message = encodeURIComponent(`Check out "${appName}" on VSF Studio Hub\n\nDirect Link: ${directCardUrl}`);
             const waUrl = `https://api.whatsapp.com/send?text=${message}`;
             try {
@@ -2553,9 +2660,17 @@
                 container.innerHTML = `<p class="empty-state-msg">No matching files found.</p>`;
                 return;
             }
+            const usedIds = new Set();
             const fragment = document.createDocumentFragment();
             apps.forEach((app, idx) => {
-                const cleanId = getNormalizedAppId(app, idx);
+                const baseId = getNormalizedAppId(app, idx);
+                let cleanId = baseId;
+                let dupCount = 1;
+                while (usedIds.has(cleanId)) {
+                    cleanId = `${baseId}-${dupCount++}`;
+                }
+                usedIds.add(cleanId);
+
                 const card = document.createElement('div');
                 card.className = 'apk-card';
                 if (assignPrimaryIds && cleanId) {
