@@ -1427,19 +1427,31 @@
         let appInitialized = false;
         let manualThemeOverride = 'white';
         let currentFetchGen = 0;
+        let heroVideoIsPlaying = false;
 
         const copyResetTimers = new WeakMap();
 
         try {
-            localStorage.removeItem("VSF_CACHED_APPS");
-            localStorage.removeItem("VSF_THEME_MODE");
+            if (window.localStorage) {
+                localStorage.removeItem("VSF_CACHED_APPS");
+                localStorage.removeItem("VSF_THEME_MODE");
+            }
         } catch (e) {}
+
+        function isOnlineSafe() {
+            return typeof navigator === 'undefined' || typeof navigator.onLine !== 'boolean' ? true : navigator.onLine;
+        }
 
         window.addEventListener('load', () => {
             isWindowLoaded = true;
             syncResponsiveLayout();
             renderQrWidget();
         }, { once: true });
+
+        window.addEventListener('pageshow', () => {
+            syncResponsiveLayout();
+            renderQrWidget();
+        });
 
         function isLandscapeMode() {
             if (window.matchMedia) {
@@ -1466,10 +1478,11 @@
         function scrollToTopHub() {
             closeHeaderDropdownMenu();
             closeAllCardPopupMenus();
+            tryPlayHeroVideo();
             try {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             } catch (e) {
-                window.scrollTo(0, 0);
+                try { window.scrollTo(0, 0); } catch (e2) {}
             }
         }
 
@@ -1482,7 +1495,7 @@
 
         function clearIntroTimers() {
             if (introRafId !== null) {
-                cancelAnimationFrame(introRafId);
+                try { cancelAnimationFrame(introRafId); } catch (e) {}
                 introRafId = null;
             }
             if (introFailTimeoutId !== null) {
@@ -1501,7 +1514,7 @@
         }
 
         function retryInitialLoad() {
-            if (!navigator.onLine) {
+            if (!isOnlineSafe()) {
                 setStatusMessage("Still offline. Connect to internet and tap Retry.", true);
                 return;
             }
@@ -1531,6 +1544,7 @@
             }
             document.body.classList.remove('is-loading');
             syncResponsiveLayout();
+            tryPlayHeroVideo();
             checkAndScrollToCard();
         }
 
@@ -1674,6 +1688,7 @@
             const vid = banner.querySelector('.dskp-video');
             const img = banner.querySelector('.hero-fallback-img');
 
+            heroVideoIsPlaying = false;
             if (vid && !vid.paused) {
                 try { vid.pause(); } catch (e) {}
             }
@@ -1682,6 +1697,17 @@
                 img.style.display = 'block';
             }
             syncHeroBannerRatio(banner);
+        }
+
+        function removeHeroGestureListeners() {
+            const fn = window.__vsfHeroGestureUnlock;
+            if (!fn) return;
+            window.__vsfHeroGestureUnlock = null;
+            document.removeEventListener('touchstart', fn);
+            document.removeEventListener('pointerdown', fn);
+            document.removeEventListener('click', fn);
+            document.removeEventListener('keydown', fn);
+            window.removeEventListener('scroll', fn);
         }
 
         function tryPlayHeroVideo() {
@@ -1700,17 +1726,28 @@
                 return;
             }
 
-            vid.muted = true;
-            vid.defaultMuted = true;
-            vid.playsInline = true;
-            vid.loop = true;
+            try {
+                vid.muted = true;
+                vid.defaultMuted = true;
+                vid.volume = 0;
+                vid.playsInline = true;
+                vid.loop = true;
+            } catch (e) {}
+
+            if (!vid.paused && !vid.ended) {
+                heroVideoIsPlaying = true;
+                removeHeroGestureListeners();
+                syncHeroBannerRatio(banner);
+                return;
+            }
 
             try {
-                if (vid.paused) {
-                    const p = vid.play();
-                    if (p && typeof p.catch === 'function') {
-                        p.catch(() => {});
-                    }
+                const p = vid.play();
+                if (p && typeof p.then === 'function') {
+                    p.then(() => {
+                        heroVideoIsPlaying = true;
+                        removeHeroGestureListeners();
+                    }).catch(() => {});
                 }
             } catch (e) {}
             syncHeroBannerRatio(banner);
@@ -1735,10 +1772,13 @@
 
             if (vid && !vid.dataset.heroBound) {
                 vid.dataset.heroBound = '1';
-                vid.muted = true;
-                vid.defaultMuted = true;
-                vid.playsInline = true;
-                vid.loop = true;
+                try {
+                    vid.muted = true;
+                    vid.defaultMuted = true;
+                    vid.volume = 0;
+                    vid.playsInline = true;
+                    vid.loop = true;
+                } catch (e) {}
 
                 const onVideoReady = () => {
                     vid.dataset.failed = '0';
@@ -1747,14 +1787,26 @@
                     tryPlayHeroVideo();
                 };
 
+                const onVideoPlaying = () => {
+                    heroVideoIsPlaying = true;
+                    vid.dataset.failed = '0';
+                    const mediaBox = vid.closest('.hero-media-bg');
+                    if (mediaBox) mediaBox.classList.remove('use-fallback');
+                    removeHeroGestureListeners();
+                };
+
                 const onVideoFailed = () => {
-                    vid.dataset.failed = '1';
-                    activateHeroFallbackImage(banner);
+                    if (vid.networkState === HTMLMediaElement.NETWORK_NO_SOURCE || vid.error) {
+                        vid.dataset.failed = '1';
+                        activateHeroFallbackImage(banner);
+                    }
                 };
 
                 vid.addEventListener('loadedmetadata', onVideoReady, { passive: true });
                 vid.addEventListener('loadeddata', onVideoReady, { passive: true });
                 vid.addEventListener('canplay', onVideoReady, { passive: true });
+                vid.addEventListener('canplaythrough', onVideoReady, { passive: true });
+                vid.addEventListener('playing', onVideoPlaying, { passive: true });
                 vid.addEventListener('error', onVideoFailed, { passive: true });
                 vid.addEventListener('abort', onVideoFailed, { passive: true });
 
@@ -1766,16 +1818,29 @@
                 } catch (e) {}
             }
 
-            if (!document.body.dataset.heroGlobalBound) {
-                document.body.dataset.heroGlobalBound = '1';
-                const unlockHeroOnGesture = () => tryPlayHeroVideo();
+            if (!window.__vsfHeroGestureUnlock) {
+                const unlockHeroOnGesture = () => {
+                    if (!heroVideoIsPlaying) {
+                        tryPlayHeroVideo();
+                    } else {
+                        removeHeroGestureListeners();
+                    }
+                };
+                window.__vsfHeroGestureUnlock = unlockHeroOnGesture;
                 document.addEventListener('touchstart', unlockHeroOnGesture, { passive: true });
                 document.addEventListener('pointerdown', unlockHeroOnGesture, { passive: true });
                 document.addEventListener('click', unlockHeroOnGesture, { passive: true });
+                document.addEventListener('keydown', unlockHeroOnGesture, { passive: true });
+                window.addEventListener('scroll', unlockHeroOnGesture, { passive: true });
+            }
+
+            if (!document.body.dataset.heroGlobalBound) {
+                document.body.dataset.heroGlobalBound = '1';
                 document.addEventListener('visibilitychange', () => {
                     if (!document.hidden) {
                         if (manualThemeOverride === null) syncSystemTheme();
                         syncResponsiveLayout();
+                        tryPlayHeroVideo();
                     }
                 });
             }
@@ -1810,7 +1875,7 @@
         function updateOnlineStatus() {
             const banner = document.getElementById('offline-banner');
             if (!banner) return;
-            banner.style.display = navigator.onLine ? 'none' : 'block';
+            banner.style.display = isOnlineSafe() ? 'none' : 'block';
         }
 
         function stopHeaderDownloadAnimation(reset = false) {
@@ -1844,7 +1909,10 @@
             clearIntroTimers();
 
             const fillEl = document.getElementById('loaderFillBar');
-            const startTime = performance.now();
+            const nowFn = (typeof performance !== 'undefined' && typeof performance.now === 'function')
+                ? () => performance.now()
+                : () => Date.now();
+            const startTime = nowFn();
             let lastPct = -1;
 
             introFailTimeoutId = setTimeout(() => {
@@ -1854,8 +1922,9 @@
                 }
             }, INTRO_WATCHDOG_MS);
 
-            const frame = (now) => {
+            const frame = () => {
                 if (introFinished) return;
+                const now = nowFn();
                 const elapsed = Math.max(0, now - startTime);
                 const minDone = elapsed >= INTRO_DURATION_MS;
                 const canComplete = minDone && isDataFetched;
@@ -1874,10 +1943,18 @@
                     return;
                 }
 
-                introRafId = requestAnimationFrame(frame);
+                if (typeof requestAnimationFrame === 'function') {
+                    introRafId = requestAnimationFrame(frame);
+                } else {
+                    introRafId = setTimeout(frame, 16);
+                }
             };
 
-            introRafId = requestAnimationFrame(frame);
+            if (typeof requestAnimationFrame === 'function') {
+                introRafId = requestAnimationFrame(frame);
+            } else {
+                introRafId = setTimeout(frame, 16);
+            }
         }
 
         function resetCategoryFilter() {
@@ -1933,15 +2010,20 @@
 
             if (targetElem) {
                 const el = targetElem;
-                requestAnimationFrame(() => {
+                const runScroll = () => {
                     try {
                         el.scrollIntoView({ behavior: 'auto', block: 'center' });
                     } catch (e) {
-                        el.scrollIntoView();
+                        try { el.scrollIntoView(); } catch (e2) {}
                     }
                     document.querySelectorAll('.apk-card').forEach(c => c.classList.remove('highlighted-card'));
                     el.classList.add('highlighted-card');
-                });
+                };
+                if (typeof requestAnimationFrame === 'function') {
+                    requestAnimationFrame(runScroll);
+                } else {
+                    runScroll();
+                }
             }
         }
 
@@ -1977,7 +2059,7 @@
 
             renderQrWidget();
 
-            if (!navigator.onLine) {
+            if (!isOnlineSafe()) {
                 showIntroFailure("offline");
                 return;
             }
@@ -2204,30 +2286,30 @@
                 }
             };
 
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(done).catch(() => {
+            const fallbackExecCopy = () => {
+                try {
                     const temp = document.createElement('textarea');
                     temp.value = text;
                     temp.setAttribute('readonly', '');
                     temp.style.position = 'fixed';
                     temp.style.opacity = '0';
-                    document.body.appendChild(temp);
+                    const host = document.body || document.documentElement;
+                    host.appendChild(temp);
                     temp.select();
                     try { document.execCommand('copy'); } catch (e) {}
-                    document.body.removeChild(temp);
-                    done();
-                });
-            } else {
-                const temp = document.createElement('textarea');
-                temp.value = text;
-                temp.setAttribute('readonly', '');
-                temp.style.position = 'fixed';
-                temp.style.opacity = '0';
-                document.body.appendChild(temp);
-                temp.select();
-                try { document.execCommand('copy'); } catch (e) {}
-                document.body.removeChild(temp);
+                    host.removeChild(temp);
+                } catch (e) {}
                 done();
+            };
+
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                try {
+                    navigator.clipboard.writeText(text).then(done).catch(fallbackExecCopy);
+                } catch (e) {
+                    fallbackExecCopy();
+                }
+            } else {
+                fallbackExecCopy();
             }
         }
 
@@ -2249,7 +2331,15 @@
             const cleanId = String(appId || '').replace(/[^a-zA-Z0-9_-]/g, '');
             const directCardUrl = `${LIVE_DOMAIN_URL}#app-${cleanId}`;
             const message = encodeURIComponent(`Check out "${appName}" on VSF Studio Hub\n\nDirect Link: ${directCardUrl}`);
-            window.open(`https://api.whatsapp.com/send?text=${message}`, '_blank', 'noopener,noreferrer');
+            const waUrl = `https://api.whatsapp.com/send?text=${message}`;
+            try {
+                const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+                if (!opened) {
+                    window.location.assign(waUrl);
+                }
+            } catch (e) {
+                try { window.location.assign(waUrl); } catch (e2) {}
+            }
         }
 
         function openCardMenu(event, btnElem) {
@@ -2308,9 +2398,13 @@
 
         function openExternalDownloadLink(safeTargetUrl) {
             if (!safeTargetUrl || safeTargetUrl === "#") return;
-            const opened = window.open(safeTargetUrl, '_blank', 'noopener,noreferrer');
-            if (!opened) {
-                window.location.assign(safeTargetUrl);
+            try {
+                const opened = window.open(safeTargetUrl, '_blank', 'noopener,noreferrer');
+                if (!opened) {
+                    window.location.assign(safeTargetUrl);
+                }
+            } catch (e) {
+                try { window.location.assign(safeTargetUrl); } catch (e2) {}
             }
         }
 
