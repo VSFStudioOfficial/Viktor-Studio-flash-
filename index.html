@@ -1157,23 +1157,14 @@
             .hero-arena-wrap .obsidian-arena { width: clamp(160px, 18vw, 260px); max-width: 38%; max-height: 56%; }
         }
 
-        /* ====== UNTOUCHED CARDS GRID ====== */
-        .apk-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: clamp(10px, 1.5vw, 20px);
-            width: 100%;
-            margin-left: auto;
-            margin-right: auto;
-            align-items: stretch;
-        }
-        @media screen and (max-width: 340px) { .apk-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
-        @media screen and (min-width: 720px), screen and (orientation: landscape) and (min-width: 640px) { .apk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-        @media screen and (min-width: 1140px) { .apk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-        @media screen and (min-width: 2200px) { .apk-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-
+        /* ====== CARDS (BLACK BACKGROUND) ====== */
         .apk-card {
-            background: var(--card-bg);
+            --card-bg: #0b0e16;
+            --surface-2: #141a26;
+            --border-color: #242d3d;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            background: #0b0e16;
             border: 1px solid var(--border-color);
             border-radius: 0;
             display: flex;
@@ -1184,12 +1175,12 @@
             position: relative;
             overflow: visible;
             z-index: 1;
-            box-shadow: var(--shadow-card);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
             transition: border-color 0.12s ease, transform 0.12s ease;
         }
         @media (hover: hover) { .apk-card:hover { border-color: var(--primary-color); transform: translateY(-2px); } }
         .apk-card.menu-open { z-index: 90; }
-        .apk-card.highlighted-card { border-color: var(--blue-glow); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), var(--shadow-card); }
+        .apk-card.highlighted-card { border-color: var(--blue-glow); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), 0 8px 24px rgba(0, 0, 0, 0.45); }
 
         .media-container-wrapper { position: relative; width: 100%; aspect-ratio: 16 / 10; background: var(--surface-2); overflow: hidden; border-radius: 0; z-index: 2; flex-shrink: 0; }
         .media-poster-box { width: 100%; height: 100%; position: relative; overflow: hidden; background: var(--surface-2); }
@@ -1200,12 +1191,12 @@
         .media-container-wrapper.video-active .card-video-player-box { display: block; }
         .card-preview-video-tag { width: 100%; height: 100%; object-fit: cover; background: #090d16; display: block; outline: none; }
 
-        .card-content-area { padding: clamp(10px, 1.5vw, 14px); display: flex; flex-direction: column; justify-content: flex-start; flex: 1 1 auto; min-width: 0; width: 100%; z-index: 2; position: relative; }
+        .card-content-area { padding: clamp(10px, 1.5vw, 14px); display: flex; flex-direction: column; justify-content: flex-start; flex: 1 1 auto; min-width: 0; width: 100%; z-index: 2; position: relative; background: #0b0e16; }
         .card-top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 6px; position: relative; min-width: 0; }
         .card-category-badge { background: var(--surface-2); color: var(--text-muted); font-size: clamp(0.62rem, 1.5vw, 0.72rem); font-weight: 700; padding: 3px 7px; border-radius: 0; text-transform: uppercase; border: 1px solid var(--border-color); display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .card-menu-dots { background: var(--surface-2); border: 1px solid var(--border-color); border-radius: 0; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 6px; outline: none; flex-shrink: 0; }
         .card-menu-dots span { display: block; width: 12px; height: 2px; background-color: var(--text-muted); pointer-events: none; }
-        .card-popup-menu { position: absolute; right: 0; top: calc(100% + 4px); background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 0; display: none; z-index: 120; min-width: 148px; max-width: 176px; overflow: hidden; box-shadow: var(--shadow-card); }
+        .card-popup-menu { position: absolute; right: 0; top: calc(100% + 4px); background: #111622; border: 1px solid var(--border-color); border-radius: 0; display: none; z-index: 120; min-width: 148px; max-width: 176px; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); }
         .card-popup-menu.show { display: block; }
         .card-popup-option { background: transparent; border: none; border-bottom: 1px solid var(--border-color); color: var(--text-main); padding: 8px 10px; width: 100%; text-align: left; font-size: 0.74rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
         .card-popup-option:hover { background: var(--surface-2); }
@@ -1221,6 +1212,29 @@
         .video-btn:hover:not(.is-disabled) { border-color: var(--primary-color); }
         .video-btn.is-disabled { opacity: 0.45; pointer-events: none; }
         .empty-state-msg { color: var(--text-muted); grid-column: 1 / -1; text-align: center; padding: 36px 16px; font-weight: 600; font-size: clamp(0.85rem, 2vw, 0.95rem); }
+
+        /* ====== RESPONSIVE CELL / GRID ====== */
+        .apk-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(10px, 1.5vw, 20px);
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            align-items: stretch;
+        }
+        @media screen and (max-width: 340px) {
+            .apk-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+        }
+        @media screen and (min-width: 720px), screen and (orientation: landscape) and (min-width: 640px) {
+            .apk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media screen and (min-width: 1140px) {
+            .apk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        @media screen and (min-width: 2200px) {
+            .apk-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
@@ -1568,8 +1582,15 @@
             if (introFailTimeoutId !== null) { clearTimeout(introFailTimeoutId); introFailTimeoutId = null; }
         }
 
+        function resetRefreshButton() {
+            if (refreshResetGuard) { clearTimeout(refreshResetGuard); refreshResetGuard = null; }
+            const refreshBtn = document.getElementById('refreshServerBtn');
+            if (refreshBtn) refreshBtn.innerText = 'Sync';
+        }
+
         function showIntroFailure(reason = "") {
             clearIntroTimers(); introStarted = false; fetchStatus = 'error';
+            resetRefreshButton();
             setStatusMessage(reason ? `Connection issue (${reason}). Check internet & tap Retry.` : "Connection issue. Check internet & tap Retry.", true);
         }
 
@@ -1733,12 +1754,12 @@
             introRafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(frame) : setTimeout(frame, 16);
         }
 
-        function resetCategoryFilter() {
+        function resetCategoryFilter(shouldRender = true) {
             activeCategory = 'all';
             document.querySelectorAll('#pills-container .filter-pill').forEach(p => {
                 p.classList.toggle('active', p.getAttribute('data-cat') === 'all');
             });
-            renderFilteredCards();
+            if (shouldRender) renderFilteredCards();
         }
 
         function getNormalizedAppId(app, fallbackIndex = 0) {
@@ -1762,7 +1783,8 @@
                 activeSearchQuery = '';
                 const inp = document.getElementById('heroSearchInput');
                 if (inp) inp.value = '';
-                resetCategoryFilter();
+                resetCategoryFilter(false);
+                renderFilteredCards();
                 targetElem = candidateIds.map(id => id && document.getElementById(id)).find(Boolean) || null;
             }
             if (targetElem) {
@@ -1827,12 +1849,11 @@
             if (refreshBtn) refreshBtn.innerText = 'Wait';
             if (refreshResetGuard) { clearTimeout(refreshResetGuard); refreshResetGuard = null; }
             const gen = fetchAppsFromGitHub(() => {
-                if (refreshResetGuard) { clearTimeout(refreshResetGuard); refreshResetGuard = null; }
-                if (currentFetchGen === gen && refreshBtn) refreshBtn.innerText = 'Sync';
+                if (currentFetchGen === gen) resetRefreshButton();
             });
             refreshResetGuard = setTimeout(() => {
                 refreshResetGuard = null;
-                if (currentFetchGen === gen && refreshBtn && refreshBtn.innerText === 'Wait') refreshBtn.innerText = 'Sync';
+                if (currentFetchGen === gen) resetRefreshButton();
             }, FETCH_TIMEOUT_MS * GITHUB_DATA_SOURCES.length + 3000);
         }
 
@@ -1904,8 +1925,7 @@
             const trySource = (index, lastErr = "") => {
                 if (gen !== currentFetchGen) return;
                 if (index >= GITHUB_DATA_SOURCES.length) {
-                    const refreshBtn = document.getElementById('refreshServerBtn');
-                    if (refreshBtn) refreshBtn.innerText = 'Sync';
+                    resetRefreshButton();
                     if (!introFinished) showIntroFailure(lastErr || "fetch failed"); else finish('error');
                     return;
                 }
