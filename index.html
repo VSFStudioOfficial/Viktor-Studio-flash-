@@ -20,6 +20,8 @@
             --primary-color: #f97316;
             --secondary-color: #fb923c;
             --blue-glow: #38bdf8;
+            --sky-accent: #7dd3fc;
+            --sky-bright: #e0f2fe;
             --bg-color: #eef3fa;
             --card-bg: #ffffff;
             --surface-2: #e4ebf5;
@@ -68,41 +70,19 @@
         }
 
         @media screen and (min-width: 1280px) {
-            :root {
-                --container-max: 1200px;
-                --hero-max-width: 1200px;
-            }
+            :root { --container-max: 1200px; --hero-max-width: 1200px; }
         }
-
         @media screen and (min-width: 1600px) {
-            :root {
-                --container-max: 1320px;
-                --hero-max-width: 1320px;
-                --header-height: 62px;
-            }
+            :root { --container-max: 1320px; --hero-max-width: 1320px; --header-height: 62px; }
         }
-
         @media screen and (min-width: 1920px) {
-            :root {
-                --container-max: 1520px;
-                --hero-max-width: 1520px;
-                --header-height: 68px;
-            }
+            :root { --container-max: 1520px; --hero-max-width: 1520px; --header-height: 68px; }
         }
-
         @media screen and (min-width: 2560px) {
-            :root {
-                --container-max: 1840px;
-                --hero-max-width: 1840px;
-                --header-height: 78px;
-            }
+            :root { --container-max: 1840px; --hero-max-width: 1840px; --header-height: 78px; }
         }
-
         @media screen and (orientation: landscape) and (max-height: 500px) {
-            :root {
-                --header-height: 48px;
-                --hero-max-width: 100%;
-            }
+            :root { --header-height: 48px; --hero-max-width: 100%; }
         }
 
         *, *::before, *::after {
@@ -152,16 +132,16 @@
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(ellipse 65% 45% at 18% 20%, rgba(37, 99, 235, 0.14), transparent 70%),
-                radial-gradient(ellipse 60% 45% at 82% 28%, rgba(56, 189, 248, 0.12), transparent 70%),
-                radial-gradient(ellipse 70% 50% at 50% 88%, rgba(14, 165, 233, 0.12), transparent 72%);
+                radial-gradient(ellipse 65% 45% at 18% 20%, rgba(37, 99, 235, 0.16), transparent 70%),
+                radial-gradient(ellipse 60% 45% at 82% 28%, rgba(56, 189, 248, 0.15), transparent 70%),
+                radial-gradient(ellipse 70% 50% at 50% 88%, rgba(14, 165, 233, 0.14), transparent 72%);
             animation: smokeDriftLight 16s ease-in-out infinite alternate;
             transform: translateZ(0);
         }
 
         body:not(.is-loading) .ambient-blue-smoke {
             animation-play-state: paused;
-            opacity: 0.9;
+            opacity: 0.92;
         }
 
         @keyframes smokeDriftLight {
@@ -231,7 +211,7 @@
             transition: width 0.08s linear;
         }
 
-        /* ====== FLASH TRANSFORM FX ====== */
+        /* ====== FLASH TRANSFORM FX & UNIFIED HOME BACKDROP ====== */
         .pixel-blink-canvas {
             position: absolute;
             inset: 0;
@@ -244,20 +224,32 @@
 
         .fx-blue-smoke {
             position: absolute;
-            inset: -8%;
+            inset: -10%;
             background:
-                radial-gradient(circle at 28% 32%, rgba(96, 165, 250, 0.22), transparent 56%),
-                radial-gradient(circle at 74% 68%, rgba(186, 230, 253, 0.18), transparent 58%),
-                radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.14), transparent 72%);
+                radial-gradient(circle at 50% 50%, rgba(125, 211, 252, 0.24), transparent 52%),
+                radial-gradient(circle at 24% 30%, rgba(56, 189, 248, 0.22), transparent 58%),
+                radial-gradient(circle at 76% 70%, rgba(186, 230, 253, 0.18), transparent 60%);
             animation: introSmokeFluid 8s ease-in-out infinite alternate;
             will-change: transform, opacity;
             pointer-events: none;
             z-index: 2;
         }
 
+        .hero-grid-aura {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(125, 211, 252, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(125, 211, 252, 0.07) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.22) 78%, transparent 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
         @keyframes introSmokeFluid {
             0% { transform: translate3d(-2%, -1.5%, 0) scale3d(1, 1, 1); opacity: 0.88; }
-            100% { transform: translate3d(2%, 1.5%, 0) scale3d(1.03, 1.03, 1); opacity: 1; }
+            100% { transform: translate3d(2%, 1.5%, 0) scale3d(1.04, 1.04, 1); opacity: 1; }
         }
 
         .flash-sweep {
@@ -267,7 +259,7 @@
                 115deg,
                 transparent 35%,
                 rgba(186, 230, 253, 0.16) 48%,
-                rgba(224, 242, 254, 0.28) 50%,
+                rgba(224, 242, 254, 0.3) 50%,
                 rgba(56, 189, 248, 0.14) 52%,
                 transparent 65%
             );
@@ -290,7 +282,7 @@
             width: 100%;
             height: 100vh;
             height: 100dvh;
-            background: radial-gradient(circle at 50% 45%, #102647 0%, #060e1d 76%);
+            background: radial-gradient(circle at 50% 45%, #122d54 0%, #060e1d 78%);
             color: #f0f9ff;
             display: flex;
             flex-direction: column;
@@ -340,7 +332,7 @@
             flex-shrink: 0;
             background: transparent;
             border: none;
-            filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.35));
+            filter: drop-shadow(0 0 22px rgba(125, 211, 252, 0.42));
         }
 
         .hero-arena-wrap {
@@ -351,17 +343,19 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: visible;
+            overflow: hidden;
             padding: clamp(10px, 3%, 24px);
         }
 
         .hero-arena-wrap .obsidian-arena {
-            width: clamp(88px, 16vw, 164px);
+            width: clamp(108px, 16vw, 220px);
+            max-width: 40%;
+            max-height: 58%;
             aspect-ratio: 1 / 1;
             height: auto;
             margin: 0;
-            opacity: 0.96;
-            filter: drop-shadow(0 0 24px rgba(186, 230, 253, 0.52));
+            opacity: 0.98;
+            filter: drop-shadow(0 0 28px rgba(125, 211, 252, 0.58));
         }
 
         .sky-square-orbit {
@@ -376,7 +370,7 @@
         .sky-square-frame {
             position: absolute;
             inset: 6%;
-            border: 1.2px solid rgba(224, 242, 254, 0.72);
+            border: 1.2px solid rgba(224, 242, 254, 0.78);
             border-radius: 0;
             background: transparent;
         }
@@ -384,7 +378,7 @@
         .sky-square-frame-inner {
             position: absolute;
             inset: 17%;
-            border: 1.2px dashed rgba(125, 211, 252, 0.68);
+            border: 1.2px dashed rgba(125, 211, 252, 0.74);
             border-radius: 0;
             animation: innerFrameCounter 5.2s linear infinite;
             will-change: transform;
@@ -394,7 +388,7 @@
             position: absolute;
             width: 9px;
             height: 9px;
-            background: linear-gradient(135deg, rgba(224, 242, 254, 0.95), rgba(56, 189, 248, 0.55));
+            background: linear-gradient(135deg, rgba(224, 242, 254, 0.98), rgba(56, 189, 248, 0.65));
             border: 1px solid #e0f2fe;
             border-radius: 0;
             will-change: transform, opacity;
@@ -409,7 +403,7 @@
             position: absolute;
             width: 11px;
             height: 11px;
-            background: linear-gradient(135deg, rgba(240, 249, 255, 0.85), rgba(125, 211, 252, 0.45));
+            background: linear-gradient(135deg, rgba(240, 249, 255, 0.9), rgba(125, 211, 252, 0.52));
             border: 1px solid #bae6fd;
             border-radius: 0;
             pointer-events: none;
@@ -449,11 +443,11 @@
         }
 
         @keyframes squareGlideSmooth {
-            0%   { transform: translate3d(-26px, -26px, 0) rotate(0deg); opacity: 0.85; }
-            25%  { transform: translate3d(26px, -26px, 0) rotate(90deg); opacity: 1; }
-            50%  { transform: translate3d(26px, 26px, 0) rotate(180deg); opacity: 0.88; }
-            75%  { transform: translate3d(-26px, 26px, 0) rotate(270deg); opacity: 1; }
-            100% { transform: translate3d(-26px, -26px, 0) rotate(360deg); opacity: 0.85; }
+            0%   { transform: translate3d(-20%, -20%, 0) rotate(0deg); opacity: 0.85; }
+            25%  { transform: translate3d(20%, -20%, 0) rotate(90deg); opacity: 1; }
+            50%  { transform: translate3d(20%, 20%, 0) rotate(180deg); opacity: 0.88; }
+            75%  { transform: translate3d(-20%, 20%, 0) rotate(270deg); opacity: 1; }
+            100% { transform: translate3d(-20%, -20%, 0) rotate(360deg); opacity: 0.85; }
         }
 
         .obsidian-blade-track {
@@ -475,7 +469,7 @@
             top: 0;
             width: 18px;
             height: 4px;
-            background: rgba(186, 230, 253, 0.55);
+            background: rgba(186, 230, 253, 0.58);
             border: 1px solid #e0f2fe;
             border-radius: 0;
         }
@@ -483,7 +477,7 @@
         .black-blade-bar.bottom-bar {
             top: auto;
             bottom: 0;
-            background: rgba(125, 211, 252, 0.55);
+            background: rgba(125, 211, 252, 0.58);
             border-color: #bae6fd;
         }
 
@@ -491,7 +485,7 @@
             position: absolute;
             width: 12px;
             height: 12px;
-            background: rgba(186, 230, 253, 0.42);
+            background: rgba(186, 230, 253, 0.45);
             border: 1px solid #e0f2fe;
             border-radius: 0;
             will-change: transform, opacity;
@@ -518,14 +512,14 @@
         .quad-box {
             width: 100%;
             height: 100%;
-            background: linear-gradient(145deg, rgba(224, 242, 254, 0.72), rgba(56, 189, 248, 0.45));
+            background: linear-gradient(145deg, rgba(224, 242, 254, 0.78), rgba(56, 189, 248, 0.48));
             border: 1.5px solid #f0f9ff;
             border-radius: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             will-change: transform, opacity;
-            box-shadow: 0 0 12px rgba(186, 230, 253, 0.55);
+            box-shadow: 0 0 12px rgba(186, 230, 253, 0.58);
         }
 
         .quad-box::after {
@@ -547,55 +541,46 @@
             50%      { transform: translate3d(0, 0, 0) scale3d(1.08, 1.08, 1) rotate(180deg); opacity: 1; }
             75%      { transform: translate3d(-3px, 0, 0) scale3d(0.9, 0.9, 1) rotate(270deg); opacity: 0.9; }
         }
-
         @keyframes quadShiftTR {
             0%, 100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(0deg); opacity: 1; }
             25%      { transform: translate3d(4px, -4px, 0) scale3d(0.84, 0.84, 1) rotate(-90deg); opacity: 0.85; }
             50%      { transform: translate3d(0, 0, 0) scale3d(1.08, 1.08, 1) rotate(-180deg); opacity: 1; }
             75%      { transform: translate3d(3px, 0, 0) scale3d(0.9, 0.9, 1) rotate(-270deg); opacity: 0.9; }
         }
-
         @keyframes quadShiftBL {
             0%, 100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(0deg); opacity: 1; }
             25%      { transform: translate3d(-4px, 4px, 0) scale3d(0.84, 0.84, 1) rotate(-90deg); opacity: 0.85; }
             50%      { transform: translate3d(0, 0, 0) scale3d(1.08, 1.08, 1) rotate(-180deg); opacity: 1; }
             75%      { transform: translate3d(-3px, 0, 0) scale3d(0.9, 0.9, 1) rotate(-270deg); opacity: 0.9; }
         }
-
         @keyframes quadShiftBR {
             0%, 100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(0deg); opacity: 1; }
             25%      { transform: translate3d(4px, 4px, 0) scale3d(0.84, 0.84, 1) rotate(90deg); opacity: 0.85; }
             50%      { transform: translate3d(0, 0, 0) scale3d(1.08, 1.08, 1) rotate(180deg); opacity: 1; }
             75%      { transform: translate3d(3px, 0, 0) scale3d(0.9, 0.9, 1) rotate(270deg); opacity: 0.9; }
         }
-
         @keyframes bladeSpinCWFluid {
             0% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.96, 0.96, 1); }
             50% { transform: translate3d(0, 0, 0) rotate(180deg) scale3d(1.04, 1.04, 1); }
             100% { transform: translate3d(0, 0, 0) rotate(360deg) scale3d(0.96, 0.96, 1); }
         }
-
         @keyframes bladeSpinCCWFluid {
             0% { transform: translate3d(0, 0, 0) rotate(360deg) scale3d(1.03, 1.03, 1); }
             50% { transform: translate3d(0, 0, 0) rotate(180deg) scale3d(0.95, 0.95, 1); }
             100% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(1.03, 1.03, 1); }
         }
-
         @keyframes shardGlideTL {
             0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.96, 0.96, 1); opacity: 0.78; }
             50% { transform: translate3d(6px, 6px, 0) rotate(45deg) scale3d(1.05, 1.05, 1); opacity: 1; }
         }
-
         @keyframes shardGlideTR {
             0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.96, 0.96, 1); opacity: 0.78; }
             50% { transform: translate3d(-6px, 6px, 0) rotate(-45deg) scale3d(1.05, 1.05, 1); opacity: 1; }
         }
-
         @keyframes shardGlideBL {
             0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.96, 0.96, 1); opacity: 0.78; }
             50% { transform: translate3d(6px, -6px, 0) rotate(-45deg) scale3d(1.05, 1.05, 1); opacity: 1; }
         }
-
         @keyframes shardGlideBR {
             0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.96, 0.96, 1); opacity: 0.78; }
             50% { transform: translate3d(-6px, -6px, 0) rotate(45deg) scale3d(1.05, 1.05, 1); opacity: 1; }
@@ -625,7 +610,6 @@
             will-change: opacity, color, text-shadow;
             animation: textPixelBlink 2.2s steps(1, end) infinite;
         }
-
         .pixel-char.space { width: 0.35em; }
 
         @keyframes textPixelBlink {
@@ -952,8 +936,9 @@
         }
 
         .hero-banner-section {
-            background: radial-gradient(circle at 50% 48%, #102647 0%, #071122 80%);
-            border: 1px solid rgba(186, 230, 253, 0.36);
+            background:
+                radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.22) 0%, rgba(16, 38, 71, 0.92) 48%, #060e1d 90%);
+            border: 1px solid rgba(186, 230, 253, 0.42);
             border-radius: 0;
             margin-bottom: clamp(14px, 2.2vw, 24px);
             margin-left: auto;
@@ -962,14 +947,14 @@
             overflow: hidden;
             z-index: 1;
             width: 100%;
-            max-width: var(--hero-max-width);
+            max-width: min(var(--hero-max-width), 100%);
             aspect-ratio: 16 / 9;
-            height: auto;
+            min-height: clamp(220px, 28vw, 560px);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: clamp(4px, 1vw, 10px);
-            box-shadow: var(--shadow-card);
+            gap: clamp(6px, 1vw, 12px);
+            box-shadow: var(--shadow-card), inset 0 0 48px rgba(56, 189, 248, 0.14);
             isolation: isolate;
         }
 
@@ -979,8 +964,8 @@
             left: 0;
             right: 0;
             bottom: 0;
-            height: 44%;
-            background: linear-gradient(to top, rgba(4, 10, 20, 0.65), transparent);
+            height: 46%;
+            background: linear-gradient(to top, rgba(4, 10, 20, 0.72), transparent);
             z-index: 3;
             pointer-events: none;
         }
@@ -1056,7 +1041,7 @@
             height: 100%;
             z-index: 1;
             pointer-events: none;
-            overflow: visible;
+            overflow: hidden;
             background: radial-gradient(circle at 50% 48%, #102647 0%, #071122 80%);
         }
 
@@ -1070,20 +1055,6 @@
             flex-direction: column;
             align-items: flex-start;
             gap: clamp(3px, 0.7vw, 8px);
-        }
-
-        @media screen and (orientation: landscape) and (max-height: 500px) {
-            .hero-banner-section {
-                aspect-ratio: auto;
-                min-height: 210px;
-                justify-content: space-between;
-            }
-            .hero-top-bar { padding: 8px 14px 0; }
-            .hero-search-bar { min-height: 32px; padding: 3px 12px; }
-            .hero-overlay-content { padding: 8px 14px 12px; gap: 4px; }
-            .hero-overlay-title { font-size: clamp(1rem, 2.2vw, 1.35rem); }
-            .hero-overlay-subtitle { font-size: clamp(0.72rem, 1.4vw, 0.86rem); }
-            .filter-pill { min-height: 26px; padding: 3px 10px; font-size: 0.68rem; }
         }
 
         .hero-title-row {
@@ -1157,6 +1128,36 @@
             font-weight: 700;
         }
 
+        @media screen and (orientation: landscape),
+               screen and (min-width: 900px) {
+            .hero-banner-section {
+                aspect-ratio: auto;
+                height: min(68dvh, 760px);
+                min-height: clamp(290px, 62dvh, 520px);
+                max-width: var(--hero-max-width);
+                padding-inline: clamp(8px, 1.5vw, 24px);
+            }
+            .hero-top-bar { padding: clamp(8px, 1.4vw, 18px) clamp(10px, 2vw, 24px) 0; }
+            .hero-search-bar { min-height: clamp(38px, 6vh, 54px); }
+            .hero-overlay-content { padding: clamp(6px, 1vw, 16px) clamp(10px, 2vw, 24px) clamp(10px, 2vw, 24px); gap: clamp(4px, 0.8vw, 10px); }
+            .hero-arena-wrap .obsidian-arena { width: clamp(132px, 20vw, 300px); max-width: 44%; max-height: 62%; }
+            .hero-overlay-title { font-size: clamp(1.35rem, 2.8vw, 2.6rem); }
+            .hero-overlay-subtitle { font-size: clamp(0.86rem, 1.45vw, 1.25rem); }
+        }
+
+        @media screen and (orientation: landscape) and (max-height: 540px) {
+            .hero-banner-section { height: auto; min-height: 300px; max-height: none; padding-bottom: 10px; }
+            .hero-arena-wrap .obsidian-arena { width: clamp(110px, 16vw, 180px); max-height: 52%; }
+            .category-filter-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+            .filter-pill { flex: 0 0 auto; }
+        }
+
+        @media screen and (min-width: 1024px) {
+            .hero-banner-section { height: clamp(460px, 62dvh, 720px); min-height: 460px; max-width: var(--hero-max-width); padding-inline: clamp(12px, 2vw, 32px); }
+            .hero-arena-wrap .obsidian-arena { width: clamp(160px, 18vw, 260px); max-width: 38%; max-height: 56%; }
+        }
+
+        /* ====== UNTOUCHED CARDS GRID ====== */
         .apk-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1166,22 +1167,10 @@
             margin-right: auto;
             align-items: stretch;
         }
-
-        @media screen and (max-width: 340px) {
-            .apk-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-        }
-
-        @media screen and (min-width: 720px), screen and (orientation: landscape) and (min-width: 640px) {
-            .apk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        }
-
-        @media screen and (min-width: 1140px) {
-            .apk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        }
-
-        @media screen and (min-width: 2200px) {
-            .apk-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-        }
+        @media screen and (max-width: 340px) { .apk-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+        @media screen and (min-width: 720px), screen and (orientation: landscape) and (min-width: 640px) { .apk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media screen and (min-width: 1140px) { .apk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        @media screen and (min-width: 2200px) { .apk-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
         .apk-card {
             background: var(--card-bg);
@@ -1198,293 +1187,48 @@
             box-shadow: var(--shadow-card);
             transition: border-color 0.12s ease, transform 0.12s ease;
         }
-
-        @media (hover: hover) {
-            .apk-card:hover {
-                border-color: var(--primary-color);
-                transform: translateY(-2px);
-            }
-        }
-
+        @media (hover: hover) { .apk-card:hover { border-color: var(--primary-color); transform: translateY(-2px); } }
         .apk-card.menu-open { z-index: 90; }
-        .apk-card.highlighted-card {
-            border-color: var(--blue-glow);
-            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), var(--shadow-card);
-        }
+        .apk-card.highlighted-card { border-color: var(--blue-glow); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), var(--shadow-card); }
 
-        .media-container-wrapper {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            background: var(--surface-2);
-            overflow: hidden;
-            border-radius: 0;
-            z-index: 2;
-            flex-shrink: 0;
-        }
-
-        .media-poster-box {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            overflow: hidden;
-            background: var(--surface-2);
-        }
-
-        .media-poster-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-            display: block;
-        }
-
-        .card-play-overlay-btn {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: var(--btn-bg);
-            color: var(--btn-text);
-            padding: 6px 14px;
-            border-radius: 0;
-            font-size: clamp(0.72rem, 1.8vw, 0.8rem);
-            font-weight: 700;
-            cursor: pointer;
-            border: 1px solid var(--secondary-color);
-            z-index: 5;
-        }
-
-        .card-video-player-box {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            background: #090d16;
-            display: none;
-            z-index: 6;
-        }
-
-        .media-container-wrapper.video-active .media-poster-box,
-        .media-container-wrapper.video-active .card-play-overlay-btn { display: none; }
+        .media-container-wrapper { position: relative; width: 100%; aspect-ratio: 16 / 10; background: var(--surface-2); overflow: hidden; border-radius: 0; z-index: 2; flex-shrink: 0; }
+        .media-poster-box { width: 100%; height: 100%; position: relative; overflow: hidden; background: var(--surface-2); }
+        .media-poster-box img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+        .card-play-overlay-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--btn-bg); color: var(--btn-text); padding: 6px 14px; border-radius: 0; font-size: clamp(0.72rem, 1.8vw, 0.8rem); font-weight: 700; cursor: pointer; border: 1px solid var(--secondary-color); z-index: 5; }
+        .card-video-player-box { position: relative; width: 100%; height: 100%; background: #090d16; display: none; z-index: 6; }
+        .media-container-wrapper.video-active .media-poster-box, .media-container-wrapper.video-active .card-play-overlay-btn { display: none; }
         .media-container-wrapper.video-active .card-video-player-box { display: block; }
+        .card-preview-video-tag { width: 100%; height: 100%; object-fit: cover; background: #090d16; display: block; outline: none; }
 
-        .card-preview-video-tag {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            background: #090d16;
-            display: block;
-            outline: none;
-        }
-
-        .card-content-area {
-            padding: clamp(10px, 1.5vw, 14px);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            flex: 1 1 auto;
-            min-width: 0;
-            width: 100%;
-            z-index: 2;
-            position: relative;
-        }
-
-        .card-top-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            gap: 6px;
-            position: relative;
-            min-width: 0;
-        }
-
-        .card-category-badge {
-            background: var(--surface-2);
-            color: var(--text-muted);
-            font-size: clamp(0.62rem, 1.5vw, 0.72rem);
-            font-weight: 700;
-            padding: 3px 7px;
-            border-radius: 0;
-            text-transform: uppercase;
-            border: 1px solid var(--border-color);
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            min-width: 0;
-            max-width: 100%;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .card-menu-dots {
-            background: var(--surface-2);
-            border: 1px solid var(--border-color);
-            border-radius: 0;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            padding: 6px;
-            outline: none;
-            flex-shrink: 0;
-        }
-
-        .card-menu-dots span {
-            display: block;
-            width: 12px;
-            height: 2px;
-            background-color: var(--text-muted);
-            pointer-events: none;
-        }
-
-        .card-popup-menu {
-            position: absolute;
-            right: 0;
-            top: calc(100% + 4px);
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 0;
-            display: none;
-            z-index: 120;
-            min-width: 148px;
-            max-width: 176px;
-            overflow: hidden;
-            box-shadow: var(--shadow-card);
-        }
-
+        .card-content-area { padding: clamp(10px, 1.5vw, 14px); display: flex; flex-direction: column; justify-content: flex-start; flex: 1 1 auto; min-width: 0; width: 100%; z-index: 2; position: relative; }
+        .card-top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 6px; position: relative; min-width: 0; }
+        .card-category-badge { background: var(--surface-2); color: var(--text-muted); font-size: clamp(0.62rem, 1.5vw, 0.72rem); font-weight: 700; padding: 3px 7px; border-radius: 0; text-transform: uppercase; border: 1px solid var(--border-color); display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .card-menu-dots { background: var(--surface-2); border: 1px solid var(--border-color); border-radius: 0; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 6px; outline: none; flex-shrink: 0; }
+        .card-menu-dots span { display: block; width: 12px; height: 2px; background-color: var(--text-muted); pointer-events: none; }
+        .card-popup-menu { position: absolute; right: 0; top: calc(100% + 4px); background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 0; display: none; z-index: 120; min-width: 148px; max-width: 176px; overflow: hidden; box-shadow: var(--shadow-card); }
         .card-popup-menu.show { display: block; }
-
-        .card-popup-option {
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 8px 10px;
-            width: 100%;
-            text-align: left;
-            font-size: 0.74rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
+        .card-popup-option { background: transparent; border: none; border-bottom: 1px solid var(--border-color); color: var(--text-main); padding: 8px 10px; width: 100%; text-align: left; font-size: 0.74rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
         .card-popup-option:hover { background: var(--surface-2); }
         .card-popup-option:last-child { border-bottom: none; }
 
-        .app-name {
-            font-size: clamp(0.88rem, 2vw, 1.04rem);
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 6px;
-            line-height: 1.28;
-            overflow-wrap: anywhere;
-            display: -webkit-box;
-            line-clamp: 2;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .app-desc {
-            font-size: clamp(0.75rem, 1.75vw, 0.85rem);
-            color: var(--text-muted);
-            margin-bottom: 12px;
-            line-height: 1.4;
-            overflow-wrap: anywhere;
-            display: -webkit-box;
-            line-clamp: 3;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .card-links-group {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 6px;
-            width: 100%;
-            margin-top: auto;
-        }
-
-        .download-btn {
-            min-width: 0;
-            min-height: 36px;
-            text-align: center;
-            font-weight: 700;
-            padding: 7px 6px;
-            border-radius: 0;
-            text-decoration: none;
-            font-size: clamp(0.72rem, 1.65vw, 0.82rem);
-            cursor: pointer;
-            background: var(--btn-bg);
-            color: var(--btn-text);
-            border: 1px solid var(--secondary-color);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.12s ease, transform 0.1s ease;
-        }
-
+        .app-name { font-size: clamp(0.88rem, 2vw, 1.04rem); font-weight: 700; color: var(--text-main); margin-bottom: 6px; line-height: 1.28; overflow-wrap: anywhere; display: -webkit-box; line-clamp: 2; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .app-desc { font-size: clamp(0.75rem, 1.75vw, 0.85rem); color: var(--text-muted); margin-bottom: 12px; line-height: 1.4; overflow-wrap: anywhere; display: -webkit-box; line-clamp: 3; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-links-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; margin-top: auto; }
+        .download-btn { min-width: 0; min-height: 36px; text-align: center; font-weight: 700; padding: 7px 6px; border-radius: 0; text-decoration: none; font-size: clamp(0.72rem, 1.65vw, 0.82rem); cursor: pointer; background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--secondary-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; justify-content: center; transition: opacity 0.12s ease, transform 0.1s ease; }
         .download-btn:active { transform: scale(0.98); }
         .download-btn.is-disabled { opacity: 0.45; pointer-events: none; }
-
-        .video-btn {
-            min-width: 0;
-            min-height: 36px;
-            text-align: center;
-            font-weight: 600;
-            padding: 7px 6px;
-            border-radius: 0;
-            text-decoration: none;
-            font-size: clamp(0.72rem, 1.65vw, 0.82rem);
-            cursor: pointer;
-            background: var(--surface-2);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.12s ease, border-color 0.12s ease;
-        }
-
+        .video-btn { min-width: 0; min-height: 36px; text-align: center; font-weight: 600; padding: 7px 6px; border-radius: 0; text-decoration: none; font-size: clamp(0.72rem, 1.65vw, 0.82rem); cursor: pointer; background: var(--surface-2); color: var(--text-main); border: 1px solid var(--border-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; justify-content: center; transition: background-color 0.12s ease, border-color 0.12s ease; }
         .video-btn:hover:not(.is-disabled) { border-color: var(--primary-color); }
         .video-btn.is-disabled { opacity: 0.45; pointer-events: none; }
-
-        .empty-state-msg {
-            color: var(--text-muted);
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 36px 16px;
-            font-weight: 600;
-            font-size: clamp(0.85rem, 2vw, 0.95rem);
-        }
+        .empty-state-msg { color: var(--text-muted); grid-column: 1 / -1; text-align: center; padding: 36px 16px; font-weight: 600; font-size: clamp(0.85rem, 2vw, 0.95rem); }
 
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-            }
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
         }
     </style>
 </head>
 <body id="mainBody" class="is-loading white-mode" aria-busy="true">
-
-    <div class="ambient-bg-layer" aria-hidden="true">
-        <div class="ambient-blue-smoke"></div>
-    </div>
-
+    <div class="ambient-bg-layer" aria-hidden="true"><div class="ambient-blue-smoke"></div></div>
     <div id="offline-banner" role="status" aria-live="polite">No Internet Connection. Waiting for connection...</div>
 
     <!-- ====== LOADING SCREEN ====== -->
@@ -1503,29 +1247,11 @@
                     <span class="sky-moving-box b3"></span>
                     <span class="sky-moving-box b4"></span>
                 </div>
-
                 <span class="sky-roaming-square"></span>
-
-                <div class="obsidian-blade-track track-outer">
-                    <span class="black-blade-bar top-bar"></span>
-                    <span class="black-blade-bar bottom-bar"></span>
-                </div>
-                <div class="obsidian-blade-track track-inner">
-                    <span class="black-blade-bar top-bar"></span>
-                    <span class="black-blade-bar bottom-bar"></span>
-                </div>
-
-                <div class="obsidian-shard s-tl"></div>
-                <div class="obsidian-shard s-tr"></div>
-                <div class="obsidian-shard s-bl"></div>
-                <div class="obsidian-shard s-br"></div>
-
-                <div class="core-quad-grid">
-                    <div class="quad-box q1"></div>
-                    <div class="quad-box q2"></div>
-                    <div class="quad-box q3"></div>
-                    <div class="quad-box q4"></div>
-                </div>
+                <div class="obsidian-blade-track track-outer"><span class="black-blade-bar top-bar"></span><span class="black-blade-bar bottom-bar"></span></div>
+                <div class="obsidian-blade-track track-inner"><span class="black-blade-bar top-bar"></span><span class="black-blade-bar bottom-bar"></span></div>
+                <div class="obsidian-shard s-tl"></div><div class="obsidian-shard s-tr"></div><div class="obsidian-shard s-bl"></div><div class="obsidian-shard s-br"></div>
+                <div class="core-quad-grid"><div class="quad-box q1"></div><div class="quad-box q2"></div><div class="quad-box q3"></div><div class="quad-box q4"></div></div>
             </div>
 
             <div class="intro-status-group">
@@ -1535,9 +1261,7 @@
                 </div>
                 <div class="intro-tagline">Official App Hub &amp; Creator Files</div>
                 <div class="loading-percentage" id="loadingPercentText" aria-live="polite">Loading VSFT Victor Studio flash transform: 0%</div>
-                <div class="loader-bar">
-                    <div class="loader-fill" id="loaderFillBar"></div>
-                </div>
+                <div class="loader-bar"><div class="loader-fill" id="loaderFillBar"></div></div>
                 <button type="button" class="intro-retry-btn" id="introRetryBtn" onclick="retryInitialLoad()">Retry Connection</button>
             </div>
         </div>
@@ -1568,10 +1292,7 @@
                 </div>
             </div>
         </div>
-
-        <div class="header-download-track" id="headerDownloadTrack" aria-hidden="true">
-            <div class="header-download-fill" id="headerDownloadFill"></div>
-        </div>
+        <div class="header-download-track" id="headerDownloadTrack" aria-hidden="true"><div class="header-download-fill" id="headerDownloadFill"></div></div>
     </header>
 
     <main class="main-content-wrapper" id="mainContentWrapper" tabindex="-1">
@@ -1580,6 +1301,7 @@
                 <div class="hero-media-bg">
                     <canvas id="heroPixelCanvas" class="pixel-blink-canvas" aria-hidden="true"></canvas>
                     <div class="fx-blue-smoke" aria-hidden="true"></div>
+                    <div class="hero-grid-aura" aria-hidden="true"></div>
                     <div class="flash-sweep" aria-hidden="true"></div>
 
                     <div class="hero-arena-wrap" aria-hidden="true">
@@ -1592,29 +1314,11 @@
                                 <span class="sky-moving-box b3"></span>
                                 <span class="sky-moving-box b4"></span>
                             </div>
-
                             <span class="sky-roaming-square"></span>
-
-                            <div class="obsidian-blade-track track-outer">
-                                <span class="black-blade-bar top-bar"></span>
-                                <span class="black-blade-bar bottom-bar"></span>
-                            </div>
-                            <div class="obsidian-blade-track track-inner">
-                                <span class="black-blade-bar top-bar"></span>
-                                <span class="black-blade-bar bottom-bar"></span>
-                            </div>
-
-                            <div class="obsidian-shard s-tl"></div>
-                            <div class="obsidian-shard s-tr"></div>
-                            <div class="obsidian-shard s-bl"></div>
-                            <div class="obsidian-shard s-br"></div>
-
-                            <div class="core-quad-grid">
-                                <div class="quad-box q1"></div>
-                                <div class="quad-box q2"></div>
-                                <div class="quad-box q3"></div>
-                                <div class="quad-box q4"></div>
-                            </div>
+                            <div class="obsidian-blade-track track-outer"><span class="black-blade-bar top-bar"></span><span class="black-blade-bar bottom-bar"></span></div>
+                            <div class="obsidian-blade-track track-inner"><span class="black-blade-bar top-bar"></span><span class="black-blade-bar bottom-bar"></span></div>
+                            <div class="obsidian-shard s-tl"></div><div class="obsidian-shard s-tr"></div><div class="obsidian-shard s-bl"></div><div class="obsidian-shard s-br"></div>
+                            <div class="core-quad-grid"><div class="quad-box q1"></div><div class="quad-box q2"></div><div class="quad-box q3"></div><div class="quad-box q4"></div></div>
                         </div>
                     </div>
                 </div>
@@ -1637,10 +1341,10 @@
                     </div>
                     <p class="hero-overlay-subtitle">Welcome to the VSFT Victor Studio flash transform and find unexpected files</p>
                     <div class="category-filter-bar" id="pills-container">
-                        <button type="button" class="filter-pill active" onclick="filterCategory('all', this)">All Files</button>
-                        <button type="button" class="filter-pill" onclick="filterCategory('music', this)">Music Production</button>
-                        <button type="button" class="filter-pill" onclick="filterCategory('dev', this)">Development</button>
-                        <button type="button" class="filter-pill" onclick="filterCategory('tools', this)">Utilities</button>
+                        <button type="button" class="filter-pill active" data-cat="all" onclick="filterCategory('all', this)">All Files</button>
+                        <button type="button" class="filter-pill" data-cat="music" onclick="filterCategory('music', this)">Music Production</button>
+                        <button type="button" class="filter-pill" data-cat="dev" onclick="filterCategory('dev', this)">Development</button>
+                        <button type="button" class="filter-pill" data-cat="tools" onclick="filterCategory('tools', this)">Utilities</button>
                     </div>
                 </div>
             </section>
@@ -1650,10 +1354,7 @@
     </main>
 
     <script>
-        const safeNow = () => (typeof performance !== 'undefined' && typeof performance.now === 'function')
-            ? performance.now()
-            : Date.now();
-
+        const safeNow = () => (typeof performance !== 'undefined' && typeof performance.now === 'function') ? performance.now() : Date.now();
         const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
         let prefersReducedMotion = Boolean(motionQuery && motionQuery.matches);
 
@@ -1661,20 +1362,12 @@
             const canvas = document.getElementById(canvasId);
             const stage = document.getElementById(stageId);
             const ctx = canvas && typeof canvas.getContext === 'function' ? canvas.getContext('2d') : null;
-            if (!canvas || !stage || !ctx) {
-                return { start() {}, stop() {}, refresh() {}, destroy() {} };
-            }
+            if (!canvas || !stage || !ctx) return { start() {}, stop() {}, refresh() {}, destroy() {} };
 
             const PIXEL_SIZE = 7;
             const PIXEL_GAP = 5;
             const STEP = PIXEL_SIZE + PIXEL_GAP;
-            let pixels = [];
-            let viewWidth = 0;
-            let viewHeight = 0;
-            let dpr = 1;
-            let rafId = null;
-            let isPaused = true;
-            let resizeTimer = null;
+            let pixels = [], viewWidth = 0, viewHeight = 0, dpr = 1, rafId = null, isPaused = true, resizeTimer = null;
 
             function hash2D(x, y) {
                 const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
@@ -1686,15 +1379,9 @@
                 const nextW = Math.max(1, Math.round(rect.width));
                 const nextH = Math.max(1, Math.round(rect.height));
                 const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+                if (!force && nextW === viewWidth && nextH === viewHeight && nextDpr === dpr && pixels.length > 0) return;
 
-                if (!force && nextW === viewWidth && nextH === viewHeight && nextDpr === dpr && pixels.length > 0) {
-                    return;
-                }
-
-                viewWidth = nextW;
-                viewHeight = nextH;
-                dpr = nextDpr;
-
+                viewWidth = nextW; viewHeight = nextH; dpr = nextDpr;
                 canvas.width = Math.round(viewWidth * dpr);
                 canvas.height = Math.round(viewHeight * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1702,15 +1389,10 @@
                 const cols = Math.min(260, Math.ceil(viewWidth / STEP));
                 const rows = Math.min(180, Math.ceil(viewHeight / STEP));
                 const nextPixels = [];
-
                 for (let r = 0; r < rows; r++) {
                     for (let c = 0; c < cols; c++) {
-                        const rndA = hash2D(c, r);
-                        const rndB = hash2D(c + 19, r + 47);
-                        const rndC = hash2D(c + 83, r + 13);
-
+                        const rndA = hash2D(c, r), rndB = hash2D(c + 19, r + 47), rndC = hash2D(c + 83, r + 13);
                         if (rndA > 0.34) continue;
-
                         nextPixels.push({
                             x: c * STEP + Math.floor((STEP - PIXEL_SIZE) * 0.5),
                             y: r * STEP + Math.floor((STEP - PIXEL_SIZE) * 0.5),
@@ -1729,15 +1411,11 @@
                 ctx.clearRect(0, 0, viewWidth, viewHeight);
                 for (let i = 0; i < pixels.length; i++) {
                     const p = pixels[i];
-                    const wave = prefersReducedMotion
-                        ? 0.65
-                        : (0.5 + 0.5 * Math.sin(now * p.speed + p.phase));
+                    const wave = prefersReducedMotion ? 0.65 : (0.5 + 0.5 * Math.sin(now * p.speed + p.phase));
                     const gated = Math.max(0, (wave - 0.38) / 0.62);
                     const alpha = gated * gated * p.maxAlpha;
                     if (alpha <= 0.012) continue;
-                    ctx.fillStyle = p.isLightBlue
-                        ? `rgba(224, 242, 254, ${alpha.toFixed(3)})`
-                        : `rgba(125, 211, 252, ${alpha.toFixed(3)})`;
+                    ctx.fillStyle = p.isLightBlue ? `rgba(224, 242, 254, ${alpha.toFixed(3)})` : `rgba(125, 211, 252, ${alpha.toFixed(3)})`;
                     ctx.fillRect(p.x, p.y, PIXEL_SIZE, PIXEL_SIZE);
                 }
             }
@@ -1746,46 +1424,28 @@
                 rafId = null;
                 if (isPaused || document.hidden) return;
                 draw(now);
-                if (!prefersReducedMotion) {
-                    rafId = requestAnimationFrame(tick);
-                }
+                if (!prefersReducedMotion) rafId = requestAnimationFrame(tick);
             }
 
             function start() {
                 isPaused = false;
                 rebuildGrid(true);
                 draw(safeNow());
-                if (!prefersReducedMotion && !document.hidden && rafId === null) {
-                    rafId = requestAnimationFrame(tick);
-                }
+                if (!prefersReducedMotion && !document.hidden && rafId === null) rafId = requestAnimationFrame(tick);
             }
 
             function stop() {
                 isPaused = true;
-                if (rafId !== null) {
-                    cancelAnimationFrame(rafId);
-                    rafId = null;
-                }
+                if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
             }
 
             const handleResize = () => {
                 if (resizeTimer) clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(() => {
-                    resizeTimer = null;
-                    rebuildGrid(false);
-                    draw(safeNow());
-                }, 100);
+                resizeTimer = setTimeout(() => { resizeTimer = null; rebuildGrid(false); draw(safeNow()); }, 100);
             };
-
             const handleVisibility = () => {
-                if (document.hidden) {
-                    if (rafId !== null) {
-                        cancelAnimationFrame(rafId);
-                        rafId = null;
-                    }
-                } else if (!isPaused && !prefersReducedMotion && rafId === null) {
-                    rafId = requestAnimationFrame(tick);
-                }
+                if (document.hidden && rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+                else if (!isPaused && !prefersReducedMotion && rafId === null) rafId = requestAnimationFrame(tick);
             };
 
             const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null;
@@ -1794,12 +1454,11 @@
             document.addEventListener('visibilitychange', handleVisibility);
 
             return {
-                start,
-                stop,
+                start, stop,
                 refresh: () => { rebuildGrid(true); draw(safeNow()); },
                 destroy: () => {
                     stop();
-                    if (resizeTimer) { clearTimeout(resizeTimer); resizeTimer = null; }
+                    if (resizeTimer) clearTimeout(resizeTimer);
                     if (ro) ro.disconnect();
                     window.removeEventListener('resize', handleResize);
                     document.removeEventListener('visibilitychange', handleVisibility);
@@ -1812,10 +1471,7 @@
             const titleEl = document.getElementById('pixelTitleText');
             if (!titleEl) return;
             titleEl.textContent = '';
-            if (prefersReducedMotion) {
-                titleEl.textContent = RAW_TITLE;
-                return;
-            }
+            if (prefersReducedMotion) { titleEl.textContent = RAW_TITLE; return; }
             const frag = document.createDocumentFragment();
             for (let i = 0; i < RAW_TITLE.length; i++) {
                 const ch = RAW_TITLE[i];
@@ -1831,45 +1487,27 @@
         const introPixelFX = createPixelBlinkController('introPixelCanvas', 'intro-screen');
         const heroPixelFX = createPixelBlinkController('heroPixelCanvas', 'heroBannerSection');
 
-        const REPO_OWNER = "VSFStudioOfficial";
-        const REPO_NAME = "Viktor-Studio-flash-";
-        const FILE_PATH = "apps.json";
+        const REPO_OWNER = "VSFStudioOfficial", REPO_NAME = "Viktor-Studio-flash-", FILE_PATH = "apps.json";
         const LIVE_DOMAIN_URL = "https://vsfstudioofficial.github.io/Viktor-Studio-flash-/";
-        const INTRO_DURATION_MS = 850;
-        const FETCH_TIMEOUT_MS = 12000;
-
+        const INTRO_DURATION_MS = 850, FETCH_TIMEOUT_MS = 12000;
         const GITHUB_DATA_SOURCES = [
             `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/refs/heads/main/${FILE_PATH}`,
             `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/${FILE_PATH}`
         ];
-
         const INTRO_WATCHDOG_MS = Math.max(14000, FETCH_TIMEOUT_MS * GITHUB_DATA_SOURCES.length + 2000);
-
         const CATEGORY_ALIASES = {
             music: ['music', 'audio', 'sound', 'beat', 'daw', 'studio'],
             dev: ['dev', 'development', 'code', 'coding', 'sdk', 'api', 'script'],
             tools: ['tools', 'tool', 'utility', 'utilities', 'util', 'helper']
         };
 
-        let allAppsData = [];
-        let activeDownloadInterval = null;
-        let downloadFinishTimeout = null;
-        let introRafId = null;
-        let introTimeoutId = null;
-        let introFailTimeoutId = null;
-        let orientationSyncTimer = null;
-        let refreshResetGuard = null;
-        let searchDebounceTimer = null;
-        let activeCategory = 'all';
-        let activeSearchQuery = '';
-        let fetchStatus = 'idle'; // 'idle' | 'loading' | 'ready' | 'error'
+        let allAppsData = [], activeDownloadInterval = null, downloadFinishTimeout = null;
+        let introRafId = null, introTimeoutId = null, introFailTimeoutId = null;
+        let orientationSyncTimer = null, refreshResetGuard = null, searchDebounceTimer = null;
+        let activeCategory = 'all', activeSearchQuery = '', fetchStatus = 'idle';
         let isWindowLoaded = document.readyState === 'complete';
-        let introStarted = false;
-        let introFinished = false;
-        let appInitialized = false;
-        let manualThemeOverride = 'white';
-        let currentFetchGen = 0;
-
+        let introStarted = false, introFinished = false, appInitialized = false;
+        let manualThemeOverride = 'white', currentFetchGen = 0;
         const copyResetTimers = new WeakMap();
 
         if (motionQuery) {
@@ -1879,19 +1517,11 @@
                 if (!introFinished) introPixelFX.refresh();
                 heroPixelFX.refresh();
             };
-            if (typeof motionQuery.addEventListener === 'function') {
-                motionQuery.addEventListener('change', onMotionChange);
-            } else if (typeof motionQuery.addListener === 'function') {
-                motionQuery.addListener(onMotionChange);
-            }
+            if (typeof motionQuery.addEventListener === 'function') motionQuery.addEventListener('change', onMotionChange);
+            else if (typeof motionQuery.addListener === 'function') motionQuery.addListener(onMotionChange);
         }
 
-        try {
-            if (window.localStorage) {
-                localStorage.removeItem("VSF_CACHED_APPS");
-                localStorage.removeItem("VSF_THEME_MODE");
-            }
-        } catch (e) {}
+        try { if (window.localStorage) { localStorage.removeItem("VSF_CACHED_APPS"); localStorage.removeItem("VSF_THEME_MODE"); } } catch (e) {}
 
         function getActiveHubUrl() {
             try {
@@ -1904,55 +1534,25 @@
             return LIVE_DOMAIN_URL;
         }
 
-        function isOnlineSafe() {
-            return typeof navigator === 'undefined' || typeof navigator.onLine !== 'boolean' ? true : navigator.onLine;
-        }
+        function isOnlineSafe() { return typeof navigator === 'undefined' || typeof navigator.onLine !== 'boolean' ? true : navigator.onLine; }
 
-        window.addEventListener('load', () => {
-            isWindowLoaded = true;
-            syncShareAndQr();
-            syncResponsiveLayout();
-        }, { once: true });
-
-        window.addEventListener('pageshow', () => {
-            syncShareAndQr();
-            syncResponsiveLayout();
-        });
+        window.addEventListener('load', () => { isWindowLoaded = true; syncShareAndQr(); syncResponsiveLayout(); }, { once: true });
+        window.addEventListener('pageshow', () => { syncShareAndQr(); syncResponsiveLayout(); });
 
         function isLandscapeMode() {
-            if (window.matchMedia) {
-                try {
-                    if (window.matchMedia('(orientation: landscape)').matches) return true;
-                } catch (e) {}
-            }
+            if (window.matchMedia) { try { if (window.matchMedia('(orientation: landscape)').matches) return true; } catch (e) {} }
             return window.innerWidth > window.innerHeight;
-        }
-
-        function syncHeroBannerRatio(banner) {
-            if (!banner) return;
-            const shortLandscape = isLandscapeMode() && window.innerHeight <= 500;
-            banner.style.width = '100%';
-            banner.style.aspectRatio = shortLandscape ? 'auto' : '16 / 9';
-            banner.style.height = 'auto';
-            banner.style.marginLeft = 'auto';
-            banner.style.marginRight = 'auto';
         }
 
         function syncResponsiveLayout() {
             const landscape = isLandscapeMode();
             document.body.classList.toggle('is-landscape', landscape);
             document.body.classList.toggle('is-portrait', !landscape);
-            document.querySelectorAll('.hero-banner-section').forEach(syncHeroBannerRatio);
         }
 
         function scrollToTopHub() {
-            closeHeaderDropdownMenu();
-            closeAllCardPopupMenus();
-            try {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } catch (e) {
-                try { window.scrollTo(0, 0); } catch (e2) {}
-            }
+            closeHeaderDropdownMenu(); closeAllCardPopupMenus();
+            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
         }
 
         function setStatusMessage(msg, showRetry = false) {
@@ -1963,46 +1563,22 @@
         }
 
         function clearIntroTimers() {
-            if (introRafId !== null && typeof cancelAnimationFrame === 'function') {
-                try { cancelAnimationFrame(introRafId); } catch (e) {}
-                introRafId = null;
-            }
-            if (introTimeoutId !== null) {
-                clearTimeout(introTimeoutId);
-                introTimeoutId = null;
-            }
-            if (introFailTimeoutId !== null) {
-                clearTimeout(introFailTimeoutId);
-                introFailTimeoutId = null;
-            }
+            if (introRafId !== null && typeof cancelAnimationFrame === 'function') { try { cancelAnimationFrame(introRafId); } catch (e) {} introRafId = null; }
+            if (introTimeoutId !== null) { clearTimeout(introTimeoutId); introTimeoutId = null; }
+            if (introFailTimeoutId !== null) { clearTimeout(introFailTimeoutId); introFailTimeoutId = null; }
         }
 
         function showIntroFailure(reason = "") {
-            clearIntroTimers();
-            introStarted = false;
-            fetchStatus = 'error';
-            const msg = reason
-                ? `Connection issue (${reason}). Check internet & tap Retry.`
-                : "Connection issue. Check internet & tap Retry.";
-            setStatusMessage(msg, true);
+            clearIntroTimers(); introStarted = false; fetchStatus = 'error';
+            setStatusMessage(reason ? `Connection issue (${reason}). Check internet & tap Retry.` : "Connection issue. Check internet & tap Retry.", true);
         }
 
         function retryInitialLoad() {
-            if (!isOnlineSafe()) {
-                setStatusMessage("Still offline. Connect to internet and tap Retry.", true);
-                return;
-            }
-            clearIntroTimers();
-            fetchStatus = 'idle';
-            introFinished = false;
-            introStarted = false;
-            document.body.classList.add('is-loading');
-            document.body.setAttribute('aria-busy', 'true');
+            if (!isOnlineSafe()) { setStatusMessage("Still offline. Connect to internet and tap Retry.", true); return; }
+            clearIntroTimers(); fetchStatus = 'idle'; introFinished = false; introStarted = false;
+            document.body.classList.add('is-loading'); document.body.setAttribute('aria-busy', 'true');
             const screen = document.getElementById('intro-screen');
-            if (screen) {
-                screen.style.display = 'flex';
-                screen.removeAttribute('aria-hidden');
-            }
+            if (screen) { screen.style.display = 'flex'; screen.removeAttribute('aria-hidden'); }
             introPixelFX.start();
             setStatusMessage("Reconnecting...", false);
             startIntroProgressLoop();
@@ -2011,107 +1587,49 @@
 
         function finishIntroScreenNow() {
             if (introFinished || fetchStatus !== 'ready') return;
-            introFinished = true;
-            introStarted = false;
-            clearIntroTimers();
-            introPixelFX.stop();
-
-            const screen = document.getElementById('intro-screen');
-            const fill = document.getElementById('loaderFillBar');
-            const mainWrap = document.getElementById('mainContentWrapper');
-
+            introFinished = true; introStarted = false; clearIntroTimers(); introPixelFX.stop();
+            const screen = document.getElementById('intro-screen'), fill = document.getElementById('loaderFillBar'), mainWrap = document.getElementById('mainContentWrapper');
             if (fill) fill.style.transform = 'scaleX(1)';
             setStatusMessage('Ready: 100%', false);
-
-            if (screen) {
-                screen.style.display = 'none';
-                screen.setAttribute('aria-hidden', 'true');
-            }
-            document.body.classList.remove('is-loading');
-            document.body.setAttribute('aria-busy', 'false');
-            syncResponsiveLayout();
-            heroPixelFX.refresh();
-            checkAndScrollToCard(true);
-            if (mainWrap && typeof mainWrap.focus === 'function') {
-                try { mainWrap.focus({ preventScroll: true }); } catch (e) {}
-            }
+            if (screen) { screen.style.display = 'none'; screen.setAttribute('aria-hidden', 'true'); }
+            document.body.classList.remove('is-loading'); document.body.setAttribute('aria-busy', 'false');
+            syncResponsiveLayout(); heroPixelFX.refresh(); checkAndScrollToCard(true);
+            if (mainWrap && typeof mainWrap.focus === 'function') { try { mainWrap.focus({ preventScroll: true }); } catch (e) {} }
         }
 
-        function detectDeviceLightMode() {
-            try {
-                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-                    return true;
-                }
-            } catch (e) {}
-            return false;
-        }
+        function detectDeviceLightMode() { try { return Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches); } catch (e) { return false; } }
 
         function syncSystemTheme() {
             const btn = document.getElementById('themeToggleBtn');
-            const isLight = manualThemeOverride !== null
-                ? manualThemeOverride === 'white'
-                : detectDeviceLightMode();
-
+            const isLight = manualThemeOverride !== null ? manualThemeOverride === 'white' : detectDeviceLightMode();
             document.body.classList.remove('white-mode', 'black-mode');
             document.body.classList.add(isLight ? 'white-mode' : 'black-mode');
-
-            if (btn) {
-                btn.innerText = manualThemeOverride === null ? 'Auto' : (isLight ? 'Light' : 'Dark');
-            }
+            if (btn) btn.innerText = manualThemeOverride === null ? 'Auto' : (isLight ? 'Light' : 'Dark');
         }
 
         function toggleWhiteBlackMode() {
-            if (manualThemeOverride === 'white') {
-                manualThemeOverride = 'black';
-            } else if (manualThemeOverride === 'black') {
-                manualThemeOverride = null;
-            } else {
-                manualThemeOverride = 'white';
-            }
+            manualThemeOverride = manualThemeOverride === 'white' ? 'black' : (manualThemeOverride === 'black' ? null : 'white');
             syncSystemTheme();
         }
-
         syncSystemTheme();
 
         if (window.matchMedia) {
             try {
                 const mqLight = window.matchMedia('(prefers-color-scheme: light)');
-                const handleOsThemeChange = () => {
-                    if (manualThemeOverride === null) syncSystemTheme();
-                };
-                if (typeof mqLight.addEventListener === 'function') {
-                    mqLight.addEventListener('change', handleOsThemeChange);
-                } else if (typeof mqLight.addListener === 'function') {
-                    mqLight.addListener(handleOsThemeChange);
-                }
+                const handleOsThemeChange = () => { if (manualThemeOverride === null) syncSystemTheme(); };
+                if (typeof mqLight.addEventListener === 'function') mqLight.addEventListener('change', handleOsThemeChange);
+                else if (typeof mqLight.addListener === 'function') mqLight.addListener(handleOsThemeChange);
             } catch (e) {}
         }
 
-        window.addEventListener('focus', () => {
-            if (manualThemeOverride === null) syncSystemTheme();
-            syncResponsiveLayout();
-        });
+        window.addEventListener('focus', () => { if (manualThemeOverride === null) syncSystemTheme(); syncResponsiveLayout(); });
 
-        function escapeAttr(val) {
-            return String(val || "")
-                .replace(/&/g, "&amp;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#39;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;");
-        }
+        const escapeAttr = (val) => String(val || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
         function sanitizeUrl(url) {
             const trimmed = String(url || "").trim();
-            if (!trimmed || trimmed === "#") return "#";
-            if (/^\s*(javascript|data|vbscript|file):/i.test(trimmed)) return "#";
-            try {
-                const resolved = new URL(trimmed, getActiveHubUrl());
-                if (resolved.protocol === 'https:' || resolved.protocol === 'http:') {
-                    return resolved.toString();
-                }
-            } catch (e) {}
-            return "#";
+            if (!trimmed || trimmed === "#" || /^\s*(javascript|data|vbscript|file):/i.test(trimmed)) return "#";
+            try { const resolved = new URL(trimmed, getActiveHubUrl()); return (resolved.protocol === 'https:' || resolved.protocol === 'http:') ? resolved.toString() : "#"; } catch (e) { return "#"; }
         }
 
         function sanitizeMediaSrc(src, fallback = "aass.jpg") {
@@ -2119,13 +1637,7 @@
             if (!trimmed) return fallback;
             if (/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) return trimmed;
             if (/^\s*(javascript|data|vbscript|file):/i.test(trimmed)) return fallback;
-            try {
-                const resolved = new URL(trimmed, getActiveHubUrl());
-                if (resolved.protocol === 'https:' || resolved.protocol === 'http:') {
-                    return resolved.toString();
-                }
-            } catch (e) {}
-            return fallback;
+            try { const resolved = new URL(trimmed, getActiveHubUrl()); return (resolved.protocol === 'https:' || resolved.protocol === 'http:') ? resolved.toString() : fallback; } catch (e) { return fallback; }
         }
 
         function sanitizeVideoSrc(src) {
@@ -2133,13 +1645,7 @@
             if (!trimmed) return "";
             if (/^data:video\/(mp4|webm|ogg);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) return trimmed;
             if (/^\s*(javascript|data|vbscript|file):/i.test(trimmed)) return "";
-            try {
-                const resolved = new URL(trimmed, getActiveHubUrl());
-                if (resolved.protocol === 'https:' || resolved.protocol === 'http:') {
-                    return resolved.toString();
-                }
-            } catch (e) {}
-            return "";
+            try { const resolved = new URL(trimmed, getActiveHubUrl()); return (resolved.protocol === 'https:' || resolved.protocol === 'http:') ? resolved.toString() : ""; } catch (e) { return ""; }
         }
 
         function closeAllCardPopupMenus() {
@@ -2149,8 +1655,7 @@
         }
 
         function closeHeaderDropdownMenu() {
-            const menu = document.getElementById('dropdownMenu');
-            const toggleBtn = document.getElementById('menuToggleBtn');
+            const menu = document.getElementById('dropdownMenu'), toggleBtn = document.getElementById('menuToggleBtn');
             if (menu) menu.classList.remove('show');
             if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
         }
@@ -2158,15 +1663,9 @@
         function pauseAllCardVideos(exceptVideoElem = null) {
             document.querySelectorAll('.card-preview-video-tag').forEach(vid => {
                 if (!exceptVideoElem || vid !== exceptVideoElem) {
-                    if (!vid.paused) {
-                        try { vid.pause(); } catch (e) {}
-                    }
-                    if (vid.hasAttribute('src')) {
-                        try {
-                            vid.removeAttribute('src');
-                            vid.load();
-                        } catch (e) {}
-                    }
+                    if (!vid.paused) { try { vid.pause(); } catch (e) {} }
+                    try { vid.currentTime = 0; } catch (e) {}
+                    if (vid.hasAttribute('src')) { try { vid.removeAttribute('src'); vid.load(); } catch (e) {} }
                     const wrapper = vid.closest('.media-container-wrapper');
                     if (wrapper) wrapper.classList.remove('video-active');
                 }
@@ -2176,120 +1675,68 @@
         window.addEventListener('online', () => {
             updateOnlineStatus();
             if (!introFinished) {
-                clearIntroTimers();
-                fetchStatus = 'idle';
-                introStarted = false;
-                introPixelFX.start();
-                setStatusMessage("Connection restored — loading...", false);
-                startIntroProgressLoop();
+                clearIntroTimers(); fetchStatus = 'idle'; introStarted = false; introPixelFX.start();
+                setStatusMessage("Connection restored — loading...", false); startIntroProgressLoop();
                 fetchAppsFromGitHub(() => checkAndScrollToCard(true));
-            } else {
-                fetchAppsFromGitHub(null);
-            }
+            } else { fetchAppsFromGitHub(null); }
         });
         window.addEventListener('offline', updateOnlineStatus);
 
         const scheduleOrientationSync = () => {
             if (orientationSyncTimer) clearTimeout(orientationSyncTimer);
-            orientationSyncTimer = setTimeout(() => {
-                orientationSyncTimer = null;
-                syncResponsiveLayout();
-            }, 100);
+            orientationSyncTimer = setTimeout(() => { orientationSyncTimer = null; syncResponsiveLayout(); }, 100);
         };
-
         window.addEventListener('resize', scheduleOrientationSync, { passive: true });
         window.addEventListener('orientationchange', scheduleOrientationSync, { passive: true });
-        window.addEventListener('scroll', () => {
-            closeAllCardPopupMenus();
-        }, { passive: true });
+        window.addEventListener('scroll', () => closeAllCardPopupMenus(), { passive: true });
 
-        function updateOnlineStatus() {
-            const banner = document.getElementById('offline-banner');
-            if (!banner) return;
-            banner.style.display = isOnlineSafe() ? 'none' : 'block';
-        }
+        function updateOnlineStatus() { const banner = document.getElementById('offline-banner'); if (banner) banner.style.display = isOnlineSafe() ? 'none' : 'block'; }
 
         function stopHeaderDownloadAnimation(reset = false) {
-            if (activeDownloadInterval) {
-                clearInterval(activeDownloadInterval);
-                activeDownloadInterval = null;
-            }
-            if (downloadFinishTimeout) {
-                clearTimeout(downloadFinishTimeout);
-                downloadFinishTimeout = null;
-            }
-            const track = document.getElementById('headerDownloadTrack');
-            const fill = document.getElementById('headerDownloadFill');
+            if (activeDownloadInterval) { clearInterval(activeDownloadInterval); activeDownloadInterval = null; }
+            if (downloadFinishTimeout) { clearTimeout(downloadFinishTimeout); downloadFinishTimeout = null; }
             if (reset) {
+                const track = document.getElementById('headerDownloadTrack'), fill = document.getElementById('headerDownloadFill');
                 if (fill) fill.style.width = '0%';
                 if (track) track.classList.remove('active');
             }
         }
 
         document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') {
-                closeHeaderDropdownMenu();
-                closeAllCardPopupMenus();
-                stopHeaderDownloadAnimation(true);
-            }
+            if (event.key === 'Escape') { closeHeaderDropdownMenu(); closeAllCardPopupMenus(); stopHeaderDownloadAnimation(true); }
         });
 
         function startIntroProgressLoop() {
             if (introStarted || introFinished) return;
-            introStarted = true;
-            clearIntroTimers();
-
-            const fillEl = document.getElementById('loaderFillBar');
-            const startTime = safeNow();
-            const genAtStart = currentFetchGen;
+            introStarted = true; clearIntroTimers();
+            const fillEl = document.getElementById('loaderFillBar'), startTime = safeNow(), genAtStart = currentFetchGen;
             let lastPct = -1;
 
             introFailTimeoutId = setTimeout(() => {
                 introFailTimeoutId = null;
-                if (fetchStatus !== 'ready' && !introFinished && genAtStart === currentFetchGen) {
-                    showIntroFailure("timeout");
-                }
+                if (fetchStatus !== 'ready' && !introFinished && genAtStart === currentFetchGen) showIntroFailure("timeout");
             }, INTRO_WATCHDOG_MS);
 
             const frame = () => {
                 if (introFinished) return;
                 const elapsed = Math.max(0, safeNow() - startTime);
-                const minDone = elapsed >= INTRO_DURATION_MS;
-                const canComplete = minDone && fetchStatus === 'ready';
-
-                const ratio = Math.min(1, elapsed / INTRO_DURATION_MS);
-                const pct = canComplete ? 100 : Math.min(98, Math.max(1, Math.round(ratio * 98)));
-
+                const canComplete = elapsed >= INTRO_DURATION_MS && fetchStatus === 'ready';
+                const pct = canComplete ? 100 : Math.min(98, Math.max(1, Math.round((elapsed / INTRO_DURATION_MS) * 98)));
                 if (pct !== lastPct) {
                     lastPct = pct;
                     if (fillEl) fillEl.style.transform = `scaleX(${pct / 100})`;
                     setStatusMessage(`Loading VSFT Victor Studio flash transform: ${pct}%`, false);
                 }
-
-                if (canComplete) {
-                    finishIntroScreenNow();
-                    return;
-                }
-
-                if (typeof requestAnimationFrame === 'function') {
-                    introRafId = requestAnimationFrame(frame);
-                } else {
-                    introTimeoutId = setTimeout(frame, 16);
-                }
+                if (canComplete) { finishIntroScreenNow(); return; }
+                introRafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(frame) : setTimeout(frame, 16);
             };
-
-            if (typeof requestAnimationFrame === 'function') {
-                introRafId = requestAnimationFrame(frame);
-            } else {
-                introTimeoutId = setTimeout(frame, 16);
-            }
+            introRafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(frame) : setTimeout(frame, 16);
         }
 
         function resetCategoryFilter() {
             activeCategory = 'all';
-            document.querySelectorAll('#pills-container .filter-pill').forEach((p, idx) => {
-                p.classList.remove('active');
-                if (idx === 0) p.classList.add('active');
+            document.querySelectorAll('#pills-container .filter-pill').forEach(p => {
+                p.classList.toggle('active', p.getAttribute('data-cat') === 'all');
             });
             renderFilteredCards();
         }
@@ -2297,11 +1744,7 @@
         function getNormalizedAppId(app, fallbackIndex = 0) {
             const rawId = String((app && app.id) || '').replace(/[^a-zA-Z0-9_-]/g, '');
             if (rawId) return rawId;
-            const slug = String((app && app.name) || 'item')
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, '-')
-                .replace(/^-+|-+$/g, '')
-                .slice(0, 24);
+            const slug = String((app && app.name) || 'item').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24);
             return `${slug || 'item'}-${fallbackIndex}`;
         }
 
@@ -2311,48 +1754,24 @@
             try { rawHash = decodeURIComponent(rawHash); } catch (e) {}
             const cleanHash = rawHash.replace(/[^a-zA-Z0-9_-]/g, '');
             if (!cleanHash) return;
-
-            const candidateIds = cleanHash.startsWith('app-')
-                ? [cleanHash, cleanHash.slice(4)]
-                : [`app-${cleanHash}`, cleanHash];
-
+            const candidateIds = cleanHash.startsWith('app-') ? [cleanHash, cleanHash.slice(4)] : [`app-${cleanHash}`, cleanHash];
             pauseAllCardVideos();
 
-            let targetElem = null;
-            for (const cand of candidateIds) {
-                if (!cand) continue;
-                targetElem = document.getElementById(cand);
-                if (targetElem) break;
-            }
-
+            let targetElem = candidateIds.map(id => id && document.getElementById(id)).find(Boolean) || null;
             if (!targetElem && allowFilterReset && (activeCategory !== 'all' || activeSearchQuery.trim() !== '')) {
                 activeSearchQuery = '';
                 const inp = document.getElementById('heroSearchInput');
                 if (inp) inp.value = '';
                 resetCategoryFilter();
-                for (const cand of candidateIds) {
-                    if (!cand) continue;
-                    targetElem = document.getElementById(cand);
-                    if (targetElem) break;
-                }
+                targetElem = candidateIds.map(id => id && document.getElementById(id)).find(Boolean) || null;
             }
-
             if (targetElem) {
-                const el = targetElem;
                 const runScroll = () => {
-                    try {
-                        el.scrollIntoView({ behavior: 'auto', block: 'center' });
-                    } catch (e) {
-                        try { el.scrollIntoView(); } catch (e2) {}
-                    }
+                    try { targetElem.scrollIntoView({ behavior: 'auto', block: 'center' }); } catch (e) { try { targetElem.scrollIntoView(); } catch (e2) {} }
                     document.querySelectorAll('.apk-card').forEach(c => c.classList.remove('highlighted-card'));
-                    el.classList.add('highlighted-card');
+                    targetElem.classList.add('highlighted-card');
                 };
-                if (typeof requestAnimationFrame === 'function') {
-                    requestAnimationFrame(runScroll);
-                } else {
-                    runScroll();
-                }
+                if (typeof requestAnimationFrame === 'function') requestAnimationFrame(runScroll); else runScroll();
             }
         }
 
@@ -2360,28 +1779,16 @@
             const qrContainer = document.getElementById('qrcode-container');
             if (!qrContainer) return;
             const hubUrl = getActiveHubUrl();
-            if (qrContainer.dataset.rendered === '1' && qrContainer.dataset.url === hubUrl && qrContainer.querySelector('img, canvas')) {
-                return;
-            }
-
+            if (qrContainer.dataset.rendered === '1' && qrContainer.dataset.url === hubUrl && qrContainer.querySelector('img, canvas')) return;
             if (typeof window.QRCode !== 'undefined') {
                 qrContainer.innerHTML = "";
-                try {
-                    new window.QRCode(qrContainer, { text: hubUrl, width: 100, height: 100 });
-                    qrContainer.dataset.rendered = '1';
-                    qrContainer.dataset.url = hubUrl;
-                    return;
-                } catch (e) {}
+                try { new window.QRCode(qrContainer, { text: hubUrl, width: 100, height: 100 }); qrContainer.dataset.rendered = '1'; qrContainer.dataset.url = hubUrl; return; } catch (e) {}
             }
-            if (isWindowLoaded && (qrContainer.dataset.url !== hubUrl || !qrContainer.textContent.trim())) {
-                qrContainer.textContent = hubUrl;
-                qrContainer.dataset.url = hubUrl;
-            }
+            if (isWindowLoaded && (qrContainer.dataset.url !== hubUrl || !qrContainer.textContent.trim())) { qrContainer.textContent = hubUrl; qrContainer.dataset.url = hubUrl; }
         }
 
         function syncShareAndQr() {
-            const hubUrl = getActiveHubUrl();
-            const shareInput = document.getElementById('shareLinkInput');
+            const hubUrl = getActiveHubUrl(), shareInput = document.getElementById('shareLinkInput');
             if (shareInput) shareInput.value = hubUrl;
             renderQrWidget();
         }
@@ -2389,50 +1796,27 @@
         function initAppHub() {
             if (appInitialized) return;
             appInitialized = true;
-
-            applyPixelTitle();
-            introPixelFX.start();
-            heroPixelFX.start();
-
-            syncSystemTheme();
-            syncResponsiveLayout();
-            updateOnlineStatus();
-            syncShareAndQr();
-
-            if (!isOnlineSafe()) {
-                showIntroFailure("offline");
-                return;
-            }
-
+            applyPixelTitle(); introPixelFX.start(); heroPixelFX.start();
+            syncSystemTheme(); syncResponsiveLayout(); updateOnlineStatus(); syncShareAndQr();
+            if (!isOnlineSafe()) { showIntroFailure("offline"); return; }
             startIntroProgressLoop();
             fetchAppsFromGitHub(() => checkAndScrollToCard(true));
         }
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initAppHub);
-        } else {
-            initAppHub();
-        }
-
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAppHub); else initAppHub();
         window.addEventListener('hashchange', () => checkAndScrollToCard(true));
 
         document.addEventListener('click', (event) => {
             const target = event.target;
             if (!(target instanceof Element)) return;
-            if (!target.closest('.card-top-header')) {
-                closeAllCardPopupMenus();
-            }
-            if (!target.closest('.header-right-controls')) {
-                closeHeaderDropdownMenu();
-            }
+            if (!target.closest('.card-top-header')) closeAllCardPopupMenus();
+            if (!target.closest('.header-right-controls')) closeHeaderDropdownMenu();
         });
 
         function toggleDropdownMenu(e) {
             if (e) e.stopPropagation();
-            closeAllCardPopupMenus();
-            syncShareAndQr();
-            const menu = document.getElementById('dropdownMenu');
-            const toggleBtn = document.getElementById('menuToggleBtn');
+            closeAllCardPopupMenus(); syncShareAndQr();
+            const menu = document.getElementById('dropdownMenu'), toggleBtn = document.getElementById('menuToggleBtn');
             if (!menu) return;
             const isOpen = menu.classList.toggle('show');
             if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(isOpen));
@@ -2441,79 +1825,47 @@
         function refreshFromServer() {
             const refreshBtn = document.getElementById('refreshServerBtn');
             if (refreshBtn) refreshBtn.innerText = 'Wait';
-            if (refreshResetGuard) clearTimeout(refreshResetGuard);
-
-            const expectedGen = currentFetchGen + 1;
-            refreshResetGuard = setTimeout(() => {
-                if (currentFetchGen === expectedGen && refreshBtn && refreshBtn.innerText === 'Wait') {
-                    refreshBtn.innerText = 'Sync';
-                }
-                refreshResetGuard = null;
-            }, FETCH_TIMEOUT_MS * GITHUB_DATA_SOURCES.length + 3000);
-
-            fetchAppsFromGitHub(() => {
-                if (refreshResetGuard) {
-                    clearTimeout(refreshResetGuard);
-                    refreshResetGuard = null;
-                }
-                if (currentFetchGen === expectedGen && refreshBtn) {
-                    refreshBtn.innerText = 'Sync';
-                }
+            if (refreshResetGuard) { clearTimeout(refreshResetGuard); refreshResetGuard = null; }
+            const gen = fetchAppsFromGitHub(() => {
+                if (refreshResetGuard) { clearTimeout(refreshResetGuard); refreshResetGuard = null; }
+                if (currentFetchGen === gen && refreshBtn) refreshBtn.innerText = 'Sync';
             });
+            refreshResetGuard = setTimeout(() => {
+                refreshResetGuard = null;
+                if (currentFetchGen === gen && refreshBtn && refreshBtn.innerText === 'Wait') refreshBtn.innerText = 'Sync';
+            }, FETCH_TIMEOUT_MS * GITHUB_DATA_SOURCES.length + 3000);
         }
 
         function matchesCategory(app, selectedCat) {
-            if (selectedCat === 'all') return true;
+            const cat = String(selectedCat || 'all').toLowerCase().trim();
+            if (cat === 'all') return true;
             const appCat = String((app && app.category) || '').toLowerCase().trim();
             if (!appCat) return false;
-            const aliases = CATEGORY_ALIASES[selectedCat] || [selectedCat];
+            const aliases = CATEGORY_ALIASES[cat] || [cat];
             const words = appCat.split(/[^a-z0-9]+/).filter(Boolean);
-            return aliases.some(term => {
-                const t = term.toLowerCase();
-                return appCat === t || words.includes(t);
-            });
+            return aliases.some(term => appCat === term || words.includes(term));
         }
 
         function matchesSearch(app, query) {
             const q = String(query || '').toLowerCase().trim();
             if (!q) return true;
             const tokens = q.split(/\s+/).filter(Boolean);
-            const haystack = [
-                String((app && app.name) || '').toLowerCase(),
-                String((app && app.desc) || '').toLowerCase(),
-                String((app && app.category) || '').toLowerCase()
-            ].join(' ');
+            const haystack = [String((app && app.name) || ''), String((app && app.desc) || ''), String((app && app.category) || '')].join(' ').toLowerCase();
             return tokens.every(tok => haystack.includes(tok));
         }
 
-        function isValidAppEntry(item) {
-            if (!item || typeof item !== 'object') return false;
-            const hasName = Boolean(String(item.name || '').trim());
-            const link = sanitizeUrl(item.link);
-            const videoLink = sanitizeUrl(item.videoLink);
-            return hasName && (link !== "#" || videoLink !== "#");
-        }
+        const isValidAppEntry = (item) => Boolean(item && typeof item === 'object' && String(item.name || '').trim());
 
         function syncClearButton() {
             const clearBtn = document.getElementById('clearSearchBtn');
-            if (clearBtn) {
-                clearBtn.classList.toggle('visible', activeSearchQuery.trim().length > 0);
-            }
+            if (clearBtn) clearBtn.classList.toggle('visible', activeSearchQuery.trim().length > 0);
         }
 
         function renderFilteredCards() {
-            if (searchDebounceTimer) {
-                clearTimeout(searchDebounceTimer);
-                searchDebounceTimer = null;
-            }
-            pauseAllCardVideos();
-            syncClearButton();
-
+            if (searchDebounceTimer) { clearTimeout(searchDebounceTimer); searchDebounceTimer = null; }
+            pauseAllCardVideos(); closeAllCardPopupMenus(); syncClearButton();
             const safeList = Array.isArray(allAppsData) ? allAppsData.filter(isValidAppEntry) : [];
-            const filtered = safeList
-                .filter(app => matchesCategory(app, activeCategory))
-                .filter(app => matchesSearch(app, activeSearchQuery));
-
+            const filtered = safeList.filter(app => matchesCategory(app, activeCategory)).filter(app => matchesSearch(app, activeSearchQuery));
             renderCards(filtered, 'card-container', true);
         }
 
@@ -2526,351 +1878,160 @@
         function fetchSingleGitHubSource(url) {
             const sep = url.indexOf('?') === -1 ? '?' : '&';
             const bustUrl = `${url}${sep}cb=${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-
             return new Promise((resolve, reject) => {
-                if (typeof fetch !== 'function') {
-                    reject(new Error('Fetch unsupported'));
-                    return;
-                }
-
+                if (typeof fetch !== 'function') { reject(new Error('Fetch unsupported')); return; }
                 let settled = false;
                 const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                const timer = setTimeout(() => {
-                    if (!settled) {
-                        settled = true;
-                        if (controller) {
-                            try { controller.abort(); } catch (e) {}
-                        }
-                        reject(new Error('Fetch timeout'));
-                    }
-                }, FETCH_TIMEOUT_MS);
-
-                const fetchOpts = { cache: 'no-store' };
-                if (controller) fetchOpts.signal = controller.signal;
-
-                fetch(bustUrl, fetchOpts)
-                    .then(res => {
-                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                        return res.text();
-                    })
+                const timer = setTimeout(() => { if (!settled) { settled = true; if (controller) { try { controller.abort(); } catch (e) {} } reject(new Error('Fetch timeout')); } }, FETCH_TIMEOUT_MS);
+                const opts = { cache: 'no-store' };
+                if (controller) opts.signal = controller.signal;
+                fetch(bustUrl, opts)
+                    .then(res => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.text(); })
                     .then(text => {
-                        clearTimeout(timer);
-                        if (settled) return;
-                        let parsed;
-                        try {
-                            parsed = JSON.parse(text);
-                        } catch (parseErr) {
-                            settled = true;
-                            reject(new Error('Invalid JSON'));
-                            return;
-                        }
+                        clearTimeout(timer); if (settled) return;
+                        let parsed; try { parsed = JSON.parse(text); } catch (e) { settled = true; reject(new Error('Invalid JSON')); return; }
                         const list = normalizeAppsPayload(parsed);
-                        if (!list) {
-                            settled = true;
-                            reject(new Error('Invalid JSON structure'));
-                            return;
-                        }
-                        settled = true;
-                        resolve(list);
+                        if (!list) { settled = true; reject(new Error('Invalid JSON structure')); return; }
+                        settled = true; resolve(list);
                     })
-                    .catch(err => {
-                        clearTimeout(timer);
-                        if (!settled) {
-                            settled = true;
-                            reject(err);
-                        }
-                    });
+                    .catch(err => { clearTimeout(timer); if (!settled) { settled = true; reject(err); } });
             });
         }
 
         function fetchAppsFromGitHub(callback) {
-            const gen = ++currentFetchGen;
-            fetchStatus = 'loading';
-            let doneCalled = false;
-
-            const finish = () => {
-                if (gen !== currentFetchGen || doneCalled) return;
-                doneCalled = true;
-                fetchStatus = 'ready';
-                if (typeof callback === 'function') callback();
-            };
-
-            const tryGitHubSources = (index, lastErrMsg = "") => {
+            const gen = ++currentFetchGen; fetchStatus = 'loading'; let doneCalled = false;
+            const finish = (status = 'ready') => { if (gen !== currentFetchGen || doneCalled) return; doneCalled = true; fetchStatus = status; if (typeof callback === 'function') callback(); };
+            const trySource = (index, lastErr = "") => {
                 if (gen !== currentFetchGen) return;
                 if (index >= GITHUB_DATA_SOURCES.length) {
                     const refreshBtn = document.getElementById('refreshServerBtn');
                     if (refreshBtn) refreshBtn.innerText = 'Sync';
-                    if (!introFinished) {
-                        showIntroFailure(lastErrMsg || "fetch failed");
-                    } else {
-                        fetchStatus = 'error';
-                        if (typeof callback === 'function') callback();
-                    }
+                    if (!introFinished) showIntroFailure(lastErr || "fetch failed"); else finish('error');
                     return;
                 }
-
                 fetchSingleGitHubSource(GITHUB_DATA_SOURCES[index])
-                    .then(list => {
-                        if (gen !== currentFetchGen) return;
-                        allAppsData = list;
-                        renderFilteredCards();
-                        finish();
-                    })
-                    .catch(err => {
-                        if (gen !== currentFetchGen) return;
-                        tryGitHubSources(index + 1, (err && err.message) || "error");
-                    });
+                    .then(list => { if (gen !== currentFetchGen) return; allAppsData = list; renderFilteredCards(); finish('ready'); })
+                    .catch(err => { if (gen !== currentFetchGen) return; trySource(index + 1, (err && err.message) || "error"); });
             };
-
-            tryGitHubSources(0);
+            trySource(0);
+            return gen;
         }
 
         function copyTextToClipboard(text, btnElem = null, autoCloseMenus = false) {
-            const targetBtn = btnElem;
-            const origLabel = targetBtn ? (targetBtn.dataset.origLabel || targetBtn.innerText || "Copy") : "Copy";
-            if (targetBtn && !targetBtn.dataset.origLabel) {
-                targetBtn.dataset.origLabel = origLabel;
-            }
-
+            const origLabel = btnElem ? (btnElem.dataset.origLabel || btnElem.innerText || "Copy") : "Copy";
+            if (btnElem && !btnElem.dataset.origLabel) btnElem.dataset.origLabel = origLabel;
             let finished = false;
             const done = () => {
-                if (finished) return;
-                finished = true;
-                if (targetBtn && targetBtn.isConnected) {
-                    const existingTimer = copyResetTimers.get(targetBtn);
-                    if (existingTimer) clearTimeout(existingTimer);
-
-                    targetBtn.innerText = "Copied!";
-                    const t = setTimeout(() => {
-                        copyResetTimers.delete(targetBtn);
-                        if (targetBtn.isConnected) {
-                            targetBtn.innerText = targetBtn.dataset.origLabel || origLabel;
-                        }
-                        if (autoCloseMenus) closeAllCardPopupMenus();
-                    }, 1400);
-                    copyResetTimers.set(targetBtn, t);
-                } else if (autoCloseMenus) {
-                    closeAllCardPopupMenus();
-                }
+                if (finished) return; finished = true;
+                if (btnElem && btnElem.isConnected) {
+                    const prev = copyResetTimers.get(btnElem); if (prev) clearTimeout(prev);
+                    btnElem.innerText = "Copied!";
+                    const t = setTimeout(() => { copyResetTimers.delete(btnElem); if (btnElem.isConnected) btnElem.innerText = btnElem.dataset.origLabel || origLabel; if (autoCloseMenus) closeAllCardPopupMenus(); }, 1400);
+                    copyResetTimers.set(btnElem, t);
+                } else if (autoCloseMenus) closeAllCardPopupMenus();
             };
-
             const fallbackExecCopy = () => {
                 try {
-                    const temp = document.createElement('textarea');
-                    temp.value = text;
-                    temp.setAttribute('readonly', '');
-                    temp.style.position = 'fixed';
-                    temp.style.opacity = '0';
-                    const host = document.body || document.documentElement;
-                    host.appendChild(temp);
-                    temp.select();
-                    try { document.execCommand('copy'); } catch (e) {}
-                    host.removeChild(temp);
+                    const temp = document.createElement('textarea'); temp.value = text; temp.setAttribute('readonly', ''); temp.style.position = 'fixed'; temp.style.opacity = '0';
+                    const host = document.body || document.documentElement; host.appendChild(temp); temp.select(); try { document.execCommand('copy'); } catch (e) {} host.removeChild(temp);
                 } catch (e) {}
                 done();
             };
-
-            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-                Promise.resolve()
-                    .then(() => navigator.clipboard.writeText(text))
-                    .then(done)
-                    .catch(fallbackExecCopy);
-            } else {
-                fallbackExecCopy();
-            }
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') Promise.resolve().then(() => navigator.clipboard.writeText(text)).then(done).catch(fallbackExecCopy);
+            else fallbackExecCopy();
         }
 
         function copyDirectCardLink(appId, btnElem = null) {
             const cleanId = String(appId || '').replace(/[^a-zA-Z0-9_-]/g, '');
-            const baseUrl = getActiveHubUrl();
-            const directCardUrl = `${baseUrl}#app-${cleanId}`;
-            copyTextToClipboard(directCardUrl, btnElem, true);
+            copyTextToClipboard(`${getActiveHubUrl()}#app-${cleanId}`, btnElem, true);
         }
 
         function handleCardWhatsAppClick(btnElem) {
             if (!btnElem) return;
-            const appId = btnElem.getAttribute('data-app-id') || '';
-            const appName = btnElem.getAttribute('data-app-name') || '';
+            const appId = btnElem.getAttribute('data-app-id') || '', appName = btnElem.getAttribute('data-app-name') || '';
             closeAllCardPopupMenus();
-            shareCardToWhatsApp(appId, appName);
-        }
-
-        function shareCardToWhatsApp(appId, appName) {
-            const cleanId = String(appId || '').replace(/[^a-zA-Z0-9_-]/g, '');
-            const baseUrl = getActiveHubUrl();
-            const directCardUrl = `${baseUrl}#app-${cleanId}`;
-            const message = encodeURIComponent(`Check out "${appName}" on VSFT Victor Studio flash transform\n\nDirect Link: ${directCardUrl}`);
+            const message = encodeURIComponent(`Check out "${appName}" on VSFT Victor Studio flash transform\n\nDirect Link: ${getActiveHubUrl()}#app-${String(appId).replace(/[^a-zA-Z0-9_-]/g, '')}`);
             const waUrl = `https://api.whatsapp.com/send?text=${message}`;
-            try {
-                const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
-                if (!opened) {
-                    window.location.assign(waUrl);
-                }
-            } catch (e) {
-                try { window.location.assign(waUrl); } catch (e2) {}
-            }
+            try { if (!window.open(waUrl, '_blank', 'noopener,noreferrer')) window.location.assign(waUrl); } catch (e) { try { window.location.assign(waUrl); } catch (e2) {} }
         }
 
         function openCardMenu(event, btnElem) {
             if (event) event.stopPropagation();
             closeHeaderDropdownMenu();
-
-            const clickedCard = btnElem ? btnElem.closest('.apk-card') : null;
-            const menu = clickedCard ? clickedCard.querySelector('.card-popup-menu') : null;
-
+            const clickedCard = btnElem ? btnElem.closest('.apk-card') : null, menu = clickedCard ? clickedCard.querySelector('.card-popup-menu') : null;
             document.querySelectorAll('.card-popup-menu').forEach(m => {
                 if (m !== menu) {
                     m.classList.remove('show');
-                    const parentCard = m.closest('.apk-card');
-                    if (parentCard) parentCard.classList.remove('menu-open');
-                    const otherDots = parentCard ? parentCard.querySelector('.card-menu-dots') : null;
-                    if (otherDots) otherDots.setAttribute('aria-expanded', 'false');
+                    const parentCard = m.closest('.apk-card'); if (parentCard) parentCard.classList.remove('menu-open');
+                    const otherDots = parentCard ? parentCard.querySelector('.card-menu-dots') : null; if (otherDots) otherDots.setAttribute('aria-expanded', 'false');
                 }
             });
-
             if (menu) {
                 const isNowShown = menu.classList.toggle('show');
-                if (clickedCard) {
-                    clickedCard.classList.toggle('menu-open', isNowShown);
-                }
-                if (btnElem) {
-                    btnElem.setAttribute('aria-expanded', String(isNowShown));
-                }
+                if (clickedCard) clickedCard.classList.toggle('menu-open', isNowShown);
+                if (btnElem) btnElem.setAttribute('aria-expanded', String(isNowShown));
             }
         }
 
         function playCardVideo(btnElem) {
-            const wrapper = btnElem ? btnElem.closest('.media-container-wrapper') : null;
-            const playerBox = wrapper ? wrapper.querySelector('.card-video-player-box') : null;
-            const videoTag = wrapper ? wrapper.querySelector('.card-preview-video-tag') : null;
+            const wrapper = btnElem ? btnElem.closest('.media-container-wrapper') : null, playerBox = wrapper ? wrapper.querySelector('.card-video-player-box') : null, videoTag = wrapper ? wrapper.querySelector('.card-preview-video-tag') : null;
             pauseAllCardVideos(videoTag || null);
             if (playerBox && videoTag) {
-                if (!videoTag.getAttribute('src') && videoTag.dataset.src) {
-                    videoTag.src = videoTag.dataset.src;
-                }
+                if (!videoTag.getAttribute('src') && videoTag.dataset.src) videoTag.src = videoTag.dataset.src;
                 if (wrapper) wrapper.classList.add('video-active');
-                try {
-                    const p = videoTag.play();
-                    if (p && typeof p.catch === 'function') {
-                        p.catch(() => {});
-                    }
-                } catch (e) {}
+                try { const p = videoTag.play(); if (p && typeof p.catch === 'function') p.catch(() => {}); } catch (e) {}
             }
         }
 
-        function handleCardDownloadClick(btnElem) {
-            if (!btnElem) return;
-            const gdriveLink = btnElem.getAttribute('data-app-link') || '#';
-            if (gdriveLink === '#') return;
-            triggerSimulatedDownload(gdriveLink);
-        }
-
-        function openExternalDownloadLink(safeTargetUrl) {
-            if (!safeTargetUrl || safeTargetUrl === "#") return;
-            try {
-                const a = document.createElement('a');
-                a.href = safeTargetUrl;
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
-                a.style.display = 'none';
-                (document.body || document.documentElement).appendChild(a);
-                a.click();
-                a.remove();
-            } catch (e) {
-                try {
-                    window.open(safeTargetUrl, '_blank', 'noopener,noreferrer');
-                } catch (e2) {}
-            }
-        }
+        function handleCardDownloadClick(btnElem) { const link = btnElem ? (btnElem.getAttribute('data-app-link') || '#') : '#'; if (link !== '#') triggerSimulatedDownload(link); }
 
         function triggerSimulatedDownload(gdriveLink) {
-            const track = document.getElementById('headerDownloadTrack');
-            const fill = document.getElementById('headerDownloadFill');
-
+            const track = document.getElementById('headerDownloadTrack'), fill = document.getElementById('headerDownloadFill');
             stopHeaderDownloadAnimation(true);
-
             const safeTargetUrl = sanitizeUrl(gdriveLink);
             if (!safeTargetUrl || safeTargetUrl === "#") return;
-
             let progress = 8;
             if (fill) fill.style.width = progress + '%';
             if (track) track.classList.add('active');
-
             activeDownloadInterval = setInterval(() => {
-                progress += 23;
-                if (progress > 100) progress = 100;
-
+                progress = Math.min(100, progress + 23);
                 if (fill) fill.style.width = progress + '%';
-
                 if (progress >= 100) {
-                    clearInterval(activeDownloadInterval);
-                    activeDownloadInterval = null;
+                    clearInterval(activeDownloadInterval); activeDownloadInterval = null;
                     downloadFinishTimeout = setTimeout(() => {
-                        downloadFinishTimeout = null;
-                        stopHeaderDownloadAnimation(true);
-                        openExternalDownloadLink(safeTargetUrl);
+                        downloadFinishTimeout = null; stopHeaderDownloadAnimation(true);
+                        try { const a = document.createElement('a'); a.href = safeTargetUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.display = 'none'; (document.body || document.documentElement).appendChild(a); a.click(); a.remove(); } catch (e) { try { window.open(safeTargetUrl, '_blank', 'noopener,noreferrer'); } catch (e2) {} }
                     }, 180);
                 }
             }, 65);
         }
 
         function buildCardHTML(app, fallbackIndex = 0) {
-            const cleanId = getNormalizedAppId(app, fallbackIndex);
-            const safeId = escapeAttr(cleanId);
-            const safeAppName = escapeAttr((app && app.name) || "Untitled File");
-            const safeDesc = escapeAttr((app && app.desc) || "");
-            const safeCategory = escapeAttr((app && app.category) || "general");
-            const safeBanner = escapeAttr(sanitizeMediaSrc(app && app.banner, "aass.jpg"));
-            const validVideoSrc = sanitizeVideoSrc(app && app.previewVideo);
-            const safePreviewVideo = escapeAttr(validVideoSrc);
-            const safeLink = escapeAttr(sanitizeUrl(app && app.link));
-            const smartVideoLink = sanitizeUrl(app && app.videoLink);
-            const isWatchDisabled = smartVideoLink === "#";
+            const cleanId = getNormalizedAppId(app, fallbackIndex), safeId = escapeAttr(cleanId);
+            const safeAppName = escapeAttr((app && app.name) || "Untitled File"), safeDesc = escapeAttr((app && app.desc) || ""), safeCategory = escapeAttr((app && app.category) || "general");
+            const safeBanner = escapeAttr(sanitizeMediaSrc(app && app.banner, "aass.jpg")), validVideoSrc = sanitizeVideoSrc(app && app.previewVideo), safePreviewVideo = escapeAttr(validVideoSrc);
+            const safeLink = escapeAttr(sanitizeUrl(app && app.link)), smartVideoLink = sanitizeUrl(app && app.videoLink), isWatchDisabled = smartVideoLink === "#";
             const safeWatchHref = isWatchDisabled ? "javascript:void(0)" : escapeAttr(smartVideoLink);
-
-            let videoOverlayHTML = "";
-            if (validVideoSrc) {
-                videoOverlayHTML = `
-                    <button type="button" class="card-play-overlay-btn" data-action="play-video" data-app-id="${safeId}" title="Play Video Preview" aria-label="Play Video Preview">Play</button>
-                    <div class="card-video-player-box">
-                        <video class="card-preview-video-tag" poster="${safeBanner}" data-src="${safePreviewVideo}" controls playsinline preload="metadata"></video>
-                    </div>
-                `;
-            }
-
-            const downloadDisabledClass = safeLink === "#" ? " is-disabled" : "";
-            const downloadDisabledAttr = safeLink === "#" ? `disabled aria-disabled="true"` : "";
-            const watchDisabledClass = isWatchDisabled ? " is-disabled" : "";
-            const watchAttrs = isWatchDisabled
-                ? `tabindex="-1" aria-disabled="true" onclick="return false;"`
-                : `target="_blank" rel="noopener noreferrer"`;
-
+            const videoOverlayHTML = validVideoSrc ? `<button type="button" class="card-play-overlay-btn" data-action="play-video" data-app-id="${safeId}" title="Play Video Preview" aria-label="Play Video Preview">Play</button><div class="card-video-player-box"><video class="card-preview-video-tag" poster="${safeBanner}" data-src="${safePreviewVideo}" controls playsinline preload="metadata"></video></div>` : "";
+            const watchAttrs = isWatchDisabled ? `tabindex="-1" aria-disabled="true" onclick="return false;"` : `target="_blank" rel="noopener noreferrer"`;
             return `
-                <div class="media-container-wrapper">
-                    <div class="media-poster-box">
-                        <img src="${safeBanner}" alt="${safeAppName}" loading="lazy" decoding="async" onerror="this.onerror=null;if(this.src.indexOf('aass.jpg')===-1){this.src='aass.jpg';}else{this.style.display='none';}">
-                    </div>
-                    ${videoOverlayHTML}
-                </div>
+                <div class="media-container-wrapper"><div class="media-poster-box"><img src="${safeBanner}" alt="${safeAppName}" loading="lazy" decoding="async" onerror="this.onerror=null;if(this.src.indexOf('aass.jpg')===-1){this.src='aass.jpg';}else{this.style.display='none';}"></div>${videoOverlayHTML}</div>
                 <div class="card-content-area">
                     <div>
                         <div class="card-top-header">
                             <span class="card-category-badge">${safeCategory}</span>
-                            <button type="button" class="card-menu-dots" data-action="open-menu" data-app-id="${safeId}" aria-label="Card Options" aria-expanded="false" title="Card Options">
-                                <span></span><span></span><span></span>
-                            </button>
+                            <button type="button" class="card-menu-dots" data-action="open-menu" data-app-id="${safeId}" aria-label="Card Options" aria-expanded="false" title="Card Options"><span></span><span></span><span></span></button>
                             <div class="card-popup-menu">
                                 <button type="button" class="card-popup-option" data-action="copy-link" data-app-id="${safeId}">Copy Direct Link</button>
                                 <button type="button" class="card-popup-option" data-action="share-wa" data-app-id="${safeId}" data-app-name="${safeAppName}">Share on WhatsApp</button>
                             </div>
                         </div>
-
                         <h3 class="app-name">${safeAppName}</h3>
                         <p class="app-desc">${safeDesc}</p>
                     </div>
                     <div class="card-links-group">
-                        <button type="button" class="download-btn${downloadDisabledClass}" ${downloadDisabledAttr} data-action="download" data-app-id="${safeId}" data-app-name="${safeAppName}" data-app-link="${safeLink}">Download</button>
-                        <a href="${safeWatchHref}" class="video-btn${watchDisabledClass}" ${watchAttrs}>Watch</a>
+                        <button type="button" class="download-btn${safeLink === "#" ? " is-disabled" : ""}" ${safeLink === "#" ? `disabled aria-disabled="true"` : ""} data-action="download" data-app-id="${safeId}" data-app-name="${safeAppName}" data-app-link="${safeLink}">Download</button>
+                        <a href="${safeWatchHref}" class="video-btn${isWatchDisabled ? " is-disabled" : ""}" ${watchAttrs}>Watch</a>
                     </div>
                 </div>
             `;
@@ -2879,42 +2040,20 @@
         function bindGridEvents(container) {
             if (!container || container.dataset.bound === '1') return;
             container.dataset.bound = '1';
-
             container.addEventListener('error', (event) => {
-                const errTarget = event.target;
-                if (errTarget instanceof HTMLVideoElement && errTarget.classList.contains('card-preview-video-tag')) {
-                    const wrapper = errTarget.closest('.media-container-wrapper');
-                    if (wrapper) wrapper.classList.remove('video-active');
+                if (event.target instanceof HTMLVideoElement && event.target.classList.contains('card-preview-video-tag')) {
+                    const wrapper = event.target.closest('.media-container-wrapper'); if (wrapper) wrapper.classList.remove('video-active');
                 }
             }, true);
-
             container.addEventListener('click', (event) => {
-                const eventTarget = event.target;
-                if (!(eventTarget instanceof Element)) return;
-                const target = eventTarget.closest('[data-action]');
-                if (!target) {
-                    closeAllCardPopupMenus();
-                    return;
-                }
-
-                const action = target.getAttribute('data-action');
-                const appId = target.getAttribute('data-app-id') || '';
-
-                if (action === 'play-video') {
-                    closeAllCardPopupMenus();
-                    playCardVideo(target);
-                } else if (action === 'open-menu') {
-                    openCardMenu(event, target);
-                } else if (action === 'copy-link') {
-                    event.stopPropagation();
-                    copyDirectCardLink(appId, target);
-                } else if (action === 'share-wa') {
-                    event.stopPropagation();
-                    handleCardWhatsAppClick(target);
-                } else if (action === 'download') {
-                    closeAllCardPopupMenus();
-                    handleCardDownloadClick(target);
-                }
+                const target = event.target instanceof Element ? event.target.closest('[data-action]') : null;
+                if (!target) { closeAllCardPopupMenus(); return; }
+                const action = target.getAttribute('data-action'), appId = target.getAttribute('data-app-id') || '';
+                if (action === 'play-video') { closeAllCardPopupMenus(); playCardVideo(target); }
+                else if (action === 'open-menu') openCardMenu(event, target);
+                else if (action === 'copy-link') { event.stopPropagation(); copyDirectCardLink(appId, target); }
+                else if (action === 'share-wa') { event.stopPropagation(); handleCardWhatsAppClick(target); }
+                else if (action === 'download') { closeAllCardPopupMenus(); handleCardDownloadClick(target); }
             });
         }
 
@@ -2922,28 +2061,17 @@
             pauseAllCardVideos();
             const container = document.getElementById(containerId);
             if (!container) return;
-            bindGridEvents(container);
-            container.innerHTML = "";
-            if (!Array.isArray(apps) || apps.length === 0) {
-                container.innerHTML = `<p class="empty-state-msg">No matching files found.</p>`;
-                return;
-            }
-            const usedIds = new Set();
-            const fragment = document.createDocumentFragment();
+            bindGridEvents(container); container.innerHTML = "";
+            if (!Array.isArray(apps) || apps.length === 0) { container.innerHTML = `<p class="empty-state-msg">No matching files found.</p>`; return; }
+            const usedIds = new Set(), fragment = document.createDocumentFragment();
             apps.forEach((app, idx) => {
                 const baseId = getNormalizedAppId(app, idx);
-                let cleanId = baseId;
-                let dupCount = 1;
-                while (usedIds.has(cleanId)) {
-                    cleanId = `${baseId}-${dupCount++}`;
-                }
+                let cleanId = baseId, dupCount = 1;
+                while (usedIds.has(cleanId)) cleanId = `${baseId}-${dupCount++}`;
                 usedIds.add(cleanId);
-
                 const card = document.createElement('div');
                 card.className = 'apk-card';
-                if (assignPrimaryIds && cleanId) {
-                    card.id = `app-${cleanId}`;
-                }
+                if (assignPrimaryIds && cleanId) card.id = `app-${cleanId}`;
                 card.setAttribute('data-app-id', cleanId);
                 card.innerHTML = buildCardHTML(app, idx);
                 fragment.appendChild(card);
@@ -2962,30 +2090,21 @@
             activeSearchQuery = typeof val === 'string' ? val : '';
             syncClearButton();
             if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
-            searchDebounceTimer = setTimeout(() => {
-                searchDebounceTimer = null;
-                renderFilteredCards();
-            }, 120);
+            searchDebounceTimer = setTimeout(() => { searchDebounceTimer = null; renderFilteredCards(); }, 120);
         }
 
         function clearSearchQuery() {
-            if (searchDebounceTimer) {
-                clearTimeout(searchDebounceTimer);
-                searchDebounceTimer = null;
-            }
+            if (searchDebounceTimer) { clearTimeout(searchDebounceTimer); searchDebounceTimer = null; }
             activeSearchQuery = '';
             const inp = document.getElementById('heroSearchInput');
             if (inp) inp.value = '';
             renderFilteredCards();
-            if (inp) {
-                try { inp.focus(); } catch (e) {}
-            }
+            if (inp) { try { inp.focus(); } catch (e) {} }
         }
 
         function copyShareLink(btnElem = null) {
             const input = document.getElementById('shareLinkInput');
-            if (!input) return;
-            copyTextToClipboard(input.value, btnElem, false);
+            if (input) copyTextToClipboard(input.value, btnElem, false);
         }
     </script>
 </body>
