@@ -10,261 +10,324 @@
     <style>
         :root {
             color-scheme: light dark;
-            --primary-color: #f97316;
-            --secondary-color: #fb923c;
-            --blue-glow: #38bdf8;
-            --sky-accent: #7dd3fc;
-            --bg-color: #eef3fa;
-            --card-bg: #ffffff;
-            --surface-2: #e4ebf5;
-            --border-color: #c8d3e3;
-            --text-main: #18181b;
-            --text-muted: #52525b;
-            --btn-bg: #fb923c;
-            --btn-text: #18181b;
-            --header-height: 60px;
-            --container-max: 1320px;
-            --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+            --accent: #f97316;
+            --accent-soft: #fb923c;
+            --sky: #7dd3fc;
+            --bg: #eef3fa;
+            --card: #ffffff;
+            --surface: #e4ebf5;
+            --border: #c8d3e3;
+            --text: #18181b;
+            --muted: #52525b;
+            --header-h: 60px;
+            --max-w: 1320px;
         }
-
         body.black-mode {
             color-scheme: dark;
-            --primary-color: #fb923c;
-            --secondary-color: #fdba74;
-            --bg-color: #07090f;
-            --card-bg: #111520;
-            --surface-2: #181e2d;
-            --border-color: #252f45;
-            --text-main: #e4e7ee;
-            --text-muted: #9aa5b8;
-            --btn-bg: #fb923c;
-            --btn-text: #141416;
-            --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
+            --bg: #07090f;
+            --card: #111520;
+            --surface: #181e2d;
+            --border: #252f45;
+            --text: #e4e7ee;
+            --muted: #9aa5b8;
         }
-
         *, *::before, *::after {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-
         html, body {
             width: 100%;
             min-height: 100%;
             overflow-x: clip;
-            background: var(--bg-color);
-            color: var(--text-main);
+            background: var(--bg);
+            color: var(--text);
         }
-
         body.is-loading { overflow: hidden; }
 
-        .ambient-bg-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-        .ambient-blue-smoke {
-            position: absolute; inset: 0;
-            background:
-                radial-gradient(ellipse 65% 45% at 18% 20%, rgba(37, 99, 235, 0.14), transparent 70%),
-                radial-gradient(ellipse 60% 45% at 82% 28%, rgba(56, 189, 248, 0.12), transparent 70%),
-                radial-gradient(ellipse 70% 50% at 50% 88%, rgba(14, 165, 233, 0.11), transparent 72%);
-            animation: smokeDrift 16s ease-in-out infinite alternate;
-        }
-        @keyframes smokeDrift {
-            0% { transform: translate3d(-1%, -1%, 0); opacity: 0.85; }
-            100% { transform: translate3d(1%, 1%, 0); opacity: 1; }
-        }
-
+        /* Intro Screen - Logo & Text shifted slightly upward with room below */
         #intro-screen {
-            position: fixed; inset: 0; z-index: 9999;
-            display: flex; align-items: center; justify-content: center;
-            padding: 20px;
-            background: radial-gradient(circle at 50% 45%, #122d54 0%, #060e1d 80%);
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 20px clamp(72px, 14vh, 130px);
+            background: #071224;
             color: #f0f9ff;
         }
-        .pixel-blink-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-        .fx-blue-smoke {
-            position: absolute; inset: -10%; pointer-events: none; z-index: 2;
-            background:
-                radial-gradient(circle at 75% 50%, rgba(125, 211, 252, 0.22), transparent 52%),
-                radial-gradient(circle at 24% 30%, rgba(56, 189, 248, 0.18), transparent 58%);
-            animation: smokeDrift 8s ease-in-out infinite alternate;
+        .pixel-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
         }
-        .flash-sweep {
-            position: absolute; inset: 0; pointer-events: none; z-index: 2;
-            background: linear-gradient(115deg, transparent 35%, rgba(224, 242, 254, 0.24) 50%, transparent 65%);
-            animation: flashSweep 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        .intro-box {
+            position: relative;
+            z-index: 2;
+            width: min(460px, 92vw);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            transform: translateY(-18px);
         }
-        @keyframes flashSweep {
-            0%, 72% { transform: translate3d(-120%, 0, 0); opacity: 0; }
-            80% { opacity: 1; }
-            96%, 100% { transform: translate3d(120%, 0, 0); opacity: 0; }
-        }
-        .intro-content-layer {
-            position: relative; z-index: 4;
-            width: min(540px, 94vw);
-            display: flex; flex-direction: column; align-items: center; text-align: center;
-        }
-
         .obsidian-arena {
             position: relative;
-            width: 136px;
-            height: 136px;
+            width: 120px;
+            height: 120px;
             aspect-ratio: 1 / 1;
             flex: 0 0 auto;
-            display: flex; align-items: center; justify-content: center;
-            filter: drop-shadow(0 0 20px rgba(125, 211, 252, 0.45));
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .sky-square-orbit { position: absolute; width: 82%; height: 82%; animation: spinCW 7s linear infinite; }
-        .sky-square-frame { position: absolute; inset: 6%; border: 1.2px solid rgba(224, 242, 254, 0.78); }
-        .sky-square-frame-inner { position: absolute; inset: 17%; border: 1.2px dashed rgba(125, 211, 252, 0.74); animation: spinCCW 5.2s linear infinite; }
+        .sky-square-frame { position: absolute; inset: 6%; border: 1.2px solid rgba(224, 242, 254, 0.75); }
+        .sky-square-frame-inner { position: absolute; inset: 17%; border: 1.2px dashed rgba(125, 211, 252, 0.7); animation: spinCCW 5s linear infinite; }
         .obsidian-blade-track { position: absolute; width: 66%; height: 66%; display: flex; align-items: center; justify-content: center; }
-        .obsidian-blade-track.track-outer { animation: spinCW 2.6s ease-in-out infinite; }
-        .obsidian-blade-track.track-inner { width: 54%; height: 54%; animation: spinCCW 2.2s ease-in-out infinite; }
-        .black-blade-bar { position: absolute; top: 0; width: 18px; height: 4px; background: rgba(186, 230, 253, 0.65); border: 1px solid #e0f2fe; }
-        .black-blade-bar.bottom-bar { top: auto; bottom: 0; }
-        .core-quad-grid { position: relative; z-index: 4; width: 38px; height: 38px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
-        .quad-box { background: linear-gradient(145deg, rgba(224, 242, 254, 0.85), rgba(56, 189, 248, 0.55)); border: 1.5px solid #f0f9ff; animation: quadPulse 2.4s ease-in-out infinite alternate; }
+        .track-outer { animation: spinCW 2.6s linear infinite; }
+        .track-inner { width: 54%; height: 54%; animation: spinCCW 2.2s linear infinite; }
+        .black-blade-bar { position: absolute; top: 0; width: 18px; height: 4px; background: #bae6fd; }
+        .bottom-bar { top: auto; bottom: 0; }
+        .core-quad-grid { position: relative; z-index: 2; width: 34px; height: 34px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+        .quad-box { background: #38bdf8; border: 1px solid #f0f9ff; animation: pulseQuad 2.2s ease-in-out infinite alternate; }
         @keyframes spinCW { to { transform: rotate(360deg); } }
         @keyframes spinCCW { to { transform: rotate(-360deg); } }
-        @keyframes quadPulse { from { transform: scale(0.92); } to { transform: scale(1.08); } }
+        @keyframes pulseQuad { from { transform: scale(0.92); } to { transform: scale(1.06); } }
 
-        .intro-title { margin-top: 12px; font-size: clamp(0.95rem, 2.5vw, 1.25rem); font-weight: 800; color: #e0f2fe; text-transform: uppercase; letter-spacing: 0.8px; }
-        .flash-badge { display: inline-flex; align-items: center; padding: 2px 7px; margin-left: 6px; font-size: 0.66rem; font-weight: 800; text-transform: uppercase; color: #f0f9ff; background: rgba(56, 189, 248, 0.24); border: 1px solid #bae6fd; animation: badgePulse 1.8s steps(1, end) infinite; }
-        @keyframes badgePulse { 0%, 80%, 100% { background: rgba(56, 189, 248, 0.24); color: #f0f9ff; } 85% { background: #bae6fd; color: #050a14; } }
-        .intro-tagline { margin-top: 5px; font-size: 0.82rem; color: #bae6fd; }
-        .loading-percentage { margin-top: 8px; font-size: 0.88rem; font-weight: 700; color: #e0f2fe; font-variant-numeric: tabular-nums; }
-        .loader-bar { width: min(260px, 80vw); height: 4px; margin-top: 8px; background: #0a1729; border: 1px solid rgba(125, 211, 252, 0.55); overflow: hidden; }
-        .loader-fill { width: 100%; height: 100%; transform: scaleX(0); transform-origin: left center; background: linear-gradient(90deg, #38bdf8, #7dd3fc, #e0f2fe); }
-        .intro-actions { margin-top: 14px; display: none; gap: 8px; flex-wrap: wrap; justify-content: center; }
-        .intro-actions.show { display: flex; }
-        .intro-btn { background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--secondary-color); padding: 8px 16px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
-        .intro-btn.secondary { background: #111520; color: #e0f2fe; border-color: #7dd3fc; }
+        .intro-title { font-size: clamp(0.98rem, 2.2vw, 1.25rem); font-weight: 800; text-transform: uppercase; line-height: 1.3; }
+        .flash-badge {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 2px 7px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #e0f2fe;
+            background: rgba(56, 189, 248, 0.22);
+            border: 1px solid #bae6fd;
+        }
+        .intro-sub { font-size: 0.85rem; color: #bae6fd; }
+        .loading-pct { font-size: 0.88rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .loader-bar { width: min(260px, 80vw); height: 4px; background: #0c1f3a; border: 1px solid rgba(125, 211, 252, 0.5); overflow: hidden; }
+        .loader-fill { width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #38bdf8, #f97316); }
 
+        /* Offline / Retry Block below Logo & Text */
+        .intro-net-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .intro-net-box.show { display: flex; }
+        .intro-net-note {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #fdba74;
+        }
+        .intro-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn-orange-retry {
+            height: 38px;
+            padding: 0 20px;
+            background: #f97316;
+            color: #ffffff;
+            border: 1px solid #fb923c;
+            font-size: 0.86rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+        }
+        .btn-orange-retry:active { transform: scale(0.98); }
+
+        .btn-accent { background: var(--accent-soft); color: #18181b; border: 1px solid var(--accent-soft); font-weight: 700; cursor: pointer; }
+        .btn-dark { background: #141a26; color: #f1f5f9; border: 1px solid #2b364d; font-weight: 600; cursor: pointer; }
+
+        /* Header */
         header {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-            height: var(--header-height);
-            padding: 0 14px;
-            background: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--header-h);
+            z-index: 1000;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
         }
         .header-inner {
-            max-width: var(--container-max); height: 100%; margin-inline: auto;
-            display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0;
+            max-width: var(--max-w);
+            height: 100%;
+            margin-inline: auto;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
         }
-        .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; cursor: pointer; }
-        .header-banner { width: 36px; height: 36px; object-fit: cover; border: 1px solid var(--border-color); flex-shrink: 0; }
+        .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
+        .header-banner { width: 34px; height: 34px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
         .brand-name {
-            font-size: clamp(0.9rem, 1.8vw, 1.15rem); font-weight: 800; color: #f97316;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            animation: brandQuadGlow 8s ease-in-out infinite;
+            font-size: clamp(0.9rem, 1.6vw, 1.12rem);
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            animation: brandGlow 8s ease-in-out infinite;
         }
-        @keyframes brandQuadGlow {
+        @keyframes brandGlow {
             0%, 100% { color: #f97316; }
-            25% { color: #0284c7; }
-            50% { color: #db2777; }
-            75% { color: #ca8a04; }
+            33% { color: #0284c7; }
+            66% { color: #db2777; }
         }
-        .header-right-controls { display: flex; align-items: center; gap: 6px; position: relative; flex-shrink: 0; }
-        .header-btn { height: 34px; padding: 0 11px; background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--secondary-color); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-        .header-menu-btn { width: 36px; height: 34px; background: var(--btn-bg); border: 1px solid var(--secondary-color); display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; }
-        .header-menu-btn span { width: 15px; height: 2px; background: var(--btn-text); }
-        .header-download-track { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; opacity: 0; transition: opacity 0.15s ease; }
-        .header-download-track.active { opacity: 1; }
-        .header-download-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #1d4ed8, #7dd3fc, #fb923c); }
+        .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; position: relative; }
+        .header-btn { height: 34px; padding: 0 12px; font-size: 0.78rem; }
+        .menu-btn { width: 36px; height: 34px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+        .menu-btn span { width: 15px; height: 2px; background: #18181b; }
+        .dl-track { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; opacity: 0; }
+        .dl-track.active { opacity: 1; }
+        .dl-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #f97316); }
 
         .dropdown-menu-box {
-            position: fixed; right: 14px; top: calc(var(--header-height) + 6px);
-            width: min(290px, calc(100vw - 28px));
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            padding: 12px; display: none; flex-direction: column; gap: 8px; z-index: 2200; box-shadow: var(--shadow-card);
+            position: fixed;
+            top: calc(var(--header-h) + 6px);
+            right: 16px;
+            width: min(290px, calc(100vw - 32px));
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 12px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 2200;
         }
         .dropdown-menu-box.show { display: flex; }
-        .menu-widget-box { background: var(--surface-2); border: 1px solid var(--border-color); padding: 10px; text-align: center; }
-        .menu-widget-title { font-size: 0.74rem; font-weight: 700; margin-bottom: 6px; }
-        .share-link-input-group { display: flex; gap: 5px; }
-        .share-link-input { width: 100%; min-width: 0; padding: 6px 8px; font-size: 0.75rem; background: var(--bg-color); color: var(--text-main); border: 1px solid var(--border-color); }
-        .copy-link-btn { padding: 0 10px; font-size: 0.75rem; font-weight: 700; background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--secondary-color); cursor: pointer; }
-        #qrcode-container { display: flex; justify-content: center; align-items: center; min-height: 112px; background: #f4f4f5; padding: 6px; color: #18181b; font-size: 0.72rem; word-break: break-all; }
+        .menu-box { background: var(--surface); border: 1px solid var(--border); padding: 10px; text-align: center; }
+        .menu-title { font-size: 0.75rem; font-weight: 700; margin-bottom: 6px; }
+        .share-row { display: flex; gap: 5px; }
+        .share-input { width: 100%; min-width: 0; padding: 6px 8px; font-size: 0.75rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+        .copy-btn { padding: 0 10px; font-size: 0.75rem; }
+        #qrcode-container { display: flex; justify-content: center; align-items: center; min-height: 110px; background: #f4f4f5; padding: 6px; color: #18181b; font-size: 0.72rem; word-break: break-all; }
 
         #offline-banner {
-            position: fixed; top: var(--header-height); left: 0; right: 0; z-index: 998;
-            display: none; background: var(--card-bg); color: var(--text-main);
-            border-bottom: 1px solid var(--primary-color); padding: 8px 14px; text-align: center; font-size: 0.84rem; font-weight: 700;
+            display: none;
+            position: fixed;
+            top: var(--header-h);
+            left: 0; right: 0;
+            z-index: 998;
+            background: var(--card);
+            border-bottom: 1px solid var(--accent);
+            padding: 8px 14px;
+            text-align: center;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+        #offline-banner .banner-retry {
+            margin-left: 10px;
+            padding: 4px 12px;
+            background: #f97316;
+            color: #fff;
+            border: none;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
         }
 
-        .main-content-wrapper { position: relative; z-index: 1; padding-top: var(--header-height); padding-bottom: 48px; }
-        .hub-container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding: 14px; display: flex; flex-direction: column; gap: 18px; }
+        /* Main */
+        main { padding-top: var(--header-h); padding-bottom: 48px; }
+        .hub-container {
+            width: 100%;
+            max-width: var(--max-w);
+            margin-inline: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
 
-        /* Tall vertical hero banner with outer edges strictly locked to cards grid */
-        .hero-banner-section {
-            position: relative; overflow: hidden;
-            width: 100%; max-width: 100%; margin-inline: 0;
-            min-height: 360px;
-            background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.22) 0%, rgba(16, 38, 71, 0.95) 58%, #060e1d 96%);
-            border: 1px solid rgba(186, 230, 253, 0.42);
-            padding: 22px 18px;
-            display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+        /* Hero: outer edges strictly locked to cards grid, inner column proportional */
+        .hero-banner {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            background: linear-gradient(180deg, #132c4e 0%, #091526 100%);
+            border: 1px solid rgba(186, 230, 253, 0.35);
+            padding: 24px 18px;
             color: #e0f2fe;
-            box-shadow: var(--shadow-card);
         }
-        @media (min-width: 1100px) {
-            .hero-banner-section { min-height: 460px; padding: 34px 24px; }
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 680px;
+            margin-inline: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
         }
-        .hero-banner-inner {
-            position: relative; z-index: 4;
-            width: 100%; max-width: 680px; margin-inline: auto;
-            display: flex; flex-direction: column; gap: 16px;
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #0b111c;
+            border: 1px solid var(--accent-soft);
+            padding: 9px 12px;
         }
-        .hero-search-bar {
-            width: 100%; min-width: 0;
-            display: flex; align-items: center; gap: 8px;
-            background: rgba(11, 15, 25, 0.92); border: 1px solid rgba(251, 146, 60, 0.92); padding: 9px 12px;
-        }
-        .hero-search-input { width: 100%; min-width: 0; background: transparent; border: none; outline: none; color: #fff; font-size: 0.94rem; }
-        .hero-clear-btn { display: none; background: rgba(255, 255, 255, 0.2); color: #fff; border: none; padding: 4px 10px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
-        .hero-clear-btn.visible { display: inline-block; }
+        .search-input { width: 100%; min-width: 0; background: transparent; border: none; outline: none; color: #fff; font-size: 0.94rem; }
+        .clear-btn { display: none; padding: 4px 10px; font-size: 0.74rem; }
+        .clear-btn.visible { display: inline-block; }
+        .hero-title { font-size: clamp(1.3rem, 2.4vw, 1.85rem); font-weight: 800; line-height: 1.2; }
+        .hero-sub { margin-top: 6px; font-size: 0.92rem; color: #bae6fd; line-height: 1.45; }
+        .hero-arena-wrap { display: flex; justify-content: center; padding: 8px 0; }
+        .pills-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pill { padding: 7px 14px; font-size: 0.82rem; cursor: pointer; }
+        .pill.active { background: var(--accent-soft); color: #18181b; border-color: var(--accent-soft); font-weight: 700; }
 
-        .hero-showcase { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-        .hero-title { font-size: clamp(1.35rem, 2.5vw, 1.9rem); font-weight: 800; line-height: 1.2; }
-        .hero-subtitle { margin-top: 6px; font-size: 0.94rem; color: #bae6fd; line-height: 1.48; }
-        .hero-arena-row { width: 100%; display: flex; justify-content: center; padding: 10px 0; }
-
-        .category-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
-        .filter-pill { background: rgba(16, 20, 30, 0.92); border: 1px solid rgba(186, 230, 253, 0.35); color: #f4f4f5; padding: 7px 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-        .filter-pill.active { background: var(--btn-bg); color: var(--btn-text); border-color: var(--secondary-color); font-weight: 700; }
-
-        .apk-grid { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        /* Cards: 2 on mobile/tablet, 4 on desktop/TV */
+        .apk-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
         @media (min-width: 1100px) { .apk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
         @media (max-width: 360px) { .apk-grid { grid-template-columns: minmax(0, 1fr); } }
 
-        .apk-card { background: #0b0e16; color: #f1f5f9; border: 1px solid #242d3d; display: flex; flex-direction: column; min-width: 0; position: relative; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
-        .apk-card.highlighted-card { border-color: var(--blue-glow); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35); }
-        .media-container-wrapper { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #111622; border-bottom: 1px solid #242d3d; overflow: hidden; }
-        @media (min-width: 1100px) { .media-container-wrapper { min-height: 190px; } }
-        .media-container-wrapper img, .card-preview-video-tag { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-        .card-video-player-box { display: none; width: 100%; height: 100%; }
-        .media-container-wrapper.video-active .media-poster-box, .media-container-wrapper.video-active .card-play-overlay-btn { display: none; }
-        .media-container-wrapper.video-active .card-video-player-box { display: block; }
-        .card-play-overlay-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--secondary-color); padding: 6px 14px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+        .apk-card { background: #0b0e16; color: #f1f5f9; border: 1px solid #242d3d; display: flex; flex-direction: column; min-width: 0; position: relative; }
+        .apk-card.highlighted { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35); }
+        .media-wrap { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #111622; border-bottom: 1px solid #242d3d; overflow: hidden; }
+        .media-wrap img, .preview-video { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+        .video-box { display: none; width: 100%; height: 100%; }
+        .media-wrap.video-active .poster-box, .media-wrap.video-active .play-overlay { display: none; }
+        .media-wrap.video-active .video-box { display: block; }
+        .play-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 6px 14px; font-size: 0.78rem; }
 
-        .card-content-area { padding: 12px; display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
-        .card-top-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; position: relative; }
-        .card-category-badge { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--sky-accent); background: #141a26; border: 1px solid #242d3d; padding: 3px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .card-menu-dots { background: #141a26; border: 1px solid #242d3d; padding: 6px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; flex-shrink: 0; }
-        .card-menu-dots span { width: 12px; height: 2px; background: #94a3b8; }
-        .card-popup-menu { display: none; position: absolute; top: calc(100% + 4px); right: 0; min-width: 150px; background: #111622; border: 1px solid #242d3d; z-index: 250; }
-        .card-popup-menu.show { display: block; }
-        .card-popup-option { width: 100%; background: transparent; border: none; border-bottom: 1px solid #242d3d; color: #f1f5f9; padding: 8px 10px; text-align: left; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
-        .card-popup-option:last-child { border-bottom: none; }
+        .card-body { padding: 12px; display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+        .card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; position: relative; }
+        .card-cat { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--sky); background: #141a26; border: 1px solid #242d3d; padding: 3px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .dots-btn { background: #141a26; border: 1px solid #242d3d; padding: 6px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+        .dots-btn span { width: 12px; height: 2px; background: #94a3b8; }
+        .card-popup { display: none; position: absolute; top: calc(100% + 4px); right: 0; min-width: 150px; background: #111622; border: 1px solid #242d3d; z-index: 250; }
+        .card-popup.show { display: block; }
+        .card-opt { width: 100%; background: transparent; border: none; border-bottom: 1px solid #242d3d; color: #f1f5f9; padding: 8px 10px; text-align: left; font-size: 0.74rem; cursor: pointer; }
+        .card-opt:last-child { border-bottom: none; }
         .app-name { font-size: 0.96rem; font-weight: 700; margin-bottom: 4px; overflow-wrap: anywhere; }
         .app-desc { font-size: 0.8rem; color: #94a3b8; line-height: 1.4; margin-bottom: 12px; overflow-wrap: anywhere; }
-        .card-links-group { margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-        .download-btn, .video-btn { min-height: 35px; padding: 6px 8px; font-size: 0.78rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-        .download-btn { background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--secondary-color); }
-        .video-btn { background: #141a26; color: #f1f5f9; border: 1px solid #242d3d; }
+        .card-actions { margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .dl-btn, .watch-btn { min-height: 35px; padding: 6px 8px; font-size: 0.78rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+        .dl-btn { background: var(--accent-soft); color: #18181b; border: 1px solid var(--accent-soft); cursor: pointer; }
+        .watch-btn { background: #141a26; color: #f1f5f9; border: 1px solid #242d3d; }
         .is-disabled { opacity: 0.45; pointer-events: none; }
-        .empty-state-msg { grid-column: 1 / -1; text-align: center; padding: 36px 14px; background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-muted); font-weight: 600; }
+        .empty-msg { grid-column: 1 / -1; text-align: center; padding: 36px 14px; background: var(--card); border: 1px solid var(--border); color: var(--muted); font-weight: 600; }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -272,91 +335,90 @@
     </style>
 </head>
 <body id="mainBody" class="is-loading" aria-busy="true">
-    <div class="ambient-bg-layer" aria-hidden="true"><div class="ambient-blue-smoke"></div></div>
-    <div id="offline-banner">No Internet Connection. Waiting for connection...</div>
+    <div id="offline-banner">
+        No Internet Connection.
+        <button type="button" class="banner-retry" onclick="refreshFromServer()">Try Again</button>
+    </div>
 
     <div id="intro-screen" role="dialog" aria-modal="true">
-        <canvas id="introPixelCanvas" class="pixel-blink-canvas" aria-hidden="true"></canvas>
-        <div class="fx-blue-smoke" aria-hidden="true"></div>
-        <div class="flash-sweep" aria-hidden="true"></div>
-        <div class="intro-content-layer">
+        <canvas id="introPixelCanvas" class="pixel-canvas" aria-hidden="true"></canvas>
+        <div class="intro-box">
             <div class="obsidian-arena" aria-hidden="true">
                 <div class="sky-square-orbit"><span class="sky-square-frame"></span><span class="sky-square-frame-inner"></span></div>
-                <div class="obsidian-blade-track track-outer"><span class="black-blade-bar top-bar"></span><span class="black-blade-bar bottom-bar"></span></div>
-                <div class="obsidian-blade-track track-inner"><span class="black-blade-bar top-bar"></span><span class="black-blade-bar bottom-bar"></span></div>
+                <div class="obsidian-blade-track track-outer"><span class="black-blade-bar"></span><span class="black-blade-bar bottom-bar"></span></div>
+                <div class="obsidian-blade-track track-inner"><span class="black-blade-bar"></span><span class="black-blade-bar bottom-bar"></span></div>
                 <div class="core-quad-grid"><div class="quad-box"></div><div class="quad-box"></div><div class="quad-box"></div><div class="quad-box"></div></div>
             </div>
             <div class="intro-title">VSFT Victor Studio flash transform <span class="flash-badge">Flash</span></div>
-            <div class="intro-tagline">Official App Hub &amp; Creator Files</div>
-            <div class="loading-percentage" id="loadingPercentText">Loading: 0%</div>
+            <div class="intro-sub">Official App Hub &amp; Creator Files</div>
+            <div class="loading-pct" id="loadingPercentText">Loading: 0%</div>
             <div class="loader-bar"><div class="loader-fill" id="loaderFillBar"></div></div>
-            <div class="intro-actions" id="introActions">
-                <button type="button" class="intro-btn" id="introRetryBtn" onclick="retryInitialLoad()">Try Again</button>
-                <button type="button" class="intro-btn secondary" onclick="continueOfflineHub()">Enter Hub</button>
+            <div class="intro-net-box" id="introNetBox">
+                <div class="intro-net-note" id="introNetNote">Internet connection lost. Turn ON internet &amp; retry.</div>
+                <div class="intro-actions">
+                    <button type="button" class="btn-orange-retry" onclick="retryInitialLoad()">Try Again</button>
+                    <button type="button" class="btn-dark header-btn" onclick="continueOfflineHub()">Enter Hub</button>
+                </div>
             </div>
         </div>
     </div>
 
-    <header id="mainHeader">
+    <header>
         <div class="header-inner">
             <div class="header-left" onclick="scrollToTopHub()">
                 <img src="aass.jpg" alt="" class="header-banner" onerror="this.style.display='none';">
                 <span class="brand-name">VSFT Victor Studio flash transform</span>
             </div>
-            <div class="header-right-controls" id="headerRightControls">
-                <button type="button" class="header-btn" id="themeToggleBtn" onclick="toggleTheme()">Light</button>
-                <button type="button" class="header-btn" id="refreshServerBtn" onclick="refreshFromServer()">Sync</button>
-                <button type="button" class="header-menu-btn" id="menuToggleBtn" aria-label="Menu" onclick="toggleDropdownMenu(event)">
+            <div class="header-right">
+                <button type="button" class="btn-accent header-btn" id="themeToggleBtn" onclick="toggleTheme()">Light</button>
+                <button type="button" class="btn-accent header-btn" id="refreshServerBtn" onclick="refreshFromServer()">Sync</button>
+                <button type="button" class="btn-accent menu-btn" aria-label="Menu" onclick="toggleDropdownMenu(event)">
                     <span></span><span></span><span></span>
                 </button>
                 <div class="dropdown-menu-box" id="dropdownMenu" onclick="event.stopPropagation()">
-                    <div class="menu-widget-box">
-                        <div class="menu-widget-title">Share Hub Link</div>
-                        <div class="share-link-input-group">
-                            <input type="text" id="shareLinkInput" class="share-link-input" readonly>
-                            <button type="button" class="copy-link-btn" onclick="copyShareLink(this)">Copy</button>
+                    <div class="menu-box">
+                        <div class="menu-title">Share Hub Link</div>
+                        <div class="share-row">
+                            <input type="text" id="shareLinkInput" class="share-input" readonly>
+                            <button type="button" class="btn-accent copy-btn" onclick="copyShareLink(this)">Copy</button>
                         </div>
                     </div>
-                    <div class="menu-widget-box">
-                        <div class="menu-widget-title">Scan Hub QR</div>
+                    <div class="menu-box">
+                        <div class="menu-title">Scan Hub QR</div>
                         <div id="qrcode-container"></div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="header-download-track" id="headerDownloadTrack"><div class="header-download-fill" id="headerDownloadFill"></div></div>
+        <div class="dl-track" id="headerDownloadTrack"><div class="dl-fill" id="headerDownloadFill"></div></div>
     </header>
 
-    <main class="main-content-wrapper" id="mainContentWrapper" tabindex="-1">
+    <main>
         <div class="hub-container">
-            <section class="hero-banner-section" id="heroBannerSection">
-                <canvas id="heroPixelCanvas" class="pixel-blink-canvas" aria-hidden="true"></canvas>
-                <div class="fx-blue-smoke" aria-hidden="true"></div>
-                <div class="flash-sweep" aria-hidden="true"></div>
-                <div class="hero-banner-inner">
-                    <div class="hero-search-bar" role="search">
-                        <input type="text" class="hero-search-input" id="heroSearchInput" placeholder="Search VSFT Victor Studio flash transform files..." oninput="handleSearchInput(this.value)">
-                        <button type="button" class="hero-clear-btn" id="clearSearchBtn" onclick="clearSearchQuery()">Clear</button>
+            <section class="hero-banner" id="heroBannerSection">
+                <canvas id="heroPixelCanvas" class="pixel-canvas" aria-hidden="true"></canvas>
+                <div class="hero-inner">
+                    <div class="search-bar" role="search">
+                        <input type="text" class="search-input" id="heroSearchInput" placeholder="Search VSFT Victor Studio flash transform files..." oninput="handleSearchInput(this.value)">
+                        <button type="button" class="btn-dark clear-btn" id="clearSearchBtn" onclick="clearSearchQuery()">Clear</button>
                     </div>
-                    <div class="hero-showcase">
-                        <div>
-                            <h1 class="hero-title">VSFT Victor Studio flash transform <span class="flash-badge">Flash</span></h1>
-                            <p class="hero-subtitle">Welcome to the VSFT Victor Studio flash transform and find unexpected files</p>
-                        </div>
-                        <div class="hero-arena-row" aria-hidden="true">
-                            <div class="obsidian-arena">
-                                <div class="sky-square-orbit"><span class="sky-square-frame"></span><span class="sky-square-frame-inner"></span></div>
-                                <div class="obsidian-blade-track track-outer"><span class="black-blade-bar top-bar"></span><span class="black-blade-bar bottom-bar"></span></div>
-                                <div class="obsidian-blade-track track-inner"><span class="black-blade-bar top-bar"></span><span class="black-blade-bar bottom-bar"></span></div>
-                                <div class="core-quad-grid"><div class="quad-box"></div><div class="quad-box"></div><div class="quad-box"></div><div class="quad-box"></div></div>
-                            </div>
+                    <div>
+                        <h1 class="hero-title">VSFT Victor Studio flash transform <span class="flash-badge">Flash</span></h1>
+                        <p class="hero-sub">Welcome to the VSFT Victor Studio flash transform and find unexpected files</p>
+                    </div>
+                    <div class="hero-arena-wrap" aria-hidden="true">
+                        <div class="obsidian-arena">
+                            <div class="sky-square-orbit"><span class="sky-square-frame"></span><span class="sky-square-frame-inner"></span></div>
+                            <div class="obsidian-blade-track track-outer"><span class="black-blade-bar"></span><span class="black-blade-bar bottom-bar"></span></div>
+                            <div class="obsidian-blade-track track-inner"><span class="black-blade-bar"></span><span class="black-blade-bar bottom-bar"></span></div>
+                            <div class="core-quad-grid"><div class="quad-box"></div><div class="quad-box"></div><div class="quad-box"></div><div class="quad-box"></div></div>
                         </div>
                     </div>
-                    <div class="category-filter-bar" id="pills-container">
-                        <button type="button" class="filter-pill active" data-cat="all" onclick="filterCategory('all', this)">All Files</button>
-                        <button type="button" class="filter-pill" data-cat="music" onclick="filterCategory('music', this)">Music Production</button>
-                        <button type="button" class="filter-pill" data-cat="dev" onclick="filterCategory('dev', this)">Development</button>
-                        <button type="button" class="filter-pill" data-cat="tools" onclick="filterCategory('tools', this)">Utilities</button>
+                    <div class="pills-row" id="pills-container">
+                        <button type="button" class="btn-dark pill active" data-cat="all" onclick="filterCategory('all', this)">All Files</button>
+                        <button type="button" class="btn-dark pill" data-cat="music" onclick="filterCategory('music', this)">Music Production</button>
+                        <button type="button" class="btn-dark pill" data-cat="dev" onclick="filterCategory('dev', this)">Development</button>
+                        <button type="button" class="btn-dark pill" data-cat="tools" onclick="filterCategory('tools', this)">Utilities</button>
                     </div>
                 </div>
             </section>
@@ -380,17 +442,7 @@
         const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
         let allAppsData = [], activeCategory = 'all', activeSearchQuery = '', themeMode = 'white';
-        let fetchStatus = 'idle', introFinished = false, currentFetchGen = 0, downloadTimer = null, downloadResetTimer = null;
-
-        function openExternalLink(url) {
-            if (!url || url === '#') return;
-            try {
-                const win = window.open(url, '_blank', 'noopener,noreferrer');
-                if (!win) location.assign(url);
-            } catch {
-                location.assign(url);
-            }
-        }
+        let fetchStatus = 'idle', introFinished = false, currentFetchGen = 0, dlTimer = null, dlResetTimer = null;
 
         function createPixelCanvas(canvasId, stageId) {
             const canvas = document.getElementById(canvasId), stage = document.getElementById(stageId);
@@ -404,15 +456,15 @@
                 canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 dots = [];
-                for (let y = 6; y < h; y += 16) for (let x = 6; x < w; x += 16) {
-                    if (((x * 31 + y * 17) % 11) < 3) dots.push({ x, y, phase: (x + y) * 0.03, speed: 0.002 + ((x % 7) * 0.0004) });
+                for (let y = 10; y < h; y += 22) for (let x = 10; x < w; x += 22) {
+                    if (((x * 31 + y * 17) % 13) < 2) dots.push({ x, y, phase: (x + y) * 0.03, speed: 0.002 + ((x % 5) * 0.0003) });
                 }
             };
             const draw = (t) => {
                 ctx.clearRect(0, 0, w, h);
                 for (let i = 0; i < dots.length; i++) {
-                    const d = dots[i], a = reducedMotion ? 0.25 : Math.max(0, Math.sin(t * d.speed + d.phase)) * 0.42;
-                    if (a > 0.03) { ctx.fillStyle = `rgba(186,230,253,${a.toFixed(2)})`; ctx.fillRect(d.x, d.y, 6, 6); }
+                    const d = dots[i], a = reducedMotion ? 0.18 : Math.max(0, Math.sin(t * d.speed + d.phase)) * 0.32;
+                    if (a > 0.03) { ctx.fillStyle = `rgba(186,230,253,${a.toFixed(2)})`; ctx.fillRect(d.x, d.y, 4, 4); }
                 }
                 if (running && !reducedMotion && !document.hidden) raf = requestAnimationFrame(draw);
             };
@@ -432,34 +484,37 @@
         const sanitizeMedia = (u, fb = 'aass.jpg') => { const s = String(u || '').trim(); if (!s) return fb; if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(s)) return s; if (/^(javascript|data|vbscript|file):/i.test(s)) return fb; try { const p = new URL(s, getHubUrl()); return (p.protocol === 'https:' || p.protocol === 'http:') ? p.toString() : fb; } catch { return fb; } };
         const sanitizeVideo = (u) => { const s = String(u || '').trim(); if (!s || /^(javascript|data|vbscript|file):/i.test(s)) return ''; try { const p = new URL(s, getHubUrl()); return (p.protocol === 'https:' || p.protocol === 'http:') ? p.toString() : ''; } catch { return ''; } };
 
+        function openExternalLink(url) {
+            if (!url || url === '#') return;
+            try { const win = window.open(url, '_blank', 'noopener,noreferrer'); if (!win) location.assign(url); } catch { location.assign(url); }
+        }
         function toggleTheme() {
             themeMode = themeMode === 'white' ? 'black' : 'white';
             document.body.classList.toggle('black-mode', themeMode === 'black');
             document.getElementById('themeToggleBtn').textContent = themeMode === 'black' ? 'Dark' : 'Light';
         }
-
         function scrollToTopHub() { closeMenus(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-        function closeMenus() { document.getElementById('dropdownMenu').classList.remove('show'); document.querySelectorAll('.card-popup-menu.show').forEach(m => m.classList.remove('show')); }
+        function closeMenus() { document.getElementById('dropdownMenu').classList.remove('show'); document.querySelectorAll('.card-popup.show').forEach(m => m.classList.remove('show')); }
         function toggleDropdownMenu(e) { e.stopPropagation(); const m = document.getElementById('dropdownMenu'); const open = !m.classList.contains('show'); closeMenus(); if (open) { syncShareAndQr(); m.classList.add('show'); } }
-
         function syncShareAndQr() {
             const url = getHubUrl(), inp = document.getElementById('shareLinkInput'), qr = document.getElementById('qrcode-container');
             if (inp) inp.value = url;
-            if (!qr) return;
-            if (qr.dataset.url === url && qr.querySelector('img, canvas')) return;
+            if (!qr || (qr.dataset.url === url && qr.querySelector('img, canvas'))) return;
             if (typeof window.QRCode !== 'undefined') { qr.innerHTML = ''; try { new window.QRCode(qr, { text: url, width: 96, height: 96 }); qr.dataset.url = url; return; } catch {} }
             qr.textContent = url; qr.dataset.url = url;
         }
-
         function copyText(text, btn) {
             const done = () => { if (!btn) return; const prev = btn.dataset.orig || btn.textContent; btn.dataset.orig = prev; btn.textContent = 'Copied!'; setTimeout(() => { if (btn.isConnected) btn.textContent = prev; }, 1300); };
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(done); else done();
         }
         function copyShareLink(btn) { copyText(document.getElementById('shareLinkInput').value, btn); }
 
-        function setLoadingStatus(msg, showActions = false) {
-            document.getElementById('loadingPercentText').textContent = msg;
-            document.getElementById('introActions').classList.toggle('show', showActions);
+        function setLoadingStatus(pctText, showNetBox = false, netNote = '') {
+            document.getElementById('loadingPercentText').textContent = pctText;
+            const box = document.getElementById('introNetBox');
+            const note = document.getElementById('introNetNote');
+            if (netNote) note.textContent = netNote;
+            box.classList.toggle('show', showNetBox);
         }
 
         function finishIntro() {
@@ -474,58 +529,55 @@
             document.body.setAttribute('aria-busy', 'false');
             checkHashScroll();
         }
-
-        function continueOfflineHub() {
-            fetchStatus = 'ready';
-            renderFiltered();
-            finishIntro();
-        }
-
+        function continueOfflineHub() { fetchStatus = 'ready'; renderFiltered(); finishIntro(); }
         function startIntroLoop() {
             const start = performance.now(), fill = document.getElementById('loaderFillBar');
             const watchdog = setTimeout(() => {
-                if (!introFinished && fetchStatus !== 'ready') setLoadingStatus('Offline / slow connection. Tap Try Again.', true);
-            }, 6000);
+                if (!introFinished && fetchStatus !== 'ready') {
+                    setLoadingStatus('Connection timed out', true, 'Internet is slow or OFF. Tap Try Again.');
+                }
+            }, 5000);
             const tick = (now) => {
                 if (introFinished) { clearTimeout(watchdog); return; }
                 const elapsed = now - start, ready = elapsed >= 650 && fetchStatus === 'ready';
                 const pct = ready ? 100 : Math.min(98, Math.max(1, Math.round((elapsed / 650) * 98)));
                 if (fill) fill.style.transform = `scaleX(${pct / 100})`;
-                setLoadingStatus(`Loading: ${pct}%`, false);
+                if (fetchStatus !== 'error') {
+                    document.getElementById('loadingPercentText').textContent = `Loading: ${pct}%`;
+                }
                 if (ready) { clearTimeout(watchdog); finishIntro(); return; }
                 requestAnimationFrame(tick);
             };
             requestAnimationFrame(tick);
         }
-
         function retryInitialLoad() {
-            if (navigator.onLine === false) { setLoadingStatus('Internet is OFF. Turn ON net & tap Try Again.', true); return; }
+            if (navigator.onLine === false) {
+                setLoadingStatus('No Internet', true, 'Internet is still OFF. Turn ON net & tap Try Again.');
+                return;
+            }
             setLoadingStatus('Retrying...', false);
             fetchApps(() => {});
         }
-
         function refreshFromServer() {
             const btn = document.getElementById('refreshServerBtn');
             btn.textContent = 'Wait';
             fetchApps(() => { btn.textContent = 'Sync'; });
         }
-
         function fetchSingle(url) {
             const sep = url.includes('?') ? '&' : '?';
             const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-            const timer = setTimeout(() => { if (ctrl) { try { ctrl.abort(); } catch {} } }, 10000);
+            const timer = setTimeout(() => { if (ctrl) { try { ctrl.abort(); } catch {} } }, 9000);
             return fetch(`${url}${sep}cb=${Date.now()}`, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
                 .then(r => { clearTimeout(timer); if (!r.ok) throw new Error(r.status); return r.json(); })
                 .then(raw => Array.isArray(raw) ? raw : (raw && Array.isArray(raw.apps) ? raw.apps : []))
                 .catch(e => { clearTimeout(timer); throw e; });
         }
-
         function fetchApps(cb) {
             const gen = ++currentFetchGen;
             fetchStatus = 'loading';
             if (navigator.onLine === false) {
                 fetchStatus = 'error';
-                if (!introFinished) setLoadingStatus('No Internet Connection. Tap Try Again.', true);
+                if (!introFinished) setLoadingStatus('No Internet', true, 'Internet connection is OFF. Turn ON net & tap Try Again.');
                 if (cb) cb();
                 return;
             }
@@ -533,7 +585,7 @@
                 if (gen !== currentFetchGen) return;
                 if (i >= SOURCES.length) {
                     fetchStatus = 'error';
-                    if (!introFinished) setLoadingStatus('Could not load apps.json. Tap Try Again.', true);
+                    if (!introFinished) setLoadingStatus('Connection Failed', true, 'Could not load files. Check internet & tap Try Again.');
                     if (cb) cb();
                     return;
                 }
@@ -544,24 +596,21 @@
             };
             tryIdx(0);
         }
-
         function matchCat(app, cat) {
             if (cat === 'all') return true;
             const c = String(app.category || '').toLowerCase();
             return (CATEGORY_ALIASES[cat] || [cat]).some(a => c === a || c.includes(a));
         }
-
         function matchSearch(app, q) {
             const s = q.trim().toLowerCase();
             return !s || `${app.name || ''} ${app.desc || ''} ${app.category || ''}`.toLowerCase().includes(s);
         }
-
         function renderFiltered() {
             const q = activeSearchQuery.trim();
             document.getElementById('clearSearchBtn').classList.toggle('visible', q.length > 0);
             const list = allAppsData.filter(a => a && a.name && matchCat(a, activeCategory) && matchSearch(a, q));
             const container = document.getElementById('card-container');
-            if (!list.length) { container.innerHTML = '<p class="empty-state-msg">No matching files found.</p>'; return; }
+            if (!list.length) { container.innerHTML = '<p class="empty-msg">No matching files found.</p>'; return; }
             const used = new Set();
             container.innerHTML = list.map((app, i) => {
                 const base = sanitizeId(app.id || app.name || 'item') || `item-${i}`;
@@ -571,32 +620,31 @@
                 const safeId = escapeAttr(id), safeName = escapeAttr(app.name), safeDesc = escapeAttr(app.desc || ''), safeCat = escapeAttr(app.category || 'general');
                 return `
                 <article class="apk-card" id="app-${safeId}" data-app-id="${safeId}" data-app-name="${safeName}">
-                    <div class="media-container-wrapper">
-                        <div class="media-poster-box"><img src="${banner}" alt="${safeName}" loading="lazy" onerror="this.onerror=null;this.src='aass.jpg';"></div>
-                        ${video ? `<button type="button" class="card-play-overlay-btn" onclick="playVideo(this)">Play</button><div class="card-video-player-box"><video class="card-preview-video-tag" data-src="${escapeAttr(video)}" controls playsinline preload="none"></video></div>` : ''}
+                    <div class="media-wrap">
+                        <div class="poster-box"><img src="${banner}" alt="${safeName}" loading="lazy" onerror="this.onerror=null;this.src='aass.jpg';"></div>
+                        ${video ? `<button type="button" class="btn-accent play-overlay" onclick="playVideo(this)">Play</button><div class="video-box"><video class="preview-video" data-src="${escapeAttr(video)}" controls playsinline preload="none"></video></div>` : ''}
                     </div>
-                    <div class="card-content-area">
-                        <div class="card-top-header">
-                            <span class="card-category-badge">${safeCat}</span>
-                            <button type="button" class="card-menu-dots" aria-label="Options" onclick="toggleCardMenu(event, this)"><span></span><span></span><span></span></button>
-                            <div class="card-popup-menu">
-                                <button type="button" class="card-popup-option" onclick="copyText('${escapeAttr(getHubUrl())}#app-${safeId}', this)">Copy Direct Link</button>
-                                <button type="button" class="card-popup-option" onclick="shareWaFromCard(this)">Share on WhatsApp</button>
+                    <div class="card-body">
+                        <div class="card-top">
+                            <span class="card-cat">${safeCat}</span>
+                            <button type="button" class="dots-btn" aria-label="Options" onclick="toggleCardMenu(event, this)"><span></span><span></span><span></span></button>
+                            <div class="card-popup">
+                                <button type="button" class="card-opt" onclick="copyText('${escapeAttr(getHubUrl())}#app-${safeId}', this)">Copy Direct Link</button>
+                                <button type="button" class="card-opt" onclick="shareWaFromCard(this)">Share on WhatsApp</button>
                             </div>
                         </div>
                         <h3 class="app-name">${safeName}</h3>
                         <p class="app-desc">${safeDesc}</p>
-                        <div class="card-links-group">
-                            <button type="button" class="download-btn${dl === '#' ? ' is-disabled' : ''}" onclick="startDownload('${escapeAttr(dl)}')">Download</button>
-                            <a href="${watch === '#' ? 'javascript:void(0)' : escapeAttr(watch)}" class="video-btn${watch === '#' ? ' is-disabled' : ''}" ${watch === '#' ? '' : 'target="_blank" rel="noopener noreferrer"'}>Watch</a>
+                        <div class="card-actions">
+                            <button type="button" class="dl-btn${dl === '#' ? ' is-disabled' : ''}" onclick="startDownload('${escapeAttr(dl)}')">Download</button>
+                            <a href="${watch === '#' ? 'javascript:void(0)' : escapeAttr(watch)}" class="watch-btn${watch === '#' ? ' is-disabled' : ''}" ${watch === '#' ? '' : 'target="_blank" rel="noopener noreferrer"'}>Watch</a>
                         </div>
                     </div>
                 </article>`;
             }).join('');
         }
-
-        function toggleCardMenu(e, btn) { e.stopPropagation(); const m = btn.parentElement.querySelector('.card-popup-menu'); const open = !m.classList.contains('show'); closeMenus(); if (open) m.classList.add('show'); }
-        function playVideo(btn) { const w = btn.closest('.media-container-wrapper'), v = w.querySelector('video'); if (!v.src && v.dataset.src) v.src = v.dataset.src; w.classList.add('video-active'); v.play().catch(() => {}); }
+        function toggleCardMenu(e, btn) { e.stopPropagation(); const m = btn.parentElement.querySelector('.card-popup'); const open = !m.classList.contains('show'); closeMenus(); if (open) m.classList.add('show'); }
+        function playVideo(btn) { const w = btn.closest('.media-wrap'), v = w.querySelector('video'); if (!v.src && v.dataset.src) v.src = v.dataset.src; w.classList.add('video-active'); v.play().catch(() => {}); }
         function shareWaFromCard(btn) {
             const card = btn ? btn.closest('.apk-card') : null;
             const id = sanitizeId(card ? card.getAttribute('data-app-id') : '');
@@ -606,15 +654,15 @@
         }
         function startDownload(url) {
             if (!url || url === '#') return;
-            clearInterval(downloadTimer); clearTimeout(downloadResetTimer);
+            clearInterval(dlTimer); clearTimeout(dlResetTimer);
             const track = document.getElementById('headerDownloadTrack'), fill = document.getElementById('headerDownloadFill');
             let p = 15; fill.style.width = p + '%'; track.classList.add('active');
-            downloadTimer = setInterval(() => {
+            dlTimer = setInterval(() => {
                 p = Math.min(100, p + 28); fill.style.width = p + '%';
-                if (p >= 100) { clearInterval(downloadTimer); downloadResetTimer = setTimeout(() => { track.classList.remove('active'); fill.style.width = '0%'; openExternalLink(url); }, 150); }
+                if (p >= 100) { clearInterval(dlTimer); dlResetTimer = setTimeout(() => { track.classList.remove('active'); fill.style.width = '0%'; openExternalLink(url); }, 150); }
             }, 60);
         }
-        function filterCategory(cat, btn) { activeCategory = cat; document.querySelectorAll('#pills-container .filter-pill').forEach(p => p.classList.toggle('active', p === btn)); renderFiltered(); }
+        function filterCategory(cat, btn) { activeCategory = cat; document.querySelectorAll('#pills-container .pill').forEach(p => p.classList.toggle('active', p === btn)); renderFiltered(); }
         function handleSearchInput(v) { activeSearchQuery = v || ''; renderFiltered(); }
         function clearSearchQuery() { activeSearchQuery = ''; document.getElementById('heroSearchInput').value = ''; renderFiltered(); }
         function checkHashScroll() {
@@ -623,9 +671,16 @@
             h = sanitizeId(h);
             if (!h) return;
             const el = document.getElementById(h) || document.getElementById(`app-${h}`);
-            if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('highlighted-card'); }
+            if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('highlighted'); }
         }
-        function updateOnline() { document.getElementById('offline-banner').style.display = navigator.onLine === false ? 'block' : 'none'; }
+        function updateOnline() {
+            const isOff = navigator.onLine === false;
+            document.getElementById('offline-banner').style.display = isOff ? 'block' : 'none';
+            if (isOff && !introFinished) {
+                fetchStatus = 'error';
+                setLoadingStatus('No Internet', true, 'Internet connection is OFF. Turn ON net & tap Try Again.');
+            }
+        }
 
         document.addEventListener('click', closeMenus);
         window.addEventListener('online', () => { updateOnline(); fetchApps(() => {}); });
